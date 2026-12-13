@@ -370,8 +370,8 @@ public sealed class WorldSimulationEngine(
 
         var delta = new ZonePlayerStatsDelta
         {
-            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp },
-            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp },
+            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
+            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
             CurrentMp = new ZoneStatIntValue { Value = session.CurrentMp },
             LevelSummary = new ZonePlayerLevelSummary
             {

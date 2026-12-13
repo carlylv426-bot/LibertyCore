@@ -26,6 +26,76 @@ public sealed class TutorialDirector(
     public const string NightmareThunderSequence = "CS_FI_FD_NightmareThunder";
     public const string NightmareThunderLowSequence = "CS_FI_FD_NightmareThunder_Low";
 
+    // Verified ServerAchievementGUIDs from TLContentsOpen.json + retail 110200.pcapng (0x1234462D / 0x12344629):
+    public const ulong ContentFixedQuickSlotStart = 0x454B381A29124EB4UL;
+    public const ulong ContentFixedQuickSlot = 0x454B381529124EB4UL;      // CO_FixedQuickSlot
+    public const ulong ContentHubMenuStart = 0x45BE395329C1DDBDUL;
+    public const ulong ContentHubMenu = 0x45BE395229C1DDBDUL;             // CO_HubMenu
+    public const ulong ContentPadOperationStart = 0x45BE39102A42A54DUL;
+    public const ulong ContentPadOperation = 0x45BE39132A42A54AUL;        // CO_PadOperation (HUD Key Guide)
+    public const ulong ContentSkillTabStart = 0x454B38182910BC58UL;
+    public const ulong ContentSkillTab = 0x454B381B2910BC58UL;            // CO_Skill (MainMenuSkill / Skills Tab 'K')
+    public const ulong ContentWeaponSwapStart = 0x454B381729124EA3UL;
+    public const ulong ContentWeaponSwap = 0x454B381629124EA3UL;          // CO_WeaponSwap ('Y' Weapon Swap)
+    public const ulong ContentPolymorphMobilityStart = 0x454B385C2828CEB4UL;
+    public const ulong ContentPolymorphMobility = 0x454B385F2828CEB4UL;   // CO_PolymorphMobility (Dash/Glide Morph)
+    public const ulong ContentPolymorph = 0x454B38132880F999UL;           // CO_Polymorph
+    public const ulong ContentWorldMap = 0x454B381628290010UL;            // CO_WorldMap
+    public const ulong ContentMiniMap = 0x45BE395829C1E555UL;             // CO_MiniMap
+    public const ulong ContentCodex = 0x454B38132881359CUL;               // CO_Codex
+    public const ulong ContentInventory = 0x454B381F2910BCB4UL;           // CO_Inventory
+    public const ulong ContentCharacter = 0x45BE390129C1DCF5UL;           // CO_Character
+
+    public const ulong Boss1MilestoneStart = 0x455D381128EC1CEEUL;
+    public const ulong Boss1MilestoneDone = 0x455D3849291BD26FUL;
+    public const ulong Boss2MilestoneStart = 0x455D381428EC1D69UL;
+    public const ulong Boss2MilestoneDone = 0x455D384E291BD281UL;
+    public const ulong Mob3MilestoneStart = 0x455D381A28EC1D9FUL;
+    public const ulong Mob3MilestoneDone = 0x455D384F291BD286UL;
+    public const ulong WeaponSwapMilestoneStart = 0x455D38102AA85A52UL;
+    public const ulong WeaponSwapMilestoneDone = 0x455D38132AA85A52UL;
+    public const ulong Boss2DefenceObjectiveId = 7159940555926228772UL;
+
+    public static void AppendContentUnlock(
+        List<RawPacketFrame> batch,
+        ulong unlockGuid,
+        DateTimeOffset now,
+        ulong startGuid = 0UL)
+    {
+        var ts = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+        if (startGuid != 0UL)
+        {
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneQuestTimerDoneS2C,
+                new ZoneQuestTimestampNotify { EntryId = startGuid, ServerTime = ts }.ToByteArray()));
+        }
+
+        batch.Add(new RawPacketFrame(
+            WorldOpcodes.ZoneQuestTimerStartS2C,
+            new ZoneQuestTimestampNotify { EntryId = unlockGuid, ServerTime = ts }.ToByteArray()));
+    }
+
+    public static RawPacketFrame BuildTutorialMilestoneSyncFrame(params byte[] encodedBytes) =>
+        new(
+            WorldOpcodes.ZoneSkillMenuSyncResponseS2C,
+            new ZoneSkillMenuSyncResponse { SyncState = ByteString.CopyFrom(encodedBytes) }.ToByteArray());
+
+    public static void AppendSkillsTabUnlock(List<RawPacketFrame> batch, DateTimeOffset now)
+    {
+        // Retail 110200.pcapng [526..529]: CO_Skill (0x454B381B2910BC58 -> MainMenuSkill) + Defence objective completion.
+        AppendContentUnlock(batch, ContentSkillTab, now, ContentSkillTabStart);
+        batch.Add(new RawPacketFrame(
+            WorldOpcodes.ZoneQuestObjectiveProgressS2C,
+            new ZoneQuestStepProgressNotify { ObjectiveId = Boss2DefenceObjectiveId, Count = 1, QuestId = TutorialQuestId }.ToByteArray()));
+        batch.Add(new RawPacketFrame(
+            WorldOpcodes.ZoneQuestObjectiveDoneS2C,
+            new ZoneQuestStepNotify { ObjectiveId = Boss2DefenceObjectiveId, QuestId = TutorialQuestId }.ToByteArray()));
+    }
+
     public static RawPacketFrame BuildLevelSequenceStartFrame(string sequenceName, DateTimeOffset now, int elapsedMs = 0)
     {
         var msg = new ZoneLevelSequenceStartNotify
@@ -97,6 +167,15 @@ public sealed class TutorialDirector(
     /// </summary>
     public static bool IsWeaponSwapUnlocked(WorldSessionState session) =>
         session.ZoneId != WorldPacketRouter.TutorialZoneId || session.TutorialStage >= 2;
+
+    /// <summary>
+    /// Q Defense Block (Iron Point Parry, 1926432504 -> 1936926228) remains locked during Gate 1 (Boss 1)
+    /// until Tutorial Boss 2 spawns in Room 2 (<c>CD_Tutorial_DefenceAction_001</c>), matching retail.
+    /// </summary>
+    public static bool IsDefenseBlockUnlocked(WorldSessionState session) =>
+        session.ZoneId != WorldPacketRouter.TutorialZoneId ||
+        session.Room2EncounterSpawned ||
+        session.TutorialStage >= 2;
 
     public static int GetBossHpFloor(NpcRuntimeState npc) => Math.Max(24, npc.MaxHp / 100);
 
@@ -282,6 +361,12 @@ public sealed class TutorialDirector(
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneWeaponSwapStatsS2C,
                 EquipmentAndWeaponHandler.BuildWeaponSwapStatsReply(session, session.ActiveWeaponSlot).ToByteArray()));
+            AppendContentUnlock(batch, Boss1MilestoneDone, now, Boss1MilestoneStart);
+            // Always finish Stage 1 batch with explicit InputControl unlock (#2=1) and NEVER push unsolicited
+            // 0x1234686E (12 01 02) here (it overwrites initial A2 01 UI state and locks WASD in 154837/160245.log).
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneInputControlNotifyS2C,
+                new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
 
             logger.LogInformation("TutorialDirector: Stage 1 unlocked (2_Tutorial_FI_Move_00 + barrier 26250714 cleared + WASD unlock emitted) on session {SessionId}.", session.SessionId);
         }
@@ -318,6 +403,10 @@ public sealed class TutorialDirector(
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneWeaponSwapStatsS2C,
                 EquipmentAndWeaponHandler.BuildWeaponSwapStatsReply(session, session.ActiveWeaponSlot).ToByteArray()));
+            AppendContentUnlock(batch, Boss2MilestoneDone, now, Boss2MilestoneStart);
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneInputControlNotifyS2C,
+                new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
             logger.LogInformation("TutorialDirector: Room 2 (2020020) cleared -> started NightmareThunder (0x12344453) + PastPeople + WASD unlock (Stage=2) on session {SessionId}.", session.SessionId);
         }
         else if ((defeatedNpc.NpcTemplateId == 20060008 || defeatedNpc.NpcTemplateId == 2020050) && !session.Room4EncounterSpawned)
@@ -345,6 +434,9 @@ public sealed class TutorialDirector(
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneTutorialStepNotifyS2C,
                 BuildTutorialStepNotify("45_Tutorial_FI_WeaponSwap_00").ToByteArray()));
+            // Retail 110200.pcapng [931..932] & [1016..1017]: unlock CO_WeaponSwap (0x454B381629124EA3) so 'Y' works in UE4 UI.
+            AppendContentUnlock(batch, Mob3MilestoneDone, now, Mob3MilestoneStart);
+            AppendContentUnlock(batch, ContentWeaponSwap, now, ContentWeaponSwapStart);
             // Retail 110200.pcapng [802] & 231357.pcapng [930]: stop FogWall light & thunder sequences once FogWall opens.
             batch.Add(BuildLevelSequenceStopFrame(NightmareWallLightSequence));
             batch.Add(BuildLevelSequenceStopFrame(NightmareThunderSequence));
@@ -352,16 +444,27 @@ public sealed class TutorialDirector(
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneDialogScriptNotifyS2C,
                 new ZoneDialogScriptNotify { ScriptName = "DS_L01N_Codex_001_C01_Yan_003" }.ToByteArray()));
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneInputControlNotifyS2C,
+                new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
             logger.LogInformation(
                 "TutorialDirector: Stage 2 FogWall {PropId} [{Category}] cleared + NightmareWallLight stopped + Room 4 bosses spawned on session {SessionId}.",
                 FogWallPropId,
                 fogWallObj?.Category ?? "fallback",
                 session.SessionId);
         }
-        else if ((defeatedNpc.NpcTemplateId == 20060004 || defeatedNpc.NpcTemplateId == 2020046 ||
-                  session.DefeatedTutorialNpcTemplates.Count >= 3) && session.TutorialStage < 3)
+        else if ((defeatedNpc.NpcTemplateId is 20060004 or 2020046 or 2020048 ||
+                  (session.Room4EncounterSpawned && defeatedNpc.NpcTemplateId == 2020050) ||
+                  session.DefeatedTutorialNpcTemplates.Count >= 3) &&
+                 session.TutorialStage < 3)
         {
             session.TutorialStage = 3;
+            session.ActiveMorphId = 1000202u;
+            // Ensure HandleTutorialPromptClose aligns to index 1 (CD_Tutorial_DashPolymorph_001).
+            if (session.TutorialPromptIndex < 1)
+            {
+                session.TutorialPromptIndex = 1;
+            }
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneQuestObjectiveProgressS2C,
                 new ZoneQuestStepProgressNotify { ObjectiveId = 7159940646122900301UL, Count = 1, QuestId = TutorialQuestId }.ToByteArray()));
@@ -377,16 +480,32 @@ public sealed class TutorialDirector(
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZonePropDespawnNotifyS2C,
                 new ZonePropDespawnNotify { PropEntityId = 26520776UL, Reason = 1 }.ToByteArray()));
+            // Retail 231357.pcapng [1421]: trigger CD_Tutorial_DashPolymorph_001 tutorial modal cutscene via 0x12346F25!
             batch.Add(new RawPacketFrame(
-                WorldOpcodes.ZoneCodexDialogNotifyS2C,
+                WorldOpcodes.ZoneCodexPromptTriggerS2C,
                 new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DashPolymorph_001" }.ToByteArray()));
+            // Retail 231357.pcapng [1448..1449] & [1511..1512]: unlock CO_PolymorphMobility + morph list + equip Dash/Glide morphs.
+            AppendContentUnlock(batch, ContentPolymorphMobility, now, ContentPolymorphMobilityStart);
+            AppendContentUnlock(batch, ContentPolymorph, now);
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneMorphUnlockListNotifyS2C,
+                new ZoneMorphUnlockListNotify
+                {
+                    Entries =
+                    {
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000202u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 2u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000402u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000002u }
+                    }
+                }.ToByteArray()));
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneGlideMorphEquipAckS2C,
                 new ZoneMorphAckNotify { MorphId = 1000402u }.ToByteArray()));
             batch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneDashMorphEquipAckS2C,
                 new ZoneMorphAckNotify { MorphId = 1000202u }.ToByteArray()));
-            logger.LogInformation("TutorialDirector: Stage 3 unlocked (DashPolymorph + Morphs + Wood Barricade prep) on session {SessionId}.", session.SessionId);
+            logger.LogInformation("TutorialDirector: Stage 3 unlocked (CD_Tutorial_DashPolymorph_001 cutscene + CO_PolymorphMobility + Dash/Glide Morphs) on session {SessionId}.", session.SessionId);
         }
         else if ((defeatedNpc.NpcTemplateId == BossNpcTemplatePrimary || defeatedNpc.NpcTemplateId == BossNpcTemplateAlt) && session.TutorialStage < 4)
         {
@@ -436,7 +555,7 @@ public sealed class TutorialDirector(
         if (session.Room2CodexUnlockFallbackUtc is { } unlockAt && now >= unlockAt)
         {
             session.Room2CodexUnlockFallbackUtc = null;
-            RawPacketFrame[] unlockBatch =
+            List<RawPacketFrame> unlockBatch =
             [
                 new RawPacketFrame(
                     WorldOpcodes.ZoneInputControlNotifyS2C,
@@ -448,9 +567,10 @@ public sealed class TutorialDirector(
                     WorldOpcodes.ZoneCodexDialogNotifyS2C,
                     new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DefenceAction_001" }.ToByteArray())
             ];
+            AppendSkillsTabUnlock(unlockBatch, now);
             outboundWriter.TryWrite(new RawPacketFrame(
                 WorldOpcodes.Lz4BatchS2C,
-                Lz4BlockCodec.EncodeBatchedFrames(unlockBatch)));
+                Lz4BlockCodec.EncodeBatchedFrames([.. unlockBatch])));
         }
 
         if (session.DeferredTutorialNpcs.Count == 0)
@@ -468,7 +588,7 @@ public sealed class TutorialDirector(
             float dx = px - (-860516.0f);
             float dy = py - 635220.0f;
             float distSq = (dx * dx) + (dy * dy);
-            float triggerRadius = session.HasPlaintextPosition ? 1400.0f : 1750.0f;
+            float triggerRadius = session.HasPlaintextPosition ? 1200.0f : 1350.0f;
             if (distSq <= triggerRadius * triggerRadius)
             {
                 session.Room2EncounterSpawned = true;
@@ -489,6 +609,36 @@ public sealed class TutorialDirector(
                     if (boss2 is not null)
                     {
                         session.PrimaryCombatNpcEntityId = boss2.EntityId;
+                        if (!session.HasPlaintextPosition)
+                        {
+                            // Sync encrypted anchor to verified walkable Room 2 clearing cell (-861105.2, 635763.7, -51055.8)
+                            // so Boss 2 engages inside the Room 2 arena instead of chasing a lagged anchor into the cliff.
+                            session.AnchorX = -861105.2f;
+                            session.AnchorY = 635763.7f;
+                            session.AnchorZ = -51055.8f;
+                        }
+                        // Step Boss 2 forward onto the Room 2 floor facing the player so UE4 activates its
+                        // movement/LOS capsule immediately (prevents "Target out of line of sight" on spawn).
+                        float b2Dx = -860516.0f - boss2.X;
+                        float b2Dy = 635220.0f - boss2.Y;
+                        float b2Len = MathF.Sqrt((b2Dx * b2Dx) + (b2Dy * b2Dy));
+                        if (b2Len > 100.0f)
+                        {
+                            boss2.X += (b2Dx / b2Len) * 80.0f;
+                            boss2.Y += (b2Dy / b2Len) * 80.0f;
+                        }
+                        boss2.Heading = WorldPacketRouter.ComputeWireHeading(b2Dx, b2Dy);
+                        batch.Add(new RawPacketFrame(
+                            WorldOpcodes.ZoneNpcMoveToNotifyS2C,
+                            new ZoneNpcMoveToNotify
+                            {
+                                EntityId = boss2.EntityId,
+                                Transform = new WorldTransform
+                                {
+                                    Position = new WorldVector3 { X = boss2.X, Y = boss2.Y, Z = boss2.Z },
+                                    Heading = boss2.Heading
+                                }
+                            }.ToByteArray()));
                     }
                     // Only emit 0x12347A58 (scripted auto-walk to Room 2 point) when we have verified plaintext
                     // coordinates already inside the Room 2 clearing (<= 600cm); otherwise UE4 force-walks
@@ -520,6 +670,27 @@ public sealed class TutorialDirector(
                                 }
                             }.ToByteArray()));
                     }
+                    batch.Add(new RawPacketFrame(
+                        WorldOpcodes.ZoneActiveSkillBarNotifyS2C,
+                        new ZoneActiveSkillBarNotify
+                        {
+                            PresetId = 1,
+                            Entries =
+                            {
+                                new ZoneActiveSkillEntry
+                                {
+                                    SkillId = EquipmentAndWeaponHandler.GreatswordDefenseBaseId,
+                                    EquippedVariantOrFlag = EquipmentAndWeaponHandler.GreatswordDefenseVariantId,
+                                    UnknownField6 = 0
+                                }
+                            }
+                        }.ToByteArray()));
+                    batch.Add(new RawPacketFrame(
+                        WorldOpcodes.ZoneFeatureUnlockNotifyS2C,
+                        new ZoneTutorialFeatureUnlockNotify
+                        {
+                            Entries = { new ZoneFeatureUnlockEntry { FeatureId = 118 } }
+                        }.ToByteArray()));
                     batch.Add(new RawPacketFrame(
                         WorldOpcodes.ZoneCodexPromptTriggerS2C,
                         new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DefenceAction_001" }.ToByteArray()));
@@ -569,6 +740,8 @@ public sealed class TutorialDirector(
                 batch.Add(new RawPacketFrame(
                     WorldOpcodes.ZoneTutorialStepNotifyS2C,
                     BuildTutorialStepNotify("45_Tutorial_FI_WeaponSwap_00").ToByteArray()));
+                // Retail 110200.pcapng [1016..1017]: unlock CO_WeaponSwap (0x454B381629124EA3) so 'Y' works in UE4 UI.
+                AppendContentUnlock(batch, ContentWeaponSwap, now, ContentWeaponSwapStart);
                 batch.Add(new RawPacketFrame(
                     WorldOpcodes.ZoneAudioCueNotifyS2C,
                     new ZoneAudioCueNotify { CueName = "CS_FI_FD_NightmareBaseLight_Wall" }.ToByteArray()));
@@ -586,6 +759,58 @@ public sealed class TutorialDirector(
                     "TutorialDirector: Room 4 / 3rd-boss Weapon Swap cutscene trigger -> spawned {Count} boss NPCs + unlocked Y swap (Stage={Stage}) on session {SessionId}.",
                     spawnedCount,
                     session.TutorialStage,
+                    session.SessionId);
+            }
+        }
+
+        // Retail 231357.pcapng [1420..1425]: Dash Morph cutscene (CD_Tutorial_DashPolymorph_001) triggers on
+        // approaching (-864603.12, 642448.50, -50622.25) in the Room 4 clearing — no need to kill all mobs first!
+        if (session.Room4EncounterSpawned && session.TutorialStage < 3)
+        {
+            float dx = px - (-864603.12f);
+            float dy = py - 642448.50f;
+            float distSq = (dx * dx) + (dy * dy);
+            if (distSq <= 1200.0f * 1200.0f)
+            {
+                session.TutorialStage = 3;
+                session.ActiveMorphId = 1000202u;
+                if (session.TutorialPromptIndex < 1)
+                {
+                    session.TutorialPromptIndex = 1;
+                }
+
+                List<RawPacketFrame> batch = [];
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZonePropStateNotifyS2C,
+                    new ZonePropStateNotify { PropEntityId = 26492560UL, StateName = "FOS_Toggle_HiveFo_kOn_NonInteraction", StateFlag = 4 }.ToByteArray()));
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZoneCodexPromptTriggerS2C,
+                    new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DashPolymorph_001" }.ToByteArray()));
+                AppendContentUnlock(batch, ContentPolymorphMobility, now, ContentPolymorphMobilityStart);
+                AppendContentUnlock(batch, ContentPolymorph, now);
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZoneMorphUnlockListNotifyS2C,
+                    new ZoneMorphUnlockListNotify
+                    {
+                        Entries =
+                        {
+                            new ZoneMorphUnlockEntry { MorphOrAreaId = 1000202u },
+                            new ZoneMorphUnlockEntry { MorphOrAreaId = 2u },
+                            new ZoneMorphUnlockEntry { MorphOrAreaId = 1000402u },
+                            new ZoneMorphUnlockEntry { MorphOrAreaId = 1000002u }
+                        }
+                    }.ToByteArray()));
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZoneGlideMorphEquipAckS2C,
+                    new ZoneMorphAckNotify { MorphId = 1000402u }.ToByteArray()));
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZoneDashMorphEquipAckS2C,
+                    new ZoneMorphAckNotify { MorphId = 1000202u }.ToByteArray()));
+                outboundWriter.TryWrite(new RawPacketFrame(
+                    WorldOpcodes.Lz4BatchS2C,
+                    Lz4BlockCodec.EncodeBatchedFrames([.. batch])));
+                logger.LogInformation(
+                    "TutorialDirector: Dash Morph approach trigger (-864603, 642448) -> CD_Tutorial_DashPolymorph_001 + CO_PolymorphMobility unlocked on session {SessionId}.",
                     session.SessionId);
             }
         }

@@ -174,6 +174,13 @@ public sealed class WorldSessionState(Guid sessionId, int listenPort)
     public uint ActiveCastMontageSlotType { get; set; }
 
     public uint ActiveCastSkillHash { get; set; }
+    public HashSet<uint> ActiveCastSkillHashes { get; } = [];
+    public uint PendingChargeSkillHash { get; set; }
+    public int PendingChargeSequence { get; set; }
+    public int PendingChargeActionSlot3 { get; set; }
+    public DateTimeOffset PendingChargeStartedUtc { get; set; } = DateTimeOffset.MinValue;
+
+    public uint ActiveCastParentSkillId { get; set; }
 
     public int MorphStateSeqA { get; set; }
 

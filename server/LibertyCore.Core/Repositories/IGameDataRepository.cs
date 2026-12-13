@@ -124,6 +124,9 @@ public interface IGameDataRepository
 
     Task<WorldTemplateCatalog> LoadWorldCatalogAsync(CancellationToken cancellationToken);
 
+    Task<WorldTemplateCatalog> ReloadWorldCatalogAsync(CancellationToken cancellationToken) =>
+        LoadWorldCatalogAsync(cancellationToken);
+
     Task<ZoneSafePointEntity> GetDefaultSafePointAsync(int zoneId, CancellationToken cancellationToken);
 
     Task<ItemTemplateEntity?> GetItemTemplateAsync(int itemId, CancellationToken cancellationToken);

@@ -588,6 +588,10 @@ public sealed partial class WorldPacketRouter
             unlockBatch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneQuestAcceptNotifyS2C,
                 new ZoneQuestLifecycleNotify { QuestId = 7015825462339568901UL }.ToByteArray()));
+            // Retail 110200.pcapng [104..107] & [130]: unlock CO_FixedQuickSlot + CO_HubMenu + initial tutorial state.
+            TutorialDirector.AppendContentUnlock(unlockBatch, TutorialDirector.ContentFixedQuickSlot, now, TutorialDirector.ContentFixedQuickSlotStart);
+            TutorialDirector.AppendContentUnlock(unlockBatch, TutorialDirector.ContentHubMenu, now, TutorialDirector.ContentHubMenuStart);
+            unlockBatch.Add(TutorialDirector.BuildTutorialMilestoneSyncFrame(0xA2, 0x01));
         }
         else
         {
@@ -603,6 +607,24 @@ public sealed partial class WorldPacketRouter
             unlockBatch.Add(new RawPacketFrame(
                 WorldOpcodes.ZoneQuestAcceptNotifyS2C,
                 new ZoneQuestLifecycleNotify { QuestId = 7015827489580451970UL }.ToByteArray()));
+            // Open World (20212): ensure all core TLContentsOpen features (Skills, WeaponSwap, Morphs, Map, Codex, Bag, Character) are unlocked.
+            foreach (ulong guid in new[]
+            {
+                TutorialDirector.ContentFixedQuickSlot,
+                TutorialDirector.ContentHubMenu,
+                TutorialDirector.ContentPadOperation,
+                TutorialDirector.ContentSkillTab,
+                TutorialDirector.ContentWeaponSwap,
+                TutorialDirector.ContentPolymorphMobility,
+                TutorialDirector.ContentWorldMap,
+                TutorialDirector.ContentMiniMap,
+                TutorialDirector.ContentCodex,
+                TutorialDirector.ContentInventory,
+                TutorialDirector.ContentCharacter
+            })
+            {
+                TutorialDirector.AppendContentUnlock(unlockBatch, guid, now);
+            }
         }
 
         if (gameDataRepository is not null)
@@ -621,10 +643,23 @@ public sealed partial class WorldPacketRouter
                     ? def.EntityId
                     : 26420000UL + (ulong)(Math.Abs(spawn.Id) % 100_000L);
                 int npcMaxHp = def is { MaxHp: > 0 } ? def.MaxHp : (tmpl?.MaxHp > 0 ? tmpl.MaxHp : 2600);
+                if (session.ZoneId == TutorialZoneId &&
+                    spawn.NpcId is 2020046 or 2020048 or 20060004 or 2020050 &&
+                    npcMaxHp >= 5000)
+                {
+                    // world_npcs.json carries a 10000 placeholder HP on un-killed Room 4 captures;
+                    // normalize to retail tutorial HP (2600 for 2020050 from npcs.json, 1200 for Room 4 trash mobs).
+                    npcMaxHp = tmpl is { MaxHp: > 0 and < 5000 }
+                        ? tmpl.MaxHp
+                        : (spawn.NpcId == 2020050 ? 2600 : 1200);
+                }
                 uint npcHeading = def is not null ? def.Yaw : unchecked((uint)Math.Max(0, spawn.Yaw));
                 bool isHostile = ResolveNpcHostility(def, tmpl, spawn.NpcId);
                 float runSpeed = def is { RunSpeed: > 0f } ? def.RunSpeed : (tmpl?.MoveSpeed > 0 ? tmpl.MoveSpeed : 400.0f);
                 float walkSpeed = def is { WalkSpeed: > 0f } ? def.WalkSpeed : 220.0f;
+                float aggroRangeCm = session.ZoneId == TutorialZoneId && spawn.NpcId is 2020046 or 2020048 or 20060004
+                    ? 650.0f
+                    : ResolveNpcAggroRangeCm(tmpl);
 
                 var npcState = new NpcRuntimeState
                 {
@@ -637,7 +672,7 @@ public sealed partial class WorldPacketRouter
                     RunSpeed = runSpeed,
                     PatrolWaypoints = def?.PatrolWaypoints ?? [],
                     PatrolWaypointIndex = def is { PatrolWaypoints.Count: >= 2 } ? 1 : 0,
-                    AggroRangeCm = ResolveNpcAggroRangeCm(tmpl),
+                    AggroRangeCm = aggroRangeCm,
                     IsHostile = isHostile,
                     HomeX = spawn.PosX,
                     HomeY = spawn.PosY,
@@ -654,20 +689,45 @@ public sealed partial class WorldPacketRouter
                                          isHostile &&
                                          spawn.NpcId != 2020018;
 
+                bool isDuplicateSpawn = false;
                 lock (session.SyncRoot)
                 {
-                    if (deferTutorialBoss)
+                    // Deduplicate identical-spot spawns merged from multiple retail captures (e.g. Boss 3 20060008
+                    // appears as both 25932444 and 26532768 at (-865212.44, 638857.44) in world_npcs.json).
+                    foreach (NpcRuntimeState existing in session.SpawnedNpcs.Values.Concat(session.DeferredTutorialNpcs.Values))
                     {
-                        session.DeferredTutorialNpcs[npcEntityId] = npcState;
-                    }
-                    else
-                    {
-                        session.SpawnedNpcs[npcEntityId] = npcState;
-                        if (spawn.NpcId == 2020018 || (session.PrimaryCombatNpcEntityId == 0 && isHostile))
+                        if (existing.NpcTemplateId == spawn.NpcId)
                         {
-                            session.PrimaryCombatNpcEntityId = npcEntityId;
+                            float ddx = existing.HomeX - spawn.PosX;
+                            float ddy = existing.HomeY - spawn.PosY;
+                            if (((ddx * ddx) + (ddy * ddy)) <= 100.0f * 100.0f)
+                            {
+                                isDuplicateSpawn = true;
+                                break;
+                            }
                         }
                     }
+
+                    if (!isDuplicateSpawn)
+                    {
+                        if (deferTutorialBoss)
+                        {
+                            session.DeferredTutorialNpcs[npcEntityId] = npcState;
+                        }
+                        else
+                        {
+                            session.SpawnedNpcs[npcEntityId] = npcState;
+                            if (spawn.NpcId == 2020018 || (session.PrimaryCombatNpcEntityId == 0 && isHostile))
+                            {
+                                session.PrimaryCombatNpcEntityId = npcEntityId;
+                            }
+                        }
+                    }
+                }
+
+                if (isDuplicateSpawn)
+                {
+                    continue;
                 }
 
                 if (!deferTutorialBoss)
@@ -893,6 +953,8 @@ public sealed partial class WorldPacketRouter
             new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1895180990u, slotType: 44u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 44, includeTransform: false).ToByteArray()),
             new RawPacketFrame(WorldOpcodes.ZoneTargetRelationNotifyS2C, new ZoneTargetRelationNotify { EntityId = session.EntityId, Flag2 = 2 }.ToByteArray())
         ];
+        // Retail 110200.pcapng [210..211]: unlock CO_PadOperation (HUD Key Guide) when opening cutscene finishes.
+        TutorialDirector.AppendContentUnlock(finishBatch, TutorialDirector.ContentPadOperation, DateTimeOffset.UtcNow, TutorialDirector.ContentPadOperationStart);
 
         if (session.SpawnedNpcs.TryGetValue(session.PrimaryCombatNpcEntityId, out NpcRuntimeState? npc))
         {
@@ -939,39 +1001,13 @@ public sealed partial class WorldPacketRouter
                         Heading = npc.Heading
                     }
                 }.ToByteArray()));
-            finishBatch.Add(new RawPacketFrame(
-                WorldOpcodes.ZoneEntityCombatStateNotifyS2C,
-                new ZoneEntityCombatStateNotify
-                {
-                    EntityId = npc.EntityId,
-                    Sequence = 8,
-                    StateHash = 1895214766u,
-                    TimerA = 5140,
-                    TimerB = 4000,
-                    Transform = new WorldTransform
-                    {
-                        Position = new WorldVector3 { X = npc.X, Y = npc.Y, Z = npc.Z },
-                        Heading = npc.Heading
-                    },
-                    PositionOnly = new WorldTransform
-                    {
-                        Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z }
-                    },
-                    OwnerOrFlag = session.EntityId,
-                    ServerTime = timestamp
-                }.ToByteArray()));
 
             lock (session.SyncRoot)
             {
                 npc.IsAggroed = true;
-                npc.NpcCastSequence = 8;
-                npc.PendingSkillHash = 1895214766u;
-                npc.PendingEffectId = 1894885580u;
-                npc.PendingDamage = 64;
-                npc.PendingHitTimeMs = 1800;
-                npc.PendingHitAtUtc = now.AddMilliseconds(900);
-                npc.NextMoveUtc = now.AddMilliseconds(400);
-                npc.NextAttackUtc = now.AddMilliseconds(2800);
+                npc.PendingHitAtUtc = null;
+                npc.NextMoveUtc = now.AddMilliseconds(300);
+                npc.NextAttackUtc = now.AddMilliseconds(1600);
             }
         }
 
@@ -1017,15 +1053,57 @@ public sealed partial class WorldPacketRouter
             new RawPacketFrame(WorldOpcodes.ZoneCodexDialogNotifyS2C, new ZoneCodexDialogNotify { CodexId = codexId }.ToByteArray())
         ];
 
-        if (idx == 1)
+        if (idx == 0)
         {
-            // Unlock Dash & Glide morphs on CD_Tutorial_DashPolymorph_001 completion (231357.pcapng [1441..1512]).
+            // Retail 110200.pcapng [526..529]: unlock CO_Skill (MainMenuSkill / Skills Tab 'K') on CD_Tutorial_DefenceAction_001 completion.
+            TutorialDirector.AppendSkillsTabUnlock(batch, promptNow);
+        }
+        else if (idx == 1)
+        {
+            // Retail 231357.pcapng [1448..1456]: on CD_Tutorial_DashPolymorph_001 close, unlock CO_PolymorphMobility,
+            // equip Dash/Glide morphs, and immediately apply 0x12346FD7 + 0x12346F36 (1000202u Dash Wolf capsule).
+            session.ActiveMorphId = 1000202u;
+            session.IsMorphed = true;
+            session.MoveSpeed = 1000.0f;
+            var physics = new ZoneMorphPhysicsBlock
+            {
+                SpeedScale = new ZoneMorphFloatVal { Value = 1.35f },
+                HeightScale = new ZoneMorphFloatVal { Value = 1.0f }
+            };
+            TutorialDirector.AppendContentUnlock(batch, TutorialDirector.ContentPolymorphMobility, promptNow, TutorialDirector.ContentPolymorphMobilityStart);
+            TutorialDirector.AppendContentUnlock(batch, TutorialDirector.ContentPolymorph, promptNow);
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneMorphUnlockListNotifyS2C,
+                new ZoneMorphUnlockListNotify
+                {
+                    Entries =
+                    {
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000202u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 2u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000402u },
+                        new ZoneMorphUnlockEntry { MorphOrAreaId = 1000002u }
+                    }
+                }.ToByteArray()));
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneMorphPhysicsNotifyS2C,
+                new ZoneMorphPhysicsNotify { Physics = physics }.ToByteArray()));
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneMorphTransformNotifyS2C,
+                new ZoneMorphTransformNotify
+                {
+                    EntityId = session.EntityId,
+                    MorphId = 1000202u,
+                    Flag6 = 1,
+                    Physics = physics
+                }.ToByteArray()));
             batch.Add(new RawPacketFrame(WorldOpcodes.ZoneGlideMorphEquipAckS2C, new ZoneMorphAckNotify { MorphId = 1000402u }.ToByteArray()));
             batch.Add(new RawPacketFrame(WorldOpcodes.ZoneDashMorphEquipAckS2C, new ZoneMorphAckNotify { MorphId = 1000202u }.ToByteArray()));
         }
         else if (idx == 3 && session.ZoneId == TutorialZoneId)
         {
-            // After CD_Tutorial_Map_001, trigger final tutorial cutscene SNR_FI_CS_05_Barrack_B -> 20212 transition (231357.pcapng [3001]).
+            // After CD_Tutorial_Map_001, unlock CO_WorldMap + CO_MiniMap and trigger final tutorial cutscene SNR_FI_CS_05_Barrack_B -> 20212 transition (231357.pcapng [3001]).
+            TutorialDirector.AppendContentUnlock(batch, TutorialDirector.ContentWorldMap, promptNow);
+            TutorialDirector.AppendContentUnlock(batch, TutorialDirector.ContentMiniMap, promptNow);
             session.ActiveCutsceneName = "SNR_FI_CS_05_Barrack_B";
             DateTimeOffset now = DateTimeOffset.UtcNow;
             batch.Add(new RawPacketFrame(
@@ -1339,6 +1417,12 @@ public sealed partial class WorldPacketRouter
 
     private bool ResolveNpcHostility(NpcSpawnDefinition? spawnDef, NpcTemplateEntity? template, int npcTemplateId)
     {
+        if (npcTemplateId is 2020046 or 2020048 or 20060004)
+        {
+            // Room 4 tutorial combat enemies (world_npcs.json had is_hostile=false on patrol-only rows).
+            return true;
+        }
+
         if (spawnDef is not null)
         {
             return spawnDef.IsHostile;

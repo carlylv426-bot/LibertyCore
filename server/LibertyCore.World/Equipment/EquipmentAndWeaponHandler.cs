@@ -80,12 +80,52 @@ public sealed class EquipmentAndWeaponHandler(
         }
 
         int newWeaponSlot;
+        HashSet<uint> hashesToEnd = [];
+        bool hadActiveCast;
         lock (session.SyncRoot)
         {
+            uint prevAutoBaseId = session.ActiveWeaponSlot == 1 ? 1895118858u : 1897506892u;
+            hadActiveCast = session.PendingCastEndAtUtc is not null ||
+                            session.ActiveCastSkillHash != 0u ||
+                            session.ActiveCastSkillHashes.Count > 0 ||
+                            session.PendingChargeSkillHash != 0u;
+            foreach (uint h in session.ActiveCastSkillHashes)
+            {
+                if (h != 0u) hashesToEnd.Add(h);
+            }
+            if (session.ActiveCastSkillHash != 0u) hashesToEnd.Add(session.ActiveCastSkillHash);
+            if (session.ActiveCastParentSkillId != 0u) hashesToEnd.Add(session.ActiveCastParentSkillId);
+            if (session.PendingChargeSkillHash != 0u) hashesToEnd.Add(session.PendingChargeSkillHash);
+            if (hadActiveCast) hashesToEnd.Add(prevAutoBaseId);
+
+            session.ActiveCastSkillHash = 0u;
+            session.ActiveCastParentSkillId = 0u;
+            session.ActiveCastSkillHashes.Clear();
+            session.PendingChargeSkillHash = 0u;
+            session.PendingChargeSequence = 0;
+            session.PendingChargeActionSlot3 = 0;
+            session.PendingCastEndAtUtc = null;
+            session.ActionLockUntilUtc = DateTimeOffset.MinValue;
+
             newWeaponSlot = session.ActiveWeaponSlot == 0 ? 1 : 0;
             session.ActiveWeaponSlot = newWeaponSlot;
             session.AutoAttackComboStep = 0;
-            session.PendingCastEndAtUtc = null;
+        }
+
+        if (hadActiveCast)
+        {
+            // Verified 210823.log (+413217ms -> +413683ms): swapping weapons ('Y') mid-cast cleared PendingCastEndAtUtc
+            // without emitting 0x1234443B / 0x1234444A, leaving UE4 permanently stuck in "Skills pending".
+            foreach (uint hash in hashesToEnd)
+            {
+                outboundWriter.TryWrite(new RawPacketFrame(
+                    WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
+                    new ZoneSkillInstanceEndNotify { InstanceHash = hash, Flag2 = 0 }.ToByteArray()));
+            }
+
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneSkillCastEndNotifyS2C,
+                new ZoneSkillCastEndNotify { EntityId = session.EntityId, Flag2 = 0 }.ToByteArray()));
         }
 
         EmitWeaponSwapBatch(session, newWeaponSlot, outboundWriter, DateTimeOffset.UtcNow);
@@ -105,7 +145,7 @@ public sealed class EquipmentAndWeaponHandler(
         ChannelWriter<RawPacketFrame> outboundWriter,
         DateTimeOffset now)
     {
-        RawPacketFrame[] swapBatch =
+        List<RawPacketFrame> swapBatch =
         [
             new RawPacketFrame(
                 WorldOpcodes.ZoneActiveSkillBarNotifyS2C,
@@ -127,10 +167,16 @@ public sealed class EquipmentAndWeaponHandler(
                 WorldOpcodes.ZoneTargetRelationNotifyS2C,
                 new ZoneTargetRelationNotify { EntityId = session.EntityId, Flag2 = 2 }.ToByteArray())
         ];
+        if (session.ZoneId == WorldPacketRouter.TutorialZoneId)
+        {
+            // Retail 110200.pcapng [1051] & [1150..1151]: mark 45_Tutorial_FI_WeaponSwap_00 completed.
+            swapBatch.Add(TutorialDirector.BuildTutorialMilestoneSyncFrame(0x5A));
+            TutorialDirector.AppendContentUnlock(swapBatch, TutorialDirector.WeaponSwapMilestoneDone, now, TutorialDirector.WeaponSwapMilestoneStart);
+        }
 
         outboundWriter.TryWrite(new RawPacketFrame(
             WorldOpcodes.Lz4BatchS2C,
-            Lz4BlockCodec.EncodeBatchedFrames(swapBatch)));
+            Lz4BlockCodec.EncodeBatchedFrames([.. swapBatch])));
     }
 
     public string ResolveEquippedWeaponCategory(WorldSessionState session, int weaponSlot)
@@ -249,7 +295,12 @@ public sealed class EquipmentAndWeaponHandler(
                 entry.UnknownField3 = 1;
             }
 
-            if (unlockAll)
+            if (isBoundDefenseSkill && !TutorialDirector.IsDefenseBlockUnlocked(session))
+            {
+                // Retail tutorial: Q Defense Block (1926432504) stays locked (UnknownField6=6) on Boss 1 until Boss 2 spawns.
+                entry.UnknownField6 = 6;
+            }
+            else if (unlockAll)
             {
                 if (session.ActiveWeaponSlot == 1 && isGreatswordOffensiveSkill)
                 {

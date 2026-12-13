@@ -62,6 +62,12 @@ public static class WorldServiceCollectionExtensions
                 ?? Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
                 ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
             bool isDevelopment = string.Equals(envName, "Development", StringComparison.OrdinalIgnoreCase);
+#if DEBUG
+            if (string.IsNullOrWhiteSpace(envName))
+            {
+                isDevelopment = true;
+            }
+#endif
 
             ILogger<EmbeddedJsonCatalogLoader> logger =
                 sp.GetRequiredService<ILogger<EmbeddedJsonCatalogLoader>>();

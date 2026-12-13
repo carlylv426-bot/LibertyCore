@@ -132,7 +132,7 @@ public static class SkillExecutionEngine
         // Resolve normalized millisecond timings from data/server_data/skills.json & skill_effects.json.
         (int jsonTimerAMs, int jsonHitTimeMs, int jsonHitFrameMs, int jsonCastMs, int jsonAnimMs, bool timingHit, string timingSource) =
             ResolveUsmapTiming(effect, tpl);
-        int globalCooldownMs = effect is { GlobalCooldownMs: > 0 } ? effect.GlobalCooldownMs : 400;
+        int globalCooldownMs = effect is { GlobalCooldownMs: > 0 } ? Math.Max(700, effect.GlobalCooldownMs) : 750;
         bool catalogHit = timingHit || tpl is not null || effect is not null;
 
         return new ResolvedSkillExecution(
@@ -271,7 +271,11 @@ public static class SkillExecutionEngine
             float dist2D = MathF.Sqrt((dx * dx) + (dy * dy));
             if (dist2D > stopOffsetCm && dist2D > 1.0f)
             {
-                float travel = MathF.Min(dist2D - stopOffsetCm, maxDashCm);
+                // During encrypted movement, if startX/startY lagged behind > maxDashCm, land directly at
+                // targetNpc's melee standoff instead of stopping mid-air in the gap behind spawn.
+                float travel = !session.HasPlaintextPosition
+                    ? (dist2D - stopOffsetCm)
+                    : MathF.Min(dist2D - stopOffsetCm, maxDashCm);
                 float ratio = travel / dist2D;
                 destX = startX + (dx * ratio);
                 destY = startY + (dy * ratio);
@@ -282,7 +286,7 @@ public static class SkillExecutionEngine
                 destY = startY;
             }
 
-            fallbackZ = targetNpc.HomeZ;
+            fallbackZ = targetNpc.Z;
         }
         else
         {
@@ -294,7 +298,7 @@ public static class SkillExecutionEngine
         }
 
         float destZ;
-        if (floorGrid is not null && floorGrid.TotalCellCount > 0)
+        if (floorGrid is not null && floorGrid.TotalCellCount > 0 && floorGrid.HasZone(session.ZoneId))
         {
             // Project every step along the dash path onto walkable floor nodes (<= 150cm from a valid node)
             // so Precision Dash never clips through cave walls or launches off the map.
@@ -306,8 +310,18 @@ public static class SkillExecutionEngine
             }
             else if (targetNpc is not null)
             {
-                // Keep target standoff coordinates on valid NPC floor Z rather than snapping back to stale Anchor.
-                destZ = floorZResolver(session, destX, destY, fallbackZ);
+                // Start drifted off-navmesh or target is across a small step: validate destination on walkable floor
+                // directly, falling back to targetNpc's own walkable position so we never teleport below the map.
+                if (floorGrid.IsOnWalkableFloor(session.ZoneId, destX, destY, 280.0f, out float navDestZ))
+                {
+                    destZ = navDestZ;
+                }
+                else
+                {
+                    destX = targetNpc.X;
+                    destY = targetNpc.Y;
+                    destZ = floorZResolver(session, destX, destY, fallbackZ);
+                }
             }
             else
             {

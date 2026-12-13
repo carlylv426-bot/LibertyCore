@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Threading.Channels;
 using Google.Protobuf;
 using LibertyCore.Shared.Packets;
+using LibertyCore.Shared.Persistence;
 using LibertyCore.Shared.Protocol;
 using LibertyCore.Shared.World;
 using LibertyCore.World.Handlers;
@@ -21,7 +22,8 @@ public sealed class DevAdminApiService(
     WorldSessionRegistry sessionRegistry,
     WorldPacketRouter packetRouter,
     EquipmentAndWeaponHandler equipmentHandler,
-    TutorialDirector tutorialDirector) : BackgroundService
+    TutorialDirector tutorialDirector,
+    IGameDataRepository gameDataRepository) : BackgroundService
 {
     private const string ListenerPrefix = "http://127.0.0.1:11099/";
 
@@ -132,6 +134,33 @@ public sealed class DevAdminApiService(
             {
                 string flag = path["/dev/toggle/".Length..].Trim().ToLowerInvariant();
                 await HandleToggleAsync(context, flag, cancellationToken).ConfigureAwait(false);
+                return;
+            }
+
+            if (method == "POST" && path.Equals("/dev/reload-catalog", StringComparison.OrdinalIgnoreCase))
+            {
+                WorldTemplateCatalog reloaded = await gameDataRepository
+                    .ReloadWorldCatalogAsync(cancellationToken)
+                    .ConfigureAwait(false);
+                foreach (WorldSessionRegistry.ActiveWorldSession active in sessionRegistry.GetActiveSessions())
+                {
+                    lock (active.Session.SyncRoot)
+                    {
+                        active.Session.SkillTemplates = reloaded.Skills;
+                    }
+                }
+
+                await WriteJsonAsync(context, 200, new
+                {
+                    ok = true,
+                    source = (gameDataRepository as EmbeddedJsonCatalogLoader)?.ActiveSourceMode ?? "Catalog",
+                    elapsedMs = (gameDataRepository as EmbeddedJsonCatalogLoader)?.LastLoadElapsedMs ?? 0,
+                    skills = reloaded.Skills.Count,
+                    skillEffects = reloaded.SkillEffects?.Count ?? 0,
+                    npcs = reloaded.Npcs.Count,
+                    items = reloaded.Items.Count,
+                    zones = reloaded.Zones?.Count ?? 0
+                }, cancellationToken).ConfigureAwait(false);
                 return;
             }
 

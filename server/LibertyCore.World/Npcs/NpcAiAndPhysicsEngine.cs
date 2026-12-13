@@ -122,12 +122,14 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
                         DefenderCurrentHp: session.CurrentHp,
                         EnforceNonLethalFloor: session.ZoneId == WorldPacketRouter.TutorialZoneId));
 
-                int appliedDamage = session.GodMode ? 0 : npcHit.AppliedDamage;
+                int appliedDamage = session.GodMode ? 0 : ((Math.Max(0, npcHit.AppliedDamage) + 1) & ~1);
                 if (appliedDamage > 0)
                 {
-                    session.CurrentHp = Math.Max(session.ZoneId == WorldPacketRouter.TutorialZoneId ? 1 : 0, session.CurrentHp - appliedDamage);
+                    int minHp = session.ZoneId == WorldPacketRouter.TutorialZoneId ? 2 : 0;
+                    session.CurrentHp = Math.Max(minHp, (session.CurrentHp - appliedDamage) & ~1);
                     session.LastDamageTakenUtc = now;
                 }
+                int wirePlayerHp = session.CurrentHp & ~1;
 
                 // Flush damage event (0x12344A7F), player HP vital update (0x12346E77), and attack cooldown (0x12344479)
                 // atomically in a single LZ4 batch at HitFrameMs with zero extra tick delay.
@@ -144,7 +146,7 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
                             RawDamage = new ZoneStatIntValue { Value = session.GodMode ? 0 : ((Math.Max(0, npcHit.RawDamage) + 1) & ~1) },
                             HitCount = npcHit.HitCount,
                             AppliedDamage = new ZoneStatIntValue { Value = appliedDamage & ~1 },
-                            RemainingHp = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
+                            RemainingHp = new ZoneStatIntValue { Value = wirePlayerHp },
                             ReactionFlags = npcHit.ReactionFlags,
                             SkillHash = npcHit.SkillHash,
                             TargetTransform = new WorldTransform
@@ -161,8 +163,8 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
                         {
                             Delta = new ZonePlayerStatsDelta
                             {
-                                HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp },
-                                CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp },
+                                HpStateOrCurrent = new ZoneStatIntValue { Value = wirePlayerHp },
+                                CurrentHp = new ZoneStatIntValue { Value = wirePlayerHp },
                                 LevelSummary = new ZonePlayerLevelSummary
                                 {
                                     Summary = new ZonePlayerLevelValue { Id = 12, Value = session.ActiveWeaponSlot == 1 ? 804 : 3344 },
@@ -183,11 +185,25 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
                         }.ToByteArray())
                 ];
 
-                if (blockedByQ && session.ZoneId == WorldPacketRouter.TutorialZoneId && session.TutorialStage <= 2)
+                if (blockedByQ)
                 {
-                    hitBatch.Add(new RawPacketFrame(
-                        WorldOpcodes.ZoneCodexDialogNotifyS2C,
-                        new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DefenceAction_001" }.ToByteArray()));
+                    // Retail 110200.pcapng [672] & 231357.pcapng [693]: swap Q Defense slot to Counterattack variant on perfect parry.
+                    var parryBar = new ZoneActiveSkillBarNotify { PresetId = 1 };
+                    parryBar.Entries.Add(new ZoneActiveSkillEntry
+                    {
+                        SkillId = EquipmentAndWeaponHandler.GreatswordDefenseBaseId,
+                        EquippedVariantOrFlag = 1933593884u
+                    });
+                    hitBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneActiveSkillBarNotifyS2C, parryBar.ToByteArray()));
+
+                    if (session.ZoneId == WorldPacketRouter.TutorialZoneId && session.TutorialStage <= 2)
+                    {
+                        hitBatch.Add(new RawPacketFrame(
+                            WorldOpcodes.ZoneCodexDialogNotifyS2C,
+                            new ZoneCodexDialogNotify { CodexId = "CD_Tutorial_DefenceAction_001" }.ToByteArray()));
+                        // Retail 110200.pcapng [526..529]: unlock CO_Skill (Skills Tab 'K') upon blocking Boss 2's Fury Attack.
+                        TutorialDirector.AppendSkillsTabUnlock(hitBatch, now);
+                    }
                 }
 
                 outboundWriter.TryWrite(new RawPacketFrame(
@@ -217,8 +233,9 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
 
             if (!npc.IsAggroed || npc.AiState == NpcAiState.Idle)
             {
-                bool allowProximityAggro = withinAggroRadius;
-                bool allowEngagedAggro = isEngagedTarget && (withinAggroRadius || isDamaged);
+                bool withinLeashHysteresis = npcHomeDistSq <= (LeashRangeCm - 300.0f) * (LeashRangeCm - 300.0f);
+                bool allowProximityAggro = withinAggroRadius && withinLeashHysteresis;
+                bool allowEngagedAggro = isEngagedTarget && withinLeashHysteresis && (withinAggroRadius || isDamaged);
                 if (!allowProximityAggro && !allowEngagedAggro)
                 {
                     if (npc.PatrolWaypoints.Count >= 2)
@@ -294,35 +311,55 @@ public sealed class NpcAiAndPhysicsEngine(IGameDataRepository? gameDataRepositor
                     float step = MathF.Min(MathF.Max(0.0f, dist2D - (meleeReachCm - 30.0f)), MathF.Max(60.0f, moveSpeed * 0.25f));
                     if (dist2D > 1.0f && step > 1.0f)
                     {
-                        float nextX;
-                        float nextY;
-                        float nextZ;
-                        if (floorGrid.HasZone(session.ZoneId))
-                        {
-                            if (!floorGrid.TryStepAlongWalkableFloor(
-                                    session.ZoneId,
-                                    npc.X,
-                                    npc.Y,
-                                    npc.Z,
-                                    refX,
-                                    refY,
-                                    step,
-                                    maxNodeDistCm: 280.0f,
-                                    out nextX,
-                                    out nextY,
-                                    out nextZ))
-                            {
-                                // Do not walk off the walkable cave floor / below the map.
-                                continue;
-                            }
-                        }
-                        else
+                        float nextX = npc.X;
+                        float nextY = npc.Y;
+                        float nextZ = npc.Z;
+                        bool npcOnNav = floorGrid.HasZone(session.ZoneId) &&
+                            floorGrid.IsOnWalkableFloor(session.ZoneId, npc.X, npc.Y, maxDistCm: 300.0f, out _);
+                        bool steppedOnNav = floorGrid.HasZone(session.ZoneId) &&
+                            floorGrid.TryStepAlongWalkableFloor(
+                                session.ZoneId,
+                                npc.X,
+                                npc.Y,
+                                npc.Z,
+                                refX,
+                                refY,
+                                step,
+                                maxNodeDistCm: 280.0f,
+                                out nextX,
+                                out nextY,
+                                out nextZ) &&
+                            (((refX - nextX) * (refX - nextX)) + ((refY - nextY) * (refY - nextY))) < (dist2D - 5.0f) * (dist2D - 5.0f);
+                        if (!steppedOnNav)
                         {
                             float dirX = dx / dist2D;
                             float dirY = dy / dist2D;
-                            nextX = npc.X + (dirX * step);
-                            nextY = npc.Y + (dirY * step);
-                            nextZ = ComputeSafeNpcFloorZ(session, npc, floorGrid, nextX, nextY, refX, refY, refZ);
+                            float candX = npc.X + (dirX * step);
+                            float candY = npc.Y + (dirY * step);
+                            if (npcOnNav)
+                            {
+                                // NPC is on a mapped navmesh (e.g. Boss 2 in Room 2): never allow a straight-line
+                                // fallback to walk off the navmesh through cave rocks / below the map.
+                                if (floorGrid.IsOnWalkableFloor(session.ZoneId, candX, candY, maxDistCm: 280.0f, out float candZ))
+                                {
+                                    nextX = candX;
+                                    nextY = candY;
+                                    nextZ = candZ;
+                                }
+                                else
+                                {
+                                    nextX = npc.X;
+                                    nextY = npc.Y;
+                                    nextZ = npc.Z;
+                                }
+                            }
+                            else
+                            {
+                                // Unmapped region (e.g. Room 4): step directly toward target using safe floor Z.
+                                nextX = candX;
+                                nextY = candY;
+                                nextZ = ComputeSafeNpcFloorZ(session, npc, floorGrid, nextX, nextY, refX, refY, refZ);
+                            }
                         }
 
                         float nextHomeDx = nextX - npc.HomeX;

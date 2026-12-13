@@ -114,6 +114,22 @@ public sealed class EmbeddedJsonCatalogLoader : IGameDataRepository
         }
     }
 
+    public Task<WorldTemplateCatalog> ReloadWorldCatalogAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        lock (_loadLock)
+        {
+            WorldTemplateCatalog catalog = LoadFrozenCatalog();
+            Volatile.Write(ref _cachedCatalog, catalog);
+            _lazyLocalization = null;
+            _infoLogger?.Invoke(
+                $"EmbeddedJsonCatalogLoader hot-reloaded ({ActiveSourceMode}) in {LastLoadElapsedMs}ms: " +
+                $"Skills={catalog.Skills.Count}, SkillEffects={catalog.SkillEffects?.Count ?? 0}, " +
+                $"Npcs={catalog.Npcs.Count}, Items={catalog.Items.Count}, Zones={catalog.Zones?.Count ?? 0}.");
+            return Task.FromResult(catalog);
+        }
+    }
+
     public async Task<ZoneSafePointEntity> GetDefaultSafePointAsync(int zoneId, CancellationToken cancellationToken)
     {
         WorldTemplateCatalog catalog = CachedCatalog ?? await LoadWorldCatalogAsync(cancellationToken).ConfigureAwait(false);

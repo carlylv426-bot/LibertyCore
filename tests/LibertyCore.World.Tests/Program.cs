@@ -29,7 +29,8 @@ internal static class Program
         {
             int fromSeq = int.Parse(args[1]);
             int toSeq = int.Parse(args[2]);
-            IReadOnlyList<CapturedWorldFrame> all = PcapNgWorldStreamReader.ReadPort11000Frames(pcapPath);
+            string targetPcap = args.Length >= 4 ? args[3] : pcapPath;
+            IReadOnlyList<CapturedWorldFrame> all = PcapNgWorldStreamReader.ReadPort11000Frames(targetPcap);
             foreach (CapturedWorldFrame f in all.Where(x => x.SequenceIndex >= fromSeq && x.SequenceIndex <= toSeq))
             {
                 string hex = f.Payload.Length <= 24 ? Convert.ToHexString(f.Payload) : Convert.ToHexString(f.Payload.AsSpan(0, 24)) + "...";
@@ -738,8 +739,24 @@ internal static class Program
                 IsFinalHitOfCast = true
             });
 
+            // Simulate multi-hit Valiant Brawl (Hit 1 -> Hit 2 -> Hit 3 killing blow) to verify ALL stage hashes are ended
+            session.ActiveCastSkillHashes.Add(1912351328u);
+            session.ActiveCastSkillHashes.Add(1912482400u);
+            session.ActiveCastSkillHashes.Add(1910516320u);
+
             InvokeStepPendingPlayerHits(sim, session, outbound.Writer, DateTimeOffset.UtcNow);
             IReadOnlyList<RawPacketFrame> killFrames = DrainUnpacked(outbound);
+
+            HashSet<uint> endedInstanceHashes = killFrames
+                .Where(f => f.Opcode == WorldOpcodes.ZoneSkillInstanceEndNotifyS2C)
+                .Select(f => ZoneSkillInstanceEndNotify.Parser.ParseFrom(f.Payload.Span).InstanceHash)
+                .ToHashSet();
+            Assert(endedInstanceHashes.Contains(1912351328u) &&
+                   endedInstanceHashes.Contains(1912482400u) &&
+                   endedInstanceHashes.Contains(1910516320u),
+                "Multi-hit killing blow must emit 0x1234443B for EVERY stage hash (Hit 1, Hit 2, Hit 3) so WASD never locks");
+            Assert(session.ActiveCastSkillHashes.Count == 0,
+                "ActiveCastSkillHashes must be cleared after cast completion");
 
             Assert(session.TutorialStage >= 1, $"Expected TutorialStage >= 1 after killing 2020018, got {session.TutorialStage}");
             Assert(session.PendingCastEndAtUtc is null && session.ActionLockUntilUtc == DateTimeOffset.MinValue && session.ActiveCastMontageSeq == 0,
@@ -883,7 +900,7 @@ internal static class Program
             session.SpawnedNpcs[mobB.EntityId] = mobB;
             session.SpawnedNpcs[mobFar.EntityId] = mobFar;
 
-            var cleaveArea = reg.TryGet(1912351328u)!.Area;
+            var cleaveArea = reg.TryGet(1934119240u)!.Area;
             List<NpcRuntimeState> cleaved = LibertyCore.World.Combat.SkillAreaResolver.ResolveTargets(session, cleaveArea, mobA, 0, 0, 0);
             Assert(cleaved.Count == 2 && cleaved.Contains(mobA) && cleaved.Contains(mobB),
                 $"Greatsword Arc cleave must hit both nearby mobs (got {cleaved.Count})");
@@ -1186,11 +1203,8 @@ internal static class Program
                     ZoneSkillHitEffectNotify hitProto = ZoneSkillHitEffectNotify.Parser.ParseFrom(hitFrame.Payload.Span);
                     Assert(boss1.CurrentHp < prevHp && hitProto.RemainingHp.Value == boss1.CurrentHp,
                         $"Boss HP must drop live on each hit (prev={prevHp}, now={boss1.CurrentHp}, wire={hitProto.RemainingHp.Value})");
-                    if (boss1.CurrentHp > 0)
-                    {
-                        Assert(hitFrames.Any(f => f.Opcode == WorldOpcodes.ZoneActorStateNotifyS2C),
-                            "Live non-lethal hit must emit 0x12344A7B actor HP state sync");
-                    }
+                    Assert(!hitFrames.Any(f => f.Opcode == WorldOpcodes.ZoneActorStateNotifyS2C),
+                        "Normal hits must NOT stack 0x12344A7B (1896908552u) combat-lock states on the player");
 
                     prevHp = boss1.CurrentHp;
                 }
@@ -1201,22 +1215,49 @@ internal static class Program
                 }
             }
 
-            // 5. Retail 110200.pcapng (+18500ms & +63766ms): 6B 0x12344457 + 57B 0x12344473 engages 0-MP LMB basic attack!
+            // 5. With all 4 hotbar skills on cooldown, 57B 0x12344473 falls back cleanly to 0-MP LMB basic attack (no cooldown sweeps)
             if (boss1.CurrentHp > 0)
             {
                 session.ActionLockUntilUtc = DateTimeOffset.MinValue;
                 session.GlobalCooldownUntilUtc = DateTimeOffset.MinValue;
                 int mpBeforeLmb = session.CurrentMp;
-                await router.HandleFrameAsync(session, new RawPacketFrame(WorldOpcodes.ZoneSkillTriggerC2S, new byte[6]), outbound.Writer, CancellationToken.None);
-                Assert(DrainUnpacked(outbound).Count == 0, "6B 0x12344457 engage must emit 0 frames");
                 await router.HandleFrameAsync(session, new RawPacketFrame(WorldOpcodes.ZoneActionOrSkillCastC2S, new byte[57]), outbound.Writer, CancellationToken.None);
                 IReadOnlyList<RawPacketFrame> lmbFrames = DrainUnpacked(outbound);
                 ZoneEntityCombatStateNotify lmbCast = ZoneEntityCombatStateNotify.Parser.ParseFrom(
                     lmbFrames.First(f => f.Opcode == WorldOpcodes.ZoneEntityCombatStateNotifyS2C).Payload.Span);
                 Assert(lmbCast.StateHash == 1895908316u && session.CurrentMp == mpBeforeLmb,
-                    $"0x12344457 + 57B 0x12344473 must execute 0-MP LMB basic attack 1895908316u, got 0x{lmbCast.StateHash:X8}");
+                    $"57B 0x12344473 when hotbar skills are on cooldown must execute 0-MP LMB basic attack 1895908316u, got 0x{lmbCast.StateHash:X8}");
                 Assert(!lmbFrames.Any(f => f.Opcode == WorldOpcodes.ZoneFeatureUnlockNotifyS2C),
-                    "Engaged 57B LMB basic attack must never emit 0x12346F72 hotbar cooldown sweeps");
+                    "Fallback 57B LMB basic attack must never emit 0x12346F72 hotbar cooldown sweeps");
+            }
+
+            // 6. Fresh-session C2S 0x12344457 (6B) with ActionLockUntilUtc == DateTimeOffset.MinValue must not throw
+            //    ArgumentOutOfRangeException and must fire a 0-MP LMB basic attack cleanly.
+            if (boss1.CurrentHp > 0)
+            {
+                session.PendingPlayerHits.Clear();
+                session.ActionLockUntilUtc = DateTimeOffset.MinValue;
+                session.GlobalCooldownUntilUtc = DateTimeOffset.MinValue;
+                session.LastSkillCastUtc = DateTimeOffset.MinValue;
+                int mpBeforeTrigger = session.CurrentMp;
+                await router.HandleFrameAsync(session, new RawPacketFrame(WorldOpcodes.ZoneSkillTriggerC2S, new byte[6]), outbound.Writer, CancellationToken.None);
+                IReadOnlyList<RawPacketFrame> triggerFrames = DrainUnpacked(outbound);
+                Assert(triggerFrames.Any(f => f.Opcode == WorldOpcodes.ZoneEntityCombatStateNotifyS2C),
+                    "Fresh-session C2S 0x12344457 must emit S2C 0x12344474 basic attack without throwing");
+                Assert(session.CurrentMp == mpBeforeTrigger,
+                    "Fresh-session C2S 0x12344457 basic attack must cost 0 MP");
+                Assert(!triggerFrames.Any(f => f.Opcode == WorldOpcodes.ZoneFeatureUnlockNotifyS2C),
+                    "Fresh-session C2S 0x12344457 basic attack must not emit 0x12346F72 hotbar cooldown sweeps");
+
+                // 7. Follow-up 57B 0x12344473 arriving ~430ms after C2S 0x12344457 (as seen in 152442.log) must be
+                //    absorbed/routed as basic attack and must NEVER trigger Greatsword hotbar cooldowns (120/122/124/128).
+                session.AutoAttackEngagedUtc = DateTimeOffset.UtcNow.AddMilliseconds(-430);
+                session.LastAutoAttackUtc = DateTimeOffset.UtcNow.AddMilliseconds(-430);
+                session.SkillCooldownsUtc.Clear();
+                await router.HandleFrameAsync(session, new RawPacketFrame(WorldOpcodes.ZoneActionOrSkillCastC2S, new byte[57]), outbound.Writer, CancellationToken.None);
+                IReadOnlyList<RawPacketFrame> followUpFrames = DrainUnpacked(outbound);
+                Assert(!followUpFrames.Any(f => f.Opcode == WorldOpcodes.ZoneFeatureUnlockNotifyS2C),
+                    "57B 0x12344473 arriving 430ms after 0x12344457 must never trigger hotbar skill cooldowns");
             }
         });
 
@@ -1278,6 +1319,30 @@ internal static class Program
                 f.Opcode == WorldOpcodes.ZonePropStateNotifyS2C &&
                 ZonePropStateNotify.Parser.ParseFrom(f.Payload.Span).StateName == "FOS_OneState_FogWall_kLeave"),
                 "Boss 3 defeat must emit FOS_OneState_FogWall_kLeave to open FogWall 8247672");
+            Assert(stage3Frames.Any(f =>
+                f.Opcode == WorldOpcodes.ZoneQuestTimerStartS2C &&
+                ZoneQuestTimestampNotify.Parser.ParseFrom(f.Payload.Span).EntryId == LibertyCore.World.Handlers.TutorialDirector.ContentWeaponSwap),
+                "Boss 3 defeat / Weapon Swap prompt must emit S2C 0x12344629 CO_WeaponSwap (0x454B381629124EA3) to unlock 'Y'");
+
+            // 3b. Boss 2 Fury Attack defense unlock must emit S2C 0x12344629 CO_Skill (0x454B381B2910BC58) to unlock Skills Tab ('K')
+            session.Room2CodexUnlockFallbackUtc = now.AddSeconds(-1);
+            director.StepEncounterTriggers(session, now, outbound.Writer);
+            IReadOnlyList<RawPacketFrame> defUnlockFrames = DrainUnpacked(outbound);
+            Assert(defUnlockFrames.Any(f =>
+                f.Opcode == WorldOpcodes.ZoneQuestTimerStartS2C &&
+                ZoneQuestTimestampNotify.Parser.ParseFrom(f.Payload.Span).EntryId == LibertyCore.World.Handlers.TutorialDirector.ContentSkillTab),
+                "Boss 2 Fury Defense unlock must emit S2C 0x12344629 CO_Skill (0x454B381B2910BC58) to unlock Skills Tab");
+
+            // 3c. Room 4 enemy (2020048) defeat -> Stage 3 unlocks CO_PolymorphMobility (0x1234462D + 0x12344629) + Dash Morph 1000202u
+            var room4Mob = new NpcRuntimeState { EntityId = 26284886UL, NpcTemplateId = 2020048, MaxHp = 2600, CurrentHp = 0, IsHostile = true };
+            director.AdvanceOnNpcDefeated(session, room4Mob, now, outbound.Writer);
+            IReadOnlyList<RawPacketFrame> morphUnlockFrames = DrainUnpacked(outbound);
+            Assert(morphUnlockFrames.Any(f =>
+                f.Opcode == WorldOpcodes.ZoneQuestTimerStartS2C &&
+                ZoneQuestTimestampNotify.Parser.ParseFrom(f.Payload.Span).EntryId == LibertyCore.World.Handlers.TutorialDirector.ContentPolymorphMobility),
+                "Room 4 enemy defeat must emit S2C 0x12344629 CO_PolymorphMobility (0x454B385F2828CEB4) to unlock Dash Morph");
+            Assert(morphUnlockFrames.Any(f => f.Opcode == WorldOpcodes.ZoneDashMorphEquipAckS2C),
+                "Room 4 enemy defeat must emit S2C 0x12346FAB Dash Morph equip ack (1000202u)");
 
             // 4. Boss 4 (2020016) HP floor -> STOPs CS_FI_FD_NightmareGuide via 0x12344454 on closing cutscene
             var boss4 = new NpcRuntimeState { EntityId = 26683400UL, NpcTemplateId = 2020016, MaxHp = 2600, CurrentHp = 26, IsHostile = true };

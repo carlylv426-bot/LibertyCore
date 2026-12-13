@@ -6,15 +6,18 @@ rem LibertyCore: one double-click to build and start the unified local stack.
 rem Architecture:
 rem   1) server\LibertyCore.Host       -> ControlApi (:5000/:5001) + Gateway (:7000) + World (:11100/:11103) + DevAdmin (:11099)
 rem   2) tools\LibertyCore.PacketLogger -> Local proxy (10000->7000, 11000/22000->11100, 11003->11103)
-rem Usage: start-all.cmd [nobuild] [gm] [launcher]
+rem Usage: start-all.cmd [watch] [nobuild] [gm] [launcher]
+rem   watch    -> Runs LibertyCore.Host under 'dotnet watch' for live C# Hot Reload + JSON hot-reload
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
+set "WATCH=0"
 set "NOBUILD=0"
 set "LAUNCH_GM=0"
 set "LAUNCH_CLIENT=0"
 
 for %%A in (%*) do (
+  if /I "%%~A"=="watch" set "WATCH=1"
   if /I "%%~A"=="nobuild" set "NOBUILD=1"
   if /I "%%~A"=="gm" set "LAUNCH_GM=1"
   if /I "%%~A"=="launcher" set "LAUNCH_CLIENT=1"
@@ -54,7 +57,12 @@ echo.
 echo Starting LibertyCore services in separate windows...
 
 rem 1) Unified server host: ControlApi + Gateway + World + DevAdmin
-start "LibertyCore Host" /d "%ROOT%" cmd /k "chcp 65001>nul && echo [LibertyCore] Unified Host (ControlApi 5000/5001, Gateway 7000, World 11100/11103, DevAdmin 11099) && dotnet run --project server\LibertyCore.Host --no-build"
+if "%WATCH%"=="1" (
+  echo Starting LibertyCore Host in Hot Reload mode ^(dotnet watch + live tools\data\*.json reload^)...
+  start "LibertyCore Host (Hot Reload)" /d "%ROOT%" cmd /k "chcp 65001>nul && set DOTNET_ENVIRONMENT=Development && set DOTNET_WATCH_SUPPRESS_LAUNCH_BROWSER=1 && set DOTNET_USE_POLLING_FILE_WATCHER=1 && echo [LibertyCore] Unified Host [HOT RELOAD] (ControlApi 5000/5001, Gateway 7000, World 11100/11103, DevAdmin 11099) && dotnet watch run --project server\LibertyCore.Host"
+) else (
+  start "LibertyCore Host" /d "%ROOT%" cmd /k "chcp 65001>nul && set DOTNET_ENVIRONMENT=Development && echo [LibertyCore] Unified Host (ControlApi 5000/5001, Gateway 7000, World 11100/11103, DevAdmin 11099) && dotnet run --project server\LibertyCore.Host --no-build"
+)
 timeout /t 2 /nobreak >nul
 
 rem 2) PacketLogger local MITM proxy (10000->7000, 11000/22000->11100, 11003->11103)

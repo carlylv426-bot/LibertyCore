@@ -144,8 +144,8 @@ public sealed partial class WorldPacketRouter
     {
         Delta = new ZonePlayerStatsDelta
         {
-            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp },
-            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp },
+            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
+            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
             LevelSummary = new ZonePlayerLevelSummary
             {
                 Summary = new ZonePlayerLevelValue { Id = 12, Value = 3344 },
@@ -172,8 +172,8 @@ public sealed partial class WorldPacketRouter
     {
         Delta = new ZonePlayerStatsDelta
         {
-            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp },
-            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp },
+            HpStateOrCurrent = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
+            CurrentHp = new ZoneStatIntValue { Value = session.CurrentHp & ~1 },
             CurrentMp = new ZoneStatIntValue { Value = session.CurrentMp },
             CurrentStamina = new ZoneStatIntValue { Value = session.CurrentStamina },
             LevelSummary = new ZonePlayerLevelSummary
@@ -644,14 +644,14 @@ public sealed partial class WorldPacketRouter
         Flag10 = new ZoneSlotTabEntry { TabId = 2 },
         Transform = new WorldTransform
         {
-            // Verified 110200.pcapng [36]: Boss 1 (2020018) stands at Z=-51090.0f on the cave floor;
-            // spawning at -51118.74f sinks its capsule slightly below the floor mesh and triggers
-            // UE4's "Target is out of line of sight" until the boss takes its first move step.
+            // Verified 110200.pcapng [36]: Boss 1 (2020018) engages in the open clearing at (-856186.81, 630580.62, -51090.0);
+            // spawning further back at (-856244.6, 630745.3, -51118.74) places it behind/below the floor mesh and causes
+            // UE4's "Target is out of line of sight" on frame 0.
             Position = new WorldVector3
             {
-                X = npc.X,
-                Y = npc.Y,
-                Z = npc.NpcTemplateId == 2020018 && npc.Z < -51090.0f ? -51090.0f : npc.Z
+                X = npc.NpcTemplateId == 2020018 ? -856186.81f : npc.X,
+                Y = npc.NpcTemplateId == 2020018 ? 630580.62f : npc.Y,
+                Z = npc.NpcTemplateId == 2020018 ? -51090.0f : npc.Z
             },
             Heading = npc.Heading
         },

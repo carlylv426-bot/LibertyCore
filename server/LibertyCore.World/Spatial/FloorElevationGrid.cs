@@ -163,6 +163,34 @@ private static bool TryReadCell(JsonElement item, out FloorCell cell)
     public bool TryResolveFloorZ(uint zoneId, float x, float y, out float resolvedZ) =>
         TryResolveFloorZ(zoneId, x, y, float.NaN, float.PositiveInfinity, out resolvedZ);
 
+    public bool IsOnWalkableFloor(uint zoneId, float x, float y, float maxDistCm, out float floorZ)
+    {
+        floorZ = 0.0f;
+        if (!_zones.TryGetValue(zoneId, out FloorCell[]? cells) || cells.Length == 0)
+        {
+            return false;
+        }
+
+        float maxDistSq = maxDistCm * maxDistCm;
+        float bestDistSq = maxDistSq;
+        bool found = false;
+        for (int i = 0; i < cells.Length; i++)
+        {
+            FloorCell c = cells[i];
+            float dx = c.X - x;
+            float dy = c.Y - y;
+            float distSq = (dx * dx) + (dy * dy);
+            if (distSq <= bestDistSq)
+            {
+                bestDistSq = distSq;
+                floorZ = c.Z;
+                found = true;
+            }
+        }
+
+        return found;
+    }
+
     /// <summary>
     /// Resolves walkable floor Z near (<paramref name="x"/>, <paramref name="y"/>), filtering out
     /// upper/lower multi-level cave cells whose elevation differs from <paramref name="referenceZ"/>

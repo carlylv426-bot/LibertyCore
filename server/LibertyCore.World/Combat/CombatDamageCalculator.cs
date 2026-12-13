@@ -61,7 +61,7 @@ public readonly record struct CombatantStats(
     public static CombatantStats ForNpc(NpcRuntimeState npc, NpcTemplateEntity? template = null)
     {
         int level = Math.Max(1, template is { Level: > 0 } ? template.Level : npc.Level);
-        bool isTutorialMob = npc.NpcTemplateId is 2020018 or 2020020 or 20060008 or 2020050 or 2020016 or 20060016;
+        bool isTutorialMob = npc.NpcTemplateId is 2020018 or 2020020 or 20060008 or 2020046 or 2020048 or 20060004 or 2020050 or 2020016 or 20060016;
         int effectiveLevel = isTutorialMob ? Math.Min(level, 5) : level;
 
         float minDamage = npc.NpcTemplateId switch

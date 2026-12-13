@@ -126,10 +126,11 @@ public static class PcapNgWorldStreamReader
             {
                 byte[] unpacked = Lz4BlockCodec.DecodeBlock(payload);
                 int cursor = 0;
+                uint xorMask = assembler.DetectedXorMask;
                 while (cursor + GateFrameCodec.HeaderSize <= unpacked.Length)
                 {
                     uint maskedLen = BinaryPrimitives.ReadUInt32LittleEndian(unpacked.AsSpan(cursor));
-                    int totalLen = (int)(maskedLen ^ GateOpcodes.LegacyFrameLengthXorMask);
+                    int totalLen = (int)(maskedLen ^ xorMask);
                     if (totalLen < GateFrameCodec.HeaderSize || cursor + totalLen > unpacked.Length)
                     {
                         break;
@@ -263,6 +264,8 @@ public static class PcapNgWorldStreamReader
             }
         }
 
+        public uint DetectedXorMask { get; private set; }
+
         public bool TryDequeueFrame(out uint opcode, out byte[] payload)
         {
             opcode = 0;
@@ -274,7 +277,29 @@ public static class PcapNgWorldStreamReader
 
             byte[] header = [_buffer[0], _buffer[1], _buffer[2], _buffer[3], _buffer[4], _buffer[5], _buffer[6], _buffer[7]];
             uint maskedLen = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0, 4));
-            int totalLen = (int)(maskedLen ^ 0xB06C4A01u);
+            if (DetectedXorMask == 0)
+            {
+                int legacyLen = (int)(maskedLen ^ GateOpcodes.LegacyFrameLengthXorMask);
+                int modernLen = (int)(maskedLen ^ GateOpcodes.FrameLengthXorMask);
+                bool legacyValid = legacyLen >= GateFrameCodec.HeaderSize && legacyLen <= _buffer.Count && legacyLen < 1024;
+                bool modernValid = modernLen >= GateFrameCodec.HeaderSize && modernLen <= _buffer.Count && modernLen < 1024;
+                if (modernValid && !legacyValid)
+                {
+                    DetectedXorMask = GateOpcodes.FrameLengthXorMask;
+                }
+                else if (legacyValid && !modernValid)
+                {
+                    DetectedXorMask = GateOpcodes.LegacyFrameLengthXorMask;
+                }
+                else
+                {
+                    DetectedXorMask = legacyLen is >= GateFrameCodec.HeaderSize and <= 4 * 1024 * 1024
+                        ? GateOpcodes.LegacyFrameLengthXorMask
+                        : GateOpcodes.FrameLengthXorMask;
+                }
+            }
+
+            int totalLen = (int)(maskedLen ^ DetectedXorMask);
             if (totalLen < GateFrameCodec.HeaderSize || totalLen > 4 * 1024 * 1024)
             {
                 return false;

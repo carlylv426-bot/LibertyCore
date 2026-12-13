@@ -148,42 +148,8 @@ public sealed class CombatAndSkillEngine(
             }
 
             List<RawPacketFrame> impactBatch = [];
-            // Retail 110200.pcapng [285]/[288]: Valiant Brawl follow-up swings (1912482400, 1910516320) emit
-            // their own 0x12344474 swing-start packet only while the target is still alive (never on a killing blow,
-            // which would start a new un-cleared cast montage and lock WASD after kill).
-            if (!killedTarget && impact.SkillHash is 1912482400u or 1910516320u)
-            {
-                session.ActiveCastSkillHash = impact.SkillHash;
-                float cx = session.HasPlaintextPosition ? session.X : session.AnchorX;
-                float cy = session.HasPlaintextPosition ? session.Y : session.AnchorY;
-                float cz = session.HasPlaintextPosition ? session.Z : session.AnchorZ;
-                impactBatch.Add(new RawPacketFrame(
-                    WorldOpcodes.ZoneEntityCombatStateNotifyS2C,
-                    new ZoneEntityCombatStateNotify
-                    {
-                        EntityId = session.EntityId,
-                        Sequence = impact.CastSequence,
-                        ActionSlot3 = impact.ActionSlot3,
-                        StateHash = impact.SkillHash,
-                        TimerA = impact.SkillHash == 1912482400u ? 810 : 1214,
-                        TimerB = 1350,
-                        Transform = new WorldTransform
-                        {
-                            Position = new WorldVector3 { X = cx, Y = cy, Z = cz },
-                            Heading = WorldPacketRouter.ComputeWireHeading(targetNpc.X - cx, targetNpc.Y - cy)
-                        },
-                        PositionOnly = new WorldTransform
-                        {
-                            Position = new WorldVector3 { X = targetNpc.X, Y = targetNpc.Y, Z = targetNpc.Z }
-                        },
-                        OwnerOrFlag = targetNpc.EntityId,
-                        ServerTime = new GateTimestamp
-                        {
-                            Seconds = now.ToUnixTimeSeconds(),
-                            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
-                        }
-                    }.ToByteArray()));
-            }
+            // Keep all 3 Valiant Brawl hits under Hit 1's single 0x12344474 montage (like Strafing's 4 hits) so a
+            // mid-combo killing blow never orphans a secondary 0x12344474 root-motion montage and locks WASD.
 
             if (impact.IsFinalHitOfCast && !impact.ExecSyncSent)
             {
@@ -205,33 +171,6 @@ public sealed class CombatAndSkillEngine(
             }
 
             impactBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneSkillHitEffectNotifyS2C, hitEffect.ToByteArray()));
-
-            if (!killedTarget)
-            {
-                impactBatch.Add(new RawPacketFrame(
-                    WorldOpcodes.ZoneActorStateNotifyS2C,
-                    new ZoneActorStateNotify
-                    {
-                        StateHash = 1896908552u,
-                        EntityId = session.EntityId,
-                        SlotType = (uint)impact.CastSequence,
-                        TargetEntityId = targetNpc.EntityId,
-                        StateFlagA = targetNpc.MaxHp,
-                        StateFlagB = targetNpc.CurrentHp,
-                        LifeMode = 2,
-                        Transform = new WorldTransform
-                        {
-                            Position = new WorldVector3 { X = targetNpc.X, Y = targetNpc.Y, Z = targetNpc.Z },
-                            Heading = targetNpc.Heading
-                        },
-                        Sequence = 26,
-                        ParentHash = impact.SkillHash,
-                        ActorFlags = 2,
-                        AnimTime = impact.HitTimeMs,
-                        Flag15 = 1,
-                        Flag16 = 1
-                    }.ToByteArray()));
-            }
 
             if (impact.IsFinalHitOfCast || killedTarget)
             {
@@ -355,7 +294,7 @@ public sealed class CombatAndSkillEngine(
                 session.CurrentTargetEntityId = 0;
                 session.AutoAttackEngaged = false;
                 session.PendingPlayerHits.RemoveAll(h => h.TargetEntityId == targetNpc.EntityId);
-                EmitCastCompletePackets(session, outboundWriter);
+                EmitCastCompletePackets(session, outboundWriter, impact.SkillHash);
 
                 outboundWriter.TryWrite(new RawPacketFrame(
                     WorldOpcodes.ZoneTargetSelectNotifyS2C,
@@ -427,7 +366,8 @@ public sealed class CombatAndSkillEngine(
 
     public static void EmitCastCompletePackets(
         WorldSessionState session,
-        ChannelWriter<RawPacketFrame> outboundWriter)
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        uint extraEndingSkillHash = 0u)
     {
         uint activeAutoBaseId = session.ActiveWeaponSlot == 1
             ? EquipmentAndWeaponHandler.SecondaryAutoBaseId
@@ -455,20 +395,33 @@ public sealed class CombatAndSkillEngine(
                 }.ToByteArray()));
         }
 
-        // Verified 231357.pcapng [350..351], [897..898], [1155..1156]:
-        // Flag2=0 (omitted) on 0x1234443B and 0x1234444A clears UE4's "Skill pending" state cleanly.
+        // Verified 231357.pcapng [350..351], [897..898], [1155..1156] & 134548.log (+106696ms):
+        // Emit 0x1234443B (Flag2=0) for every distinct active variant, multi-hit sub-stage (e.g. Valiant Brawl Hit 2/3),
+        // parent hotbar skill ID (e.g. 1897769536u), and active auto-attack base ID so UE4 never remains stuck in
+        // root-motion WASD lock or "Skill pending" after a multi-hit killing blow.
         uint activeSkillHash = session.ActiveCastSkillHash;
+        uint activeParentSkillId = session.ActiveCastParentSkillId;
         session.ActiveCastSkillHash = 0;
-        if (activeSkillHash != 0u && activeSkillHash != activeAutoBaseId)
+        session.ActiveCastParentSkillId = 0;
+
+        HashSet<uint> hashesToEnd = [];
+        foreach (uint trackedHash in session.ActiveCastSkillHashes)
+        {
+            if (trackedHash != 0u) hashesToEnd.Add(trackedHash);
+        }
+        session.ActiveCastSkillHashes.Clear();
+        if (activeSkillHash != 0u) hashesToEnd.Add(activeSkillHash);
+        if (extraEndingSkillHash != 0u) hashesToEnd.Add(extraEndingSkillHash);
+        if (activeParentSkillId != 0u) hashesToEnd.Add(activeParentSkillId);
+        hashesToEnd.Add(activeAutoBaseId);
+
+        foreach (uint hash in hashesToEnd)
         {
             outboundWriter.TryWrite(new RawPacketFrame(
                 WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
-                new ZoneSkillInstanceEndNotify { InstanceHash = activeSkillHash, Flag2 = 0 }.ToByteArray()));
+                new ZoneSkillInstanceEndNotify { InstanceHash = hash, Flag2 = 0 }.ToByteArray()));
         }
 
-        outboundWriter.TryWrite(new RawPacketFrame(
-            WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
-            new ZoneSkillInstanceEndNotify { InstanceHash = activeAutoBaseId, Flag2 = 0 }.ToByteArray()));
         outboundWriter.TryWrite(new RawPacketFrame(
             WorldOpcodes.ZoneSkillCastEndNotifyS2C,
             new ZoneSkillCastEndNotify { EntityId = session.EntityId, Flag2 = 0 }.ToByteArray()));

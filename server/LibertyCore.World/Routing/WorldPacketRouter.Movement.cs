@@ -235,6 +235,12 @@ public sealed partial class WorldPacketRouter
             actionSlot = session.ActionSlotSequence += 2;
             targetId = session.CurrentTargetEntityId > 1 ? session.CurrentTargetEntityId : 1UL;
             session.DashGraceUntilUtc = DateTimeOffset.UtcNow.AddSeconds(3);
+            // Verified 231357.pcapng [1287..1292]: 0x12344443 -> 0x12344444 starts a charged bow cast (1929163952u);
+            // save its exact CastSequence + ActionSlot3 so the release 0x12344473 emits matching 0x12344474.
+            session.PendingChargeSkillHash = 1929163952u;
+            session.PendingChargeSequence = castSeq;
+            session.PendingChargeActionSlot3 = actionSlot;
+            session.PendingChargeStartedUtc = DateTimeOffset.UtcNow;
         }
 
         // Verified 62B 0x12344444 payload from 231357.pcapng [1288].
@@ -357,10 +363,14 @@ public sealed partial class WorldPacketRouter
         {
             lock (session.SyncRoot)
             {
-                float moveCreditStep = session.IsMorphed ? 1000.0f : 650.0f;
+                DateTimeOffset now = DateTimeOffset.UtcNow;
+                double dtSec = session.LastMovePacketUtc == DateTimeOffset.MinValue
+                    ? 0.5
+                    : Math.Clamp((now - session.LastMovePacketUtc).TotalSeconds, 0.05, 1.2);
+                float moveCreditStep = MathF.Max(280.0f, (float)(dtSec * (session.IsMorphed ? 1050.0 : 680.0)));
                 session.EncryptedMoveCreditCm = MathF.Min(15000.0f, session.EncryptedMoveCreditCm + moveCreditStep);
                 session.EncryptedStepsWithoutCast++;
-                session.LastMovePacketUtc = DateTimeOffset.UtcNow;
+                session.LastMovePacketUtc = now;
 
                 bool hasNearbyThreat = session.SpawnedNpcs.Values.Any(n =>
                     n.IsHostile &&
@@ -416,6 +426,17 @@ public sealed partial class WorldPacketRouter
         }
         else
         {
+            lock (session.SyncRoot)
+            {
+                session.HasPlaintextPosition = false;
+                session.EncryptedMoveCreditCm = MathF.Min(15000.0f, session.EncryptedMoveCreditCm + 250.0f);
+                session.LastMovePacketUtc = DateTimeOffset.UtcNow;
+                if (session.TutorialStage >= 1)
+                {
+                    AdvanceAnchorAlongExploration(session, _floorGrid);
+                }
+            }
+
             logger.LogDebug(
                 "World [C2S] EntityStop (0x{Opcode:X8}, encrypted {Len}B) acknowledged silently on session {SessionId}.",
                 WorldOpcodes.ZoneEntityStopC2S,
@@ -456,7 +477,8 @@ public sealed partial class WorldPacketRouter
         {
             lock (session.SyncRoot)
             {
-                session.EncryptedMoveCreditCm = MathF.Min(15000.0f, session.EncryptedMoveCreditCm + 450.0f);
+                session.HasPlaintextPosition = false;
+                session.EncryptedMoveCreditCm = MathF.Min(15000.0f, session.EncryptedMoveCreditCm + 600.0f);
                 session.EncryptedStepsWithoutCast++;
                 session.LastMovePacketUtc = DateTimeOffset.UtcNow;
                 AdvanceAnchorAlongExploration(session, _floorGrid);
@@ -530,7 +552,7 @@ public sealed partial class WorldPacketRouter
 
     internal static void AdvanceAnchorAlongExploration(WorldSessionState session, FloorElevationGrid? floorGrid = null)
     {
-        if (session.EncryptedMoveCreditCm < 450.0f)
+        if (session.EncryptedMoveCreditCm < 250.0f)
         {
             return;
         }
@@ -569,7 +591,7 @@ public sealed partial class WorldPacketRouter
             return;
         }
 
-        float maxStep = session.IsMorphed ? 1000.0f : 800.0f;
+        float maxStep = session.IsMorphed ? 1150.0f : 900.0f;
         float step = MathF.Min(dist2D - approachStopDist, MathF.Min(session.EncryptedMoveCreditCm, maxStep));
         if (step <= 1.0f || dist2D <= 1.0f)
         {
@@ -650,8 +672,9 @@ public sealed partial class WorldPacketRouter
         float kiteStepCm = session.IsMorphed ? 380.0f : 260.0f;
         float rawNextX = session.AnchorX + (dirX * kiteStepCm);
         float rawNextY = session.AnchorY + (dirY * kiteStepCm);
-        if (floorGrid is not null &&
-            floorGrid.TryClampDashPath(
+        if (floorGrid is not null && floorGrid.HasZone(session.ZoneId))
+        {
+            if (floorGrid.TryClampDashPath(
                 session.ZoneId,
                 session.AnchorX,
                 session.AnchorY,
@@ -662,10 +685,14 @@ public sealed partial class WorldPacketRouter
                 out float clampedX,
                 out float clampedY,
                 out float clampedZ))
-        {
-            session.AnchorX = clampedX;
-            session.AnchorY = clampedY;
-            session.AnchorZ = MathF.Max(clampedZ, MathF.Min(session.Z, nearestThreat.HomeZ) - 40.0f);
+            {
+                session.AnchorX = clampedX;
+                session.AnchorY = clampedY;
+                session.AnchorZ = MathF.Max(clampedZ, MathF.Min(session.Z, nearestThreat.HomeZ) - 40.0f);
+            }
+            // If TryClampDashPath fails in a mapped zone, refuse to push session.Anchor off the cliff/navmesh
+            // (previously pushed Anchor to (-855597, 629447) 12m behind Boss 1 spawn, causing Precision Dash to
+            // teleport the player below the map).
         }
         else
         {

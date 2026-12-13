@@ -529,11 +529,11 @@ public sealed class SkillDefinitionRegistry
             Area: new SkillAreaSpec(SkillAreaShape.SingleTarget, 0f, 0f, 1),
             Effects: [new SkillEffectSpec(SkillEffectKind.DefenseGuard, DurationMs: 2500)]));
 
-        // --- Greatsword 4-Hit LMB Basic Attack Chain ---
-        reg.Register(new SkillDefinition("Greatsword Slash I", 1895908316u, 1897506892u, 1896301532u, 0, SkillCategory.BasicAttack, 350, 0, 0, 860, 0, 1, 82, 230, 520, 1398, 1350, 30, 860, gsCleaveArea, []));
-        reg.Register(new SkillDefinition("Greatsword Slash II", 1896825994u, 1897506892u, 1897350784u, 0, SkillCategory.BasicAttack, 350, 0, 0, 990, 0, 1, 104, 140, 438, 1398, 1350, 118, 990, gsCleaveArea, [], ChainPrevHash: 1895908316u));
-        reg.Register(new SkillDefinition("Greatsword Slash III", 1896694938u, 1897506892u, 1897219732u, 0, SkillCategory.BasicAttack, 350, 0, 0, 840, 0, 1, 112, 265, 800, 1200, 1350, 162, 840, gsCleaveArea, [], ChainPrevHash: 1896825994u));
-        reg.Register(new SkillDefinition("Greatsword Slash IV", 1897088176u, 1897506892u, 1897612968u, 0, SkillCategory.BasicAttack, 350, 0, 0, 870, 0, 1, 96, 140, 520, 1398, 1350, 142, 870, gsCleaveArea, [], ChainPrevHash: 1896694938u));
+        // --- Greatsword 4-Hit LMB Basic Attack Chain (Single-Target) ---
+        reg.Register(new SkillDefinition("Greatsword Slash I", 1895908316u, 1897506892u, 1896301532u, 0, SkillCategory.BasicAttack, 350, 0, 0, 860, 0, 1, 82, 230, 520, 1398, 1350, 30, 860, gsSingleArea, []));
+        reg.Register(new SkillDefinition("Greatsword Slash II", 1896825994u, 1897506892u, 1897350784u, 0, SkillCategory.BasicAttack, 350, 0, 0, 990, 0, 1, 104, 140, 438, 1398, 1350, 118, 990, gsSingleArea, [], ChainPrevHash: 1895908316u));
+        reg.Register(new SkillDefinition("Greatsword Slash III", 1896694938u, 1897506892u, 1897219732u, 0, SkillCategory.BasicAttack, 350, 0, 0, 840, 0, 1, 112, 265, 800, 1200, 1350, 162, 840, gsSingleArea, [], ChainPrevHash: 1896825994u));
+        reg.Register(new SkillDefinition("Greatsword Slash IV", 1897088176u, 1897506892u, 1897612968u, 0, SkillCategory.BasicAttack, 350, 0, 0, 870, 0, 1, 96, 140, 520, 1398, 1350, 142, 870, gsSingleArea, [], ChainPrevHash: 1896694938u));
 
         // --- Secondary / Longbow 3-Hit LMB Basic Attack Chain ---
         reg.Register(new SkillDefinition("Longbow Shot I", 1895103854u, 1895118858u, 1894972782u, 1, SkillCategory.BasicAttack, 1450, 0, 0, 820, 0, 1, 126, 160, 480, 1188, 1350, 140, 820, bowProjectileArea, []));
@@ -541,20 +541,20 @@ public sealed class SkillDefinitionRegistry
         reg.Register(new SkillDefinition("Longbow Shot III", 1894915604u, 1895118858u, 1891332288u, 1, SkillCategory.BasicAttack, 1450, 0, 0, 960, 0, 1, 164, 170, 520, 1848, 1350, 32, 960, bowProjectileArea, [], ChainPrevHash: 1895046634u));
 
         // --- Greatsword Active Skills (Tutorial Hotbar) ---
-        reg.Register(new SkillDefinition("Valiant Brawl", 1912351328u, 1897769536u, 1910778464u, 0, SkillCategory.AoECleave, 350, 34, 0, 6000, 120, 1, 116, 135, 198, 674, 1350, 118, 650, gsCleaveArea, []), addToHotbar: true);
+        reg.Register(new SkillDefinition("Valiant Brawl", 1912351328u, 1897769536u, 1910778464u, 0, SkillCategory.ActiveSkill, 350, 34, 0, 6000, 120, 1, 116, 135, 198, 674, 1350, 118, 650, gsSingleArea, []), addToHotbar: true);
         reg.Register(new SkillDefinition("Precision Dash", 1911937964u, 1898294348u, 1882443436u, 0, SkillCategory.DashGapCloser, 1450, 90, 0, 30000, 122, 1, 108, 160, 220, 944, 1350, 106, 820, gsSingleArea, [new SkillEffectSpec(SkillEffectKind.Dash, Magnitude: 1200)]), addToHotbar: true);
         reg.Register(new SkillDefinition("Stunning Blow", 1911735536u, 1898032096u, 1897039624u, 0, SkillCategory.ActiveSkill, 350, 108, 0, 48000, 124, 1, 146, 170, 444, 1350, 1350, 136, 920, gsSingleArea, [new SkillEffectSpec(SkillEffectKind.Stun, DurationMs: 2000)]), addToHotbar: true);
         reg.Register(new SkillDefinition("Guillotine Blade", 1934119240u, 1898819232u, 1881660954u, 0, SkillCategory.AoECleave, 350, 164, 0, 24000, 128, 1, 494, 620, 1106, 2024, 1350, 186, 1200, gsCleaveArea, []), addToHotbar: true);
 
         // --- Greatsword Follow-up Chain Variants ---
-        reg.Register(new SkillDefinition("Valiant Brawl II", 1912482400u, 1897769536u, 1910778464u, 0, SkillCategory.AoECleave, 320, 30, 0, 12000, 120, 1, 116, 135, 198, 810, 1350, 100, 650, gsCleaveArea, [], ChainPrevHash: 1912351328u), addToHotbar: true);
-        reg.Register(new SkillDefinition("Valiant Brawl Finisher", 1910516320u, 1897769536u, 1905880654u, 0, SkillCategory.AoECleave, 320, 45, 0, 18000, 120, 1, 184, 315, 598, 1214, 1350, 124, 920, gsCleaveArea, [], ChainPrevHash: 1912482400u), addToHotbar: true);
+        reg.Register(new SkillDefinition("Valiant Brawl II", 1912482400u, 1897769536u, 1910778464u, 0, SkillCategory.ActiveSkill, 320, 30, 0, 12000, 120, 1, 116, 135, 198, 810, 1350, 100, 650, gsSingleArea, [], ChainPrevHash: 1912351328u), addToHotbar: true);
+        reg.Register(new SkillDefinition("Valiant Brawl Finisher", 1910516320u, 1897769536u, 1905880654u, 0, SkillCategory.ActiveSkill, 320, 45, 0, 18000, 120, 1, 184, 315, 598, 1214, 1350, 124, 920, gsSingleArea, [], ChainPrevHash: 1912482400u), addToHotbar: true);
 
         // --- Longbow / Secondary Active Skills (Tutorial Stage >= 2) ---
         reg.Register(new SkillDefinition("Decisive Sniping", 1924544902u, 1895119842u, 1894979982u, 1, SkillCategory.Projectile, 1450, 54, 0, 12000, 152, 1, 356, 440, 1014, 2024, 1350, 156, 1200, bowProjectileArea, []), addToHotbar: true);
         reg.Register(new SkillDefinition("Ensnaring Arrow", 1927947934u, 1894858088u, 1927816886u, 1, SkillCategory.Projectile, 1450, 50, 0, 18000, 142, 1, 184, 300, 650, 1350, 1350, 100, 950, bowProjectileArea, [new SkillEffectSpec(SkillEffectKind.Bind, DurationMs: 2000)]), addToHotbar: true);
         reg.Register(new SkillDefinition("Zephyr's Nock", 1929163952u, 1894071908u, 1928650306u, 1, SkillCategory.Projectile, 1450, 62, 0, 12000, 140, 1, 374, 260, 550, 606, 1350, 56, 700, bowProjectileArea, []), addToHotbar: true);
-        reg.Register(new SkillDefinition("Strafing", 1891348088u, 1891454478u, 1891149490u, 1, SkillCategory.Projectile, 1450, 254, 0, 30000, 148, 4, 130, 355, 766, 1350, 1350, 176, 1100, bowAoeArea, []), addToHotbar: true);
+        reg.Register(new SkillDefinition("Strafing", 1891348088u, 1891454478u, 1891149490u, 1, SkillCategory.Projectile, 1450, 254, 0, 30000, 148, 4, 130, 355, 766, 1350, 1350, 176, 1100, bowProjectileArea, []), addToHotbar: true);
 
         return reg;
     }

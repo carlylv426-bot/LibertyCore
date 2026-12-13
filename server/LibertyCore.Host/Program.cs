@@ -53,6 +53,7 @@ builder.Services.AddHostedService<TcpGatewayService>();
 builder.Services.AddHostedService<WorldSimulationService>();
 builder.Services.AddHostedService<WorldTcpServerService>();
 builder.Services.AddHostedService<LibertyCore.World.DevAdminApiService>();
+builder.Services.AddHostedService<LibertyCore.World.CatalogHotReloadService>();
 
 builder.WebHost.ConfigureKestrel(kestrelOptions =>
 {

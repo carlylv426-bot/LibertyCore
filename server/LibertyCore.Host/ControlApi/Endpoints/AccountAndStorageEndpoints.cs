@@ -209,6 +209,259 @@ public static class AccountAndStorageEndpoints
             });
         });
 
+        // Verified via captures/http_control_20261213.log:
+        // POST https://api.g.nc.com/fizz/v2.0/tokens {"bucket_name":"profileimage"}
+        app.MapPost("/fizz/v2.0/tokens", async (
+            HttpRequest httpRequest,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
+        {
+            byte[] body = await ReadRequestBytesAsync(httpRequest.Body, cancellationToken);
+            string bodyText = Utf8NoBom.GetString(body);
+            string bucketName = "profileimage";
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(bodyText);
+                if (doc.RootElement.TryGetProperty("bucket_name", out var bn) && bn.ValueKind == System.Text.Json.JsonValueKind.String)
+                {
+                    bucketName = bn.GetString() ?? "profileimage";
+                }
+            }
+            catch
+            {
+                // Ignore malformed JSON and default to profileimage.
+            }
+
+            string token = Convert.ToBase64String(Guid.NewGuid().ToByteArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+            string host = string.IsNullOrWhiteSpace(httpRequest.Host.Value) ? "api.g.nc.com" : httpRequest.Host.Value;
+            string uploadUrl = $"https://{host}/fizz/v2.0/files";
+
+            ILogger logger = loggerFactory.CreateLogger("LibertyCore.ControlApi.ProfileImage");
+            logger.LogInformation(
+                "Fizz token POST /fizz/v2.0/tokens bucket={BucketName}, reqId={ReqId} -> issued local upload token.",
+                bucketName,
+                httpRequest.Headers["NCSDK-ReqId"].ToString());
+
+            // TODO: Unverified wire field - confirm exact NCMop Fizz token keys from TL.log if client expects a specific alias.
+            return Results.Ok(new
+            {
+                bucket_name = bucketName,
+                token,
+                access_token = token,
+                upload_token = token,
+                upload_url = uploadUrl,
+                url = uploadUrl,
+                expires_in = 3600
+            });
+        });
+
+        // Local Fizz / ProfileImage binary upload handler (accepts raw PNG/JPEG or multipart/form-data).
+        async Task<IResult> HandlePortraitUploadAsync(
+            string? userId,
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken)
+        {
+            string rawUser = !string.IsNullOrWhiteSpace(userId)
+                ? userId
+                : httpRequest.Query["user_id"].FirstOrDefault() ?? "default";
+            string rawServer = httpRequest.Query["game_server_key"].FirstOrDefault() ?? "0";
+            string rawChar = httpRequest.Query["char_key"].FirstOrDefault() ?? "0";
+
+            if (!TrySanitizeSegment(rawUser, out string safeUser)
+                || !TrySanitizeSegment(rawServer, out string safeServer)
+                || !TrySanitizeSegment(rawChar, out string safeChar))
+            {
+                return Results.BadRequest();
+            }
+
+            byte[] imageBytes;
+            if (httpRequest.HasFormContentType)
+            {
+                IFormCollection form = await httpRequest.ReadFormAsync(cancellationToken);
+                IFormFile? file = form.Files.FirstOrDefault();
+                if (file is null || file.Length == 0)
+                {
+                    return Results.BadRequest();
+                }
+
+                await using Stream fileStream = file.OpenReadStream();
+                imageBytes = await ReadRequestBytesAsync(fileStream, cancellationToken);
+            }
+            else
+            {
+                imageBytes = await ReadRequestBytesAsync(httpRequest.Body, cancellationToken);
+            }
+
+            if (imageBytes.Length == 0)
+            {
+                return Results.BadRequest();
+            }
+
+            bool isJpeg = imageBytes.Length >= 3 && imageBytes[0] == 0xFF && imageBytes[1] == 0xD8 && imageBytes[2] == 0xFF;
+            string ext = isJpeg ? "jpg" : "png";
+            string fileName = $"{safeUser}_{safeServer}_{safeChar}.{ext}";
+            string capturesDir = ControlApiOptions.ResolveCapturesDirectory(options.Value.CapturesDirectory);
+            string portraitDir = Path.Combine(capturesDir, "profileimages");
+            Directory.CreateDirectory(portraitDir);
+
+            // Remove stale alternate extension for the same character key so GET always picks the latest upload.
+            string altPath = Path.Combine(portraitDir, $"{safeUser}_{safeServer}_{safeChar}.{(isJpeg ? "png" : "jpg")}");
+            if (File.Exists(altPath))
+            {
+                File.Delete(altPath);
+            }
+
+            string targetPath = Path.Combine(portraitDir, fileName);
+            await File.WriteAllBytesAsync(targetPath, imageBytes, cancellationToken);
+
+            string host = string.IsNullOrWhiteSpace(httpRequest.Host.Value) ? "api.g.nc.com" : httpRequest.Host.Value;
+            string imageUrl = $"https://{host}/profileimage/v1.0/files/{fileName}";
+
+            ILogger logger = loggerFactory.CreateLogger("LibertyCore.ControlApi.ProfileImage");
+            logger.LogInformation(
+                "ProfileImage upload persisted {ByteCount} bytes to {Path} -> {Url}.",
+                imageBytes.Length,
+                targetPath,
+                imageUrl);
+
+            // TODO: Unverified wire field - confirm exact upload ack keys from TL.log if client expects a specific alias.
+            return Results.Ok(new
+            {
+                file_id = fileName,
+                image_url = imageUrl,
+                profile_image_url = imageUrl,
+                normal_image_url = imageUrl,
+                small_image_url = imageUrl,
+                large_image_url = imageUrl,
+                url = imageUrl
+            });
+        }
+
+        app.MapPost("/fizz/v2.0/files", (
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
+            HandlePortraitUploadAsync(null, httpRequest, options, loggerFactory, cancellationToken));
+
+        app.MapPut("/fizz/v2.0/files", (
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
+            HandlePortraitUploadAsync(null, httpRequest, options, loggerFactory, cancellationToken));
+
+        app.MapPost("/profileimage/v1.0/game_profile_images/{userId}", (
+            string userId,
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
+            HandlePortraitUploadAsync(userId, httpRequest, options, loggerFactory, cancellationToken));
+
+        app.MapPut("/profileimage/v1.0/game_profile_images/{userId}", (
+            string userId,
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory,
+            CancellationToken cancellationToken) =>
+            HandlePortraitUploadAsync(userId, httpRequest, options, loggerFactory, cancellationToken));
+
+        // Verified via captures/http_control_20261213.log:
+        // GET https://api.g.nc.com/profileimage/v1.0/game_profile_images/{userId}?game_server_key=0&char_key=441197502&image_size=normal
+        app.MapGet("/profileimage/v1.0/game_profile_images/{userId}", (
+            string userId,
+            HttpRequest httpRequest,
+            IOptions<ControlApiOptions> options,
+            ILoggerFactory loggerFactory) =>
+        {
+            string rawServer = httpRequest.Query["game_server_key"].FirstOrDefault() ?? "0";
+            string rawChar = httpRequest.Query["char_key"].FirstOrDefault() ?? "0";
+            string imageSize = httpRequest.Query["image_size"].FirstOrDefault() ?? "normal";
+
+            if (!TrySanitizeSegment(userId, out string safeUser)
+                || !TrySanitizeSegment(rawServer, out string safeServer)
+                || !TrySanitizeSegment(rawChar, out string safeChar))
+            {
+                return Results.BadRequest();
+            }
+
+            string capturesDir = ControlApiOptions.ResolveCapturesDirectory(options.Value.CapturesDirectory);
+            string portraitDir = Path.Combine(capturesDir, "profileimages");
+            string[] candidates =
+            [
+                $"{safeUser}_{safeServer}_{safeChar}.png",
+                $"{safeUser}_{safeServer}_{safeChar}.jpg",
+                $"{safeUser}_0_{safeChar}.png",
+                $"{safeUser}_0_{safeChar}.jpg",
+                $"{safeUser}_0_0.png",
+                $"{safeUser}_0_0.jpg"
+            ];
+
+            string? matchedFile = candidates.FirstOrDefault(c => File.Exists(Path.Combine(portraitDir, c)));
+            ILogger logger = loggerFactory.CreateLogger("LibertyCore.ControlApi.ProfileImage");
+
+            if (matchedFile is null)
+            {
+                logger.LogDebug(
+                    "ProfileImage GET {UserId} (server={Server}, char={Char}, size={Size}) -> no local portrait yet.",
+                    safeUser,
+                    safeServer,
+                    safeChar,
+                    imageSize);
+                return Results.Content("{}", "application/json");
+            }
+
+            string host = string.IsNullOrWhiteSpace(httpRequest.Host.Value) ? "api.g.nc.com" : httpRequest.Host.Value;
+            string imageUrl = $"https://{host}/profileimage/v1.0/files/{matchedFile}";
+            logger.LogInformation(
+                "ProfileImage GET {UserId} (server={Server}, char={Char}, size={Size}) -> {Url}.",
+                safeUser,
+                safeServer,
+                safeChar,
+                imageSize,
+                imageUrl);
+
+            // TODO: Unverified wire field - confirm exact NCMop GET response property name from TL.log.
+            return Results.Ok(new
+            {
+                user_id = safeUser,
+                game_server_key = safeServer,
+                char_key = safeChar,
+                image_size = imageSize,
+                image_url = imageUrl,
+                profile_image_url = imageUrl,
+                normal_image_url = imageUrl,
+                small_image_url = imageUrl,
+                large_image_url = imageUrl,
+                url = imageUrl
+            });
+        });
+
+        app.MapGet("/profileimage/v1.0/files/{fileName}", (
+            string fileName,
+            IOptions<ControlApiOptions> options) =>
+        {
+            if (!TrySanitizeSegment(fileName, out string safeFile))
+            {
+                return Results.BadRequest();
+            }
+
+            string capturesDir = ControlApiOptions.ResolveCapturesDirectory(options.Value.CapturesDirectory);
+            string fullPath = Path.Combine(capturesDir, "profileimages", safeFile);
+            if (!File.Exists(fullPath))
+            {
+                return Results.NotFound();
+            }
+
+            string contentType = safeFile.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
+                ? "image/jpeg"
+                : "image/png";
+            return Results.File(fullPath, contentType);
+        });
+
         // Verified via captures/http_control_20261205.log (line 1801):
         // POST https://kilchoman.ncsoft.com/ (X-Amz-Target: Firehose_20150804.PutRecord)
         app.MapPost("/", (
