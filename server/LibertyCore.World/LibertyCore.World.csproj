@@ -1,10 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>LibertyCore.World</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>66454b6a-d997-42c3-a61b-9b04c277d1dd</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,6 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\LibertyCore.Shared\LibertyCore.Shared.csproj" />
+    <ProjectReference Include="..\LibertyCore.Core\LibertyCore.Core.csproj" />
+    <ProjectReference Include="..\LibertyCore.Protocol\LibertyCore.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\tools\data\*.json" LogicalName="LibertyCore.Data.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

@@ -258,7 +258,27 @@ Comparing `captures/tcp_10000_full.pcapng` (`213 KB`, `1,714` untruncated packet
 - **MaxMP (`Stat 28 = 3000`) & Secondary Weapon / Bow Support:**
   - Included `StatId = 28` (`MaxMp = session.MaxMp`) and `StatId = 200` (`MaxStamina`) in `0x12346E77` (`BuildStatsDeltaVitalsA/C`, `HandleSkillCast`, `StepSessionVitalsRegen`) and `0x12344437` (`BuildWeaponSwapStatsReply`) so the client HUD retains `MaxMp = 3000` across map loads and weapon swaps rather than falling back to Level-1 `450/450`.
   - Extended `ResolveEffectiveSkillSpec` to map `Bow`/`Longbow`/`Crossbow`/`Staff`/`Wand` `weapon_type` to `WeaponSlot = 1`, extended ranged off-hand profiles to `RangeCm = 1450`, and updated `BuildActiveSkillBar` (`0x12346878`) to omit only the inactive auto-attack base entry matching `231357.pcapng` (`[87]`/`[1249]`).
-- **Newly Observed `[C2S]` Opcodes (`124341.log`):** Logged `[C2S] 0x12344434` (`15B` encrypted, observed once at `+678s`) and `[C2S] 0x12347D85` (`118–119B` encrypted, observed twice at `+610s`) cleanly as `// TODO: Unverified wire field` (while `[C2S] 0x12344436` `0B` remains the verified Weapon Swap request from `231357.pcapng`).
+- **Newly Observed `[C2S]` Opcodes (`124341.log`):** Logged `[C2S] 0x12347D85` (`118–119B` encrypted, observed twice at `+610s`) cleanly as `// TODO: Unverified wire field` (while `[C2S] 0x12344436` `0B` remains the verified Weapon Swap request from `231357.pcapng`).
+
+### ESC Menu: Escape, Return to Character Selection, and Skills Menu (`captures/tcp_10000-11000-11003_live_20261213_121929.pcapng`)
+
+- **ESC -> Escape (`[268]..[305]`):**
+  - `[C2S] 0x12344434` (`15B` encrypted payload, `23B` total frame) initiates the Escape safe-point channel.
+  - `[S2C]` immediately responds with:
+    1. `0x12344474` (`ZoneEntityCombatStateNotify`: `StateHash=1892850994u`, `TimerA=21000` (`10.5s` channel * 2), `TimerB=2000`, `AliveFlag=1`, `OwnerOrFlag=1`).
+    2. `0x12346F72` (`ZoneTutorialFeatureUnlockNotify`: `FeatureId=30`, `DurationMs=1800000`, `RemainingMs=1800000` — 15m Escape cooldown).
+    3. `0x12344435` (`0B` ack).
+    4. `0x12344A7B` (`StateHash=1892989188u`, `SlotType=50`) + `0x12346F66` (`0B` movement lock during channel).
+  - After the `10.5s` channel completes (`[287]..[290]`): `[S2C] 0x12344A7B` (`StateHash=1804019852u`) + `0x12347A6C` (`ZoneEscapeWarpNotify`: `#1 destination`, `#2/#3 zone_guid`, `#5=13`, `#7=1`) + `0x12344432` (`0B` teleport trigger) + `0x12344A7C` (remove cast state).
+  - `[C2S] 0x12347A6D` (`0B` warp ack, `[291]`) -> `[S2C] 0x12347A79` (`ZoneEscapePositionConfirm`: `#1 { #1 position }`) + `0x12344A7C` + `0x12346F66 (#2=1)` (input unlock) + `0x12344474` (`StateHash=1893596776u` arrival animation).
+- **Skills Menu (`K`, `[322]..[323]`):**
+  - `[C2S] 0x1234686D` (`4B` encrypted payload, `12B` frame) queries/syncs Skills Menu state -> `[S2C] 0x1234686E` (`ZoneSkillMenuSyncResponse`, `#2 sync_state = A6 01` in open world / `A2 01` in tutorial).
+- **ESC -> Return to Character Selection (`[332]..[360]`):**
+  - `[C2S] 0x12347F60` (`0B` request, `[332]`) -> `[S2C] 0x12347F61` (`0B` ack, `[333]`) -> `[S2C]` cleanup (`0x12344A7C` actor state removals + `0x12346F7D` entity despawns) -> `[S2C] 0x12347F64` (`ZoneReturnToCharSelectNotify`: `#1 GateWorldTransferTicket { transfer_ticket = UUID, unknown_field_2 = 10936 }`, `[348]`).
+  - Client immediately disconnects from `:11000` and reconnects to Gate `:10000` (`0x1234F65D/5E` -> `0x1234F661/58` -> `0x1234F635/36` -> `0x1234F628/29` -> `0x1234F65A/5B` Character List).
+- **Tutorial Ground Shimmer / LevelSequence Start vs Stop (`231357.pcapng` & `110200.pcapng`):**
+  - `[S2C] 0x12344453` (`ZoneLevelSequenceStartNotify`: `#1 sequence_name`, `#2 elapsed_ms`, `#3 GateTimestamp start_time`) **starts** client LevelSequence/VFX trails: `CS_FI_FD_NightmareBaseLight_Wall` on Zone `20202` entry (`[103]/[104]`), **`CS_FI_FD_NightmareGuide`** (ground shimmer pathing trail) immediately after Boss 1 (`2020018`) defeat (`[263]/[285]`), and `CS_FI_FD_NightmareThunder` / `CS_FI_FD_NightmareThunder_Low` after Boss 2 (`2020020`) defeat (`[614..615]/[685..686]`).
+  - `[S2C] 0x12344454` (`ZoneLevelSequenceStopNotify` / `ZoneAudioCueNotify`: `#1 sequence_name`) **stops** a running LevelSequence (e.g., `CS_FI_FD_NightmareBaseLight_Wall` when FogWall `8247672` clears at `[802]/[930]`, `CS_FI_FD_NightmareThunder*` after thunder cue, and `CS_FI_FD_NightmareGuide` on Boss 4 cutscene).
 
 ### Combat Mechanics: `Q` Block Stamina, MP Costs, Range Validation & Auto-Weapon Swap (`231357.pcapng` & `122600.log`)
 
@@ -442,9 +462,13 @@ Comparing `captures/tcp_10000_full.pcapng` (`213 KB`, `1,714` untruncated packet
      ```
   3. `+25731ms` (`8` bytes): `09 4A 6C B0 5D F6 34 12` (`GateHeartbeat`)
   4. `+85736ms` (`8` bytes): `09 4A 6C B0 5D F6 34 12` (`GateHeartbeat`, ~60s interval)
-- **Verified Frame Header Proof (`uint32[0]` Length XOR Mask `0xB06C4A01`):**
-  - Frame #1/#3/#4: `0xB06C4A09 ^ 0xB06C4A01 = 0x00000008` (`8` bytes total = `8B` header + `0B` payload).
-  - Frame #2: `0xB06C4A62 ^ 0xB06C4A01 = 0x00000063` (`99` bytes total = `8B` header + `91B` payload).
+- **Verified Frame Header Proof (`uint32[0]` Length XOR Mask):**
+  - **Build `1.494.12.11121` (`0xB06C4DC2`, verified in `captures/tcp_10000_20261212_234404.log` & `tcp_10000_20261212_234836.log`):**
+    - Frame #1 (`WorldListRequest 0x1234F65D`): `0xB06C4DCA ^ 0xB06C4DC2 = 0x00000008` (`8` bytes total = `8B` header + `0B` payload).
+    - Frame #2 (`GateAuthRequest 0x1234F661`): `0xB06C4DA1 ^ 0xB06C4DC2 = 0x00000063` (`99` bytes total = `8B` header + `91B` payload).
+  - **Build `1.493.12.11086` (`0xB06C4A01`, legacy capture `captures/tcp_10000.pcapng`, auto-detected by `GateFrameCodec`):**
+    - Frame #1/#3/#4: `0xB06C4A09 ^ 0xB06C4A01 = 0x00000008` (`8` bytes total = `8B` header + `0B` payload).
+    - Frame #2: `0xB06C4A62 ^ 0xB06C4A01 = 0x00000063` (`99` bytes total = `8B` header + `91B` payload).
 - **Verified `proto3` Decode of Frame #2 (`0x1234F661` `GateAuthRequest`, `schemas/gateway.proto`, 91/91 payload bytes consumed, unencrypted):**
 
 | Field # | Wire Type | Proto Type & Field Name | Observed Value (`18:27:21`) | Verification Status |

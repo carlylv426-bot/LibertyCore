@@ -1,0 +1,80 @@
+@echo off
+setlocal EnableExtensions EnableDelayedExpansion
+chcp 65001 >nul
+
+rem LibertyCore: one double-click to build and start the unified local stack.
+rem Architecture:
+rem   1) server\LibertyCore.Host       -> ControlApi (:5000/:5001) + Gateway (:7000) + World (:11100/:11103) + DevAdmin (:11099)
+rem   2) tools\LibertyCore.PacketLogger -> Local proxy (10000->7000, 11000/22000->11100, 11003->11103)
+rem Usage: start-all.cmd [nobuild] [gm] [launcher]
+
+set "ROOT=%~dp0"
+if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
+set "NOBUILD=0"
+set "LAUNCH_GM=0"
+set "LAUNCH_CLIENT=0"
+
+for %%A in (%*) do (
+  if /I "%%~A"=="nobuild" set "NOBUILD=1"
+  if /I "%%~A"=="gm" set "LAUNCH_GM=1"
+  if /I "%%~A"=="launcher" set "LAUNCH_CLIENT=1"
+)
+
+echo.
+echo === LibertyCore: starting the local stack (Windows) ===
+echo Repository root: "%ROOT%"
+echo.
+
+cd /d "%ROOT%" || (
+  echo [ERROR] Could not change to the repository folder.
+  exit /b 1
+)
+
+call "%ROOT%\stop-all.cmd" >nul 2>&1
+
+if "%NOBUILD%"=="0" (
+  echo Building LibertyCore.sln ^(Debug^)...
+  dotnet build "%ROOT%\LibertyCore.sln" -c Debug --nologo -v q
+  if errorlevel 1 (
+    echo [ERROR] Build failed.
+    exit /b 1
+  )
+) else (
+  echo Skipping build ^(nobuild^).
+)
+
+if not exist "%ROOT%\server\LibertyCore.Host\bin\Debug\net11.0\LibertyCore.Host.dll" (
+  echo [ERROR] LibertyCore.Host.dll not found. Drop nobuild or run: dotnet build LibertyCore.sln
+  exit /b 1
+)
+
+if not exist "%ROOT%\logs" mkdir "%ROOT%\logs"
+
+echo.
+echo Starting LibertyCore services in separate windows...
+
+rem 1) Unified server host: ControlApi + Gateway + World + DevAdmin
+start "LibertyCore Host" /d "%ROOT%" cmd /k "chcp 65001>nul && echo [LibertyCore] Unified Host (ControlApi 5000/5001, Gateway 7000, World 11100/11103, DevAdmin 11099) && dotnet run --project server\LibertyCore.Host --no-build"
+timeout /t 2 /nobreak >nul
+
+rem 2) PacketLogger local MITM proxy (10000->7000, 11000/22000->11100, 11003->11103)
+start "LibertyCore PacketLogger" /d "%ROOT%" cmd /k "chcp 65001>nul && echo [LibertyCore] PacketLogger (local) && dotnet run --project tools\LibertyCore.PacketLogger --no-build -- --mode local"
+
+if "%LAUNCH_GM%"=="1" (
+  set "GM_EXE=%ROOT%\editor\bin\Debug\net11.0-windows\LibertyCore.GmTool.exe"
+  if exist "!GM_EXE!" (
+    echo Launching Solisium GM Console ^(LibertyCore.GmTool^)...
+    start "" "!GM_EXE!"
+  ) else (
+    echo [WARNING] LibertyCore.GmTool.exe not found at "!GM_EXE!".
+  )
+)
+
+if "%LAUNCH_CLIENT%"=="1" (
+  echo Launching LibertyCore.Launcher ^(--mode local^)...
+  start "LibertyCore Launcher" /d "%ROOT%" cmd /k "chcp 65001>nul && dotnet run --project launcher --no-build -- --mode local"
+)
+
+echo.
+echo LibertyCore Host + PacketLogger started. Run stop-all.cmd to stop everything cleanly.
+exit /b 0

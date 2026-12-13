@@ -1,0 +1,1207 @@
+using System.Buffers.Binary;
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
+using System.Security.Cryptography;
+using System.Threading.Channels;
+using Google.Protobuf;
+using LibertyCore.Shared.Ipc;
+using LibertyCore.Shared.Packets;
+using LibertyCore.Shared.Persistence;
+using LibertyCore.Shared.Protocol;
+using LibertyCore.Shared.World;
+using LibertyCore.World.Combat;
+using LibertyCore.World.Handlers;
+using LibertyCore.World.Simulation;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace LibertyCore.World.Networking;
+
+
+public sealed partial class WorldPacketRouter
+{
+    private bool HandleTargetSelect(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter)
+    {
+        // TODO: Unverified wire field — C2S 0x12346F23 is stream-encrypted post-key-exchange (5B=select, 2B=clear).
+        bool clearing = payload.Length <= 3;
+        ulong selectedTargetId = 1;
+        lock (session.SyncRoot)
+        {
+            if (!clearing)
+            {
+                ulong targetId = 1;
+                if (TryParseProto(payload.Span, ZoneTargetSelectNotify.Parser, out ZoneTargetSelectNotify? decoded) &&
+                    decoded.TargetEntityId > 1)
+                {
+                    targetId = decoded.TargetEntityId;
+                }
+                else
+                {
+                    float refX = session.HasPlaintextPosition ? session.X : session.AnchorX;
+                    float refY = session.HasPlaintextPosition ? session.Y : session.AnchorY;
+                    List<NpcRuntimeState> nearbyHostiles = session.SpawnedNpcs.Values
+                        .Where(n => n.CurrentHp > 0 && n.IsHostile)
+                        .OrderBy(n => ((n.X - refX) * (n.X - refX)) + ((n.Y - refY) * (n.Y - refY)))
+                        .ToList();
+
+                    if (nearbyHostiles.Count > 0)
+                    {
+                        // If the player re-selects target while already locked onto a nearby hostile and another
+                        // hostile is also within 16m, cycle to the other nearby monster instead of sticking on a stale ID.
+                        NpcRuntimeState? alternate = session.CurrentTargetEntityId > 0
+                            ? nearbyHostiles.FirstOrDefault(n =>
+                                n.EntityId != session.CurrentTargetEntityId &&
+                                (((n.X - refX) * (n.X - refX)) + ((n.Y - refY) * (n.Y - refY))) <= 1600.0f * 1600.0f)
+                            : null;
+                        targetId = (alternate ?? nearbyHostiles[0]).EntityId;
+                    }
+                }
+
+                session.CurrentTargetEntityId = targetId > 1 ? targetId : 0UL;
+                if (session.CurrentTargetEntityId > 0)
+                {
+                    session.PrimaryCombatNpcEntityId = session.CurrentTargetEntityId;
+                    selectedTargetId = session.CurrentTargetEntityId;
+                    if (!session.HasPlaintextPosition &&
+                        (session.EncryptedMoveCreditCm > 0.0f || session.EncryptedStepsWithoutCast > 0) &&
+                        session.SpawnedNpcs.TryGetValue(selectedTargetId, out NpcRuntimeState? selectedNpc))
+                    {
+                        AdvanceCombatAnchorByMoveCredit(
+                            session,
+                            selectedNpc,
+                            session.ActiveWeaponSlot == 1 ? 1000 : 280,
+                            _floorGrid);
+                    }
+                }
+            }
+            else
+            {
+                session.CurrentTargetEntityId = 0;
+                session.PrimaryCombatNpcEntityId = 0;
+                session.AutoAttackEngaged = false;
+            }
+        }
+
+        var notify = new ZoneTargetSelectNotify
+        {
+            SourceEntityId = session.EntityId,
+            TargetEntityId = clearing || selectedTargetId <= 1 ? 1UL : selectedTargetId,
+            Mode3 = 2,
+            OwnerEntityId = clearing || selectedTargetId <= 1 ? 1UL : session.EntityId
+        };
+        if (!clearing && selectedTargetId > 1)
+        {
+            notify.Mode5 = 2;
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneTargetSelectNotifyS2C, notify.ToByteArray()));
+        logger.LogInformation(
+            "World [C2S] TargetSelect (0x{Req:X8}, {Len}B, Clear={Clearing}) -> [S2C] 0x{Res:X8} Target={Target} on session {SessionId}.",
+            WorldOpcodes.ZoneTargetSelectC2S,
+            payload.Length,
+            clearing,
+            WorldOpcodes.ZoneTargetSelectNotifyS2C,
+            notify.TargetEntityId,
+            session.SessionId);
+
+        // Verified 110200.pcapng (+17291.9ms): TargetSelect (0x12346F23) only locks/clears target via 0x12346F2E;
+        // never auto-fire a basic attack here, otherwise clicking a hotbar skill without a target locked gets
+        // hijacked by a basic attack and AnimationLock before the paired 0x12344473 hotbar packet arrives.
+        return true;
+    }
+
+    private bool HandleSkillTrigger(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter)
+    {
+        _ = outboundWriter;
+        // Verified 110200.pcapng (+18500.4ms & +63766.1ms):
+        // C2S 0x12344457 (6B) is the LMB / 'E' auto-attack engage signal sent ~15ms before the 57B 0x12344473 basic swing.
+        // Mark AutoAttackEngaged=true (never fire a cast directly from 0x12344457) so the paired 57B 0x12344473 executes
+        // the 0-MP basic attack combo, while standalone 57B clicks without 0x12344457 execute active hotbar skills.
+        lock (session.SyncRoot)
+        {
+            session.AutoAttackEngaged = true;
+            session.AutoAttackEngagedUtc = DateTimeOffset.UtcNow;
+        }
+
+        logger.LogDebug(
+            "World [C2S] SkillTrigger (0x{Opcode:X8}, {Len}B, AutoAttackEngaged=true) on session {SessionId}.",
+            WorldOpcodes.ZoneSkillTriggerC2S,
+            payload.Length,
+            session.SessionId);
+        return true;
+    }
+
+    private bool HandleWeaponSwap(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        uint triggerOpcode = WorldOpcodes.ZoneWeaponSwapRequestC2S) =>
+        _equipmentHandler.HandleWeaponSwap(session, outboundWriter, triggerOpcode);
+
+    private bool HandleCombatStateToggle(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter)
+    {
+        uint activeAutoBaseId;
+        lock (session.SyncRoot)
+        {
+            activeAutoBaseId = session.ActiveWeaponSlot == 1 ? DaggerAutoBaseId : GreatswordAutoBaseId;
+            session.InCombatStance = false;
+            session.AutoAttackEngaged = false;
+            session.PendingCastEndAtUtc = null;
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(
+            WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
+            new ZoneSkillInstanceEndNotify { InstanceHash = activeAutoBaseId, Flag2 = 0 }.ToByteArray()));
+        outboundWriter.TryWrite(new RawPacketFrame(
+            WorldOpcodes.ZoneSkillCastEndNotifyS2C,
+            new ZoneSkillCastEndNotify { EntityId = session.EntityId, Flag2 = 0 }.ToByteArray()));
+        return true;
+    }
+
+    private const uint GreatswordAutoBaseId = 1897506892u;
+    private const uint DaggerAutoBaseId = 1895118858u;
+    private const float RangeToleranceCm = 150.0f;
+    public const int ActionLockInputBufferMs = 200;
+    public const int ComboResetIdleMs = 2600;
+
+    private readonly record struct SkillCastProfile(
+        uint SkillHash,
+        uint EffectId,
+        int TimerA,
+        int TimerB,
+        int HitCount,
+        int PerHitDamage,
+        int HitTimeMs,
+        int ReactionFlags,
+        int MpCost,
+        int ImpactDelayMs,
+        int RangeCm = 350,
+        int StaminaCost = 0,
+        int CooldownMs = 1000,
+        int WeaponSlot = 0,
+        uint ParentSkillId = 0,
+        int CooldownFeatureId = 0,
+        bool IsDefenseBlock = false,
+        int AnimationLockMs = 850);
+
+    private static readonly SkillCastProfile BlockSkillProfile =
+        new(1936926228u, 1909076552u, 4000, 2000, 0, 0, 4000, 70, 0, 0, RangeCm: 0, StaminaCost: 60, CooldownMs: 1000, WeaponSlot: 0, ParentSkillId: 1926432504u, CooldownFeatureId: 118, IsDefenseBlock: true, AnimationLockMs: 900);
+
+    private static readonly SkillCastProfile PrimaryRmbSkillProfile =
+        new(1912351328u, 1910778464u, 674, 1350, 3, 116, 198, 50, 34, 135, RangeCm: 350, CooldownMs: 9000, WeaponSlot: 0, ParentSkillId: 1897769536u, CooldownFeatureId: 120, AnimationLockMs: 1050);
+
+    private static readonly SkillCastProfile SecondaryRmbSkillProfile =
+        new(1924544902u, 1894979982u, 2024, 1350, 1, 356, 1014, 156, 54, 440, RangeCm: 1450, CooldownMs: 18000, WeaponSlot: 1, ParentSkillId: 1895119842u, CooldownFeatureId: 152, AnimationLockMs: 1200);
+
+    private static readonly SkillCastProfile[] GreatswordLmbProfiles =
+    [
+        // Verified Greatsword LMB 4-hit retail PCAP timings (231357.pcapng [625], [711]..[840]):
+        // Hit 0->1: 852-880ms, Hit 1->2: 984-1011ms, Hit 2->3: 838ms, Hit 3->0 reset: 870ms.
+        new(1895908316u, 1896301532u, 1398, 1350, 1, 82, 520, 30, 0, 230, RangeCm: 350, CooldownMs: 860, WeaponSlot: 0, ParentSkillId: 1897506892u, AnimationLockMs: 860),
+        new(1896825994u, 1897350784u, 1398, 1350, 1, 104, 438, 118, 0, 140, RangeCm: 350, CooldownMs: 990, WeaponSlot: 0, ParentSkillId: 1897506892u, AnimationLockMs: 990),
+        new(1896694938u, 1897219732u, 1200, 1350, 1, 112, 800, 162, 0, 265, RangeCm: 350, CooldownMs: 840, WeaponSlot: 0, ParentSkillId: 1897506892u, AnimationLockMs: 840),
+        new(1897088176u, 1897612968u, 1398, 1350, 1, 96, 520, 142, 0, 140, RangeCm: 350, CooldownMs: 870, WeaponSlot: 0, ParentSkillId: 1897506892u, AnimationLockMs: 870)
+    ];
+
+    private static readonly SkillCastProfile[] DaggerLmbProfiles =
+    [
+        // Verified Secondary LMB 3-hit TimerA/TimerB timings from 231357.pcapng ([1254]..[1268], [2261]..[2289])
+        new(1895103854u, 1894972782u, 1188, 1350, 1, 126, 480, 140, 0, 160, RangeCm: 1450, CooldownMs: 820, WeaponSlot: 1, ParentSkillId: 1895118858u, AnimationLockMs: 820),
+        new(1895046634u, 1891463244u, 930, 1350, 1, 140, 460, 52, 0, 150, RangeCm: 1450, CooldownMs: 780, WeaponSlot: 1, ParentSkillId: 1895118858u, AnimationLockMs: 780),
+        new(1894915604u, 1891332288u, 1848, 1350, 1, 164, 520, 32, 0, 170, RangeCm: 1450, CooldownMs: 960, WeaponSlot: 1, ParentSkillId: 1895118858u, AnimationLockMs: 960)
+    ];
+
+    private static readonly SkillCastProfile[] StarterHotbarProfiles =
+    [
+        // Greatsword hotbar active skills — real ms cooldowns (wire 0x12346F72 encodes 2x zigzag: 18000/30000/48000/24000 in 110200.pcapng)
+        new(1912351328u, 1910778464u, 674, 1350, 3, 116, 198, 50, 34, 135, RangeCm: 320, CooldownMs: 9000, WeaponSlot: 0, ParentSkillId: 1897769536u, CooldownFeatureId: 120, AnimationLockMs: 1050),
+        new(1911937964u, 1882443436u, 944, 1350, 1, 108, 220, 106, 90, 160, RangeCm: 1450, CooldownMs: 15000, WeaponSlot: 0, ParentSkillId: 1898294348u, CooldownFeatureId: 122, AnimationLockMs: 820),
+        new(1911735536u, 1897039624u, 1350, 1350, 1, 146, 444, 200, 108, 170, RangeCm: 350, CooldownMs: 24000, WeaponSlot: 0, ParentSkillId: 1898032096u, CooldownFeatureId: 124, AnimationLockMs: 920),
+        new(1934119240u, 1881267626u, 2024, 1350, 1, 494, 1106, 74, 164, 620, RangeCm: 350, CooldownMs: 12000, WeaponSlot: 0, ParentSkillId: 1898819232u, CooldownFeatureId: 128, AnimationLockMs: 1200),
+        // Longbow hotbar active skills — real ms cooldowns (wire 0x12346F72 encodes 2x zigzag: 36000/30000/12000/30000 in 110200.pcapng)
+        new(1924544902u, 1894979982u, 2024, 1350, 1, 356, 1014, 156, 54, 440, RangeCm: 1450, CooldownMs: 18000, WeaponSlot: 1, ParentSkillId: 1895119842u, CooldownFeatureId: 152, AnimationLockMs: 1200),
+        new(1927947934u, 1927816886u, 1350, 1350, 1, 184, 650, 100, 50, 300, RangeCm: 1450, CooldownMs: 15000, WeaponSlot: 1, ParentSkillId: 1894858088u, CooldownFeatureId: 142, AnimationLockMs: 950),
+        new(1929163952u, 1928650306u, 606, 1350, 1, 374, 550, 56, 62, 260, RangeCm: 1450, CooldownMs: 6000, WeaponSlot: 1, ParentSkillId: 1894071908u, CooldownFeatureId: 140, AnimationLockMs: 700),
+        new(1891348088u, 1891149490u, 1350, 1350, 4, 130, 766, 176, 254, 355, RangeCm: 1450, CooldownMs: 15000, WeaponSlot: 1, ParentSkillId: 1891454478u, CooldownFeatureId: 148, AnimationLockMs: 1100)
+    ];
+
+    private bool HandleSkillCast(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        bool forceRmbSkill = false,
+        bool forceBasicAttack = false,
+        uint sourceOpcode = WorldOpcodes.ZoneActionOrSkillCastC2S,
+        bool forceHotbarSkill = false)
+    {
+        // TODO: Unverified wire field — C2S 0x12344473 is stream-encrypted post-key-exchange; drive verified live 231357 skill profiles until C2S KDF is hooked.
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        int castSeq;
+        int actionSlot3;
+        int actorStateSeq = 0;
+        SkillCastProfile profile;
+        NpcRuntimeState? targetNpc = null;
+        bool autoLockedTarget = false;
+        bool emitCombatStance = false;
+        bool isLmbAutoAttack = false;
+        bool autoSwappedWeapon = false;
+        int activeWeaponSlot;
+        uint activeAutoBaseId;
+        uint nextComboVariantId = 0;
+        int levelSummaryValue;
+        int tier;
+        int effectiveMpCost;
+        int effectiveStaminaCost;
+        int effectiveRangeCm;
+        int effectiveCooldownMs;
+        int currentMp;
+        int maxMp;
+        int currentStamina;
+        float casterX;
+        float casterY;
+        float casterZ;
+        uint casterHeading;
+        bool isDashSkill = false;
+        ResolvedSkillExecution resolvedSpec = default;
+        string? rejectReason = null;
+        bool rejectedByAnimationLock = false;
+
+        lock (session.SyncRoot)
+        {
+            bool weaponSwapUnlocked = TutorialDirector.IsWeaponSwapUnlocked(session);
+            if (!weaponSwapUnlocked && session.ActiveWeaponSlot != 0)
+            {
+                session.ActiveWeaponSlot = 0;
+            }
+
+            activeWeaponSlot = session.ActiveWeaponSlot;
+            // Verified 110200.pcapng (build 1.494):
+            // - 70-71B 0x12344473 -> Q Defense Block (Iron Point Parry, FeatureId 118).
+            // - 54B 0x12344473 -> 0-MP LMB / 'E' basic attack combo (never emits hotbar cooldown sweeps).
+            // - 53B 0x12344473 -> RMB signature active skill (Valiant Brawl / Decisive Sniping).
+            // - 56B/57B 0x12344473:
+            //   * When AutoAttackEngaged (0x12344457 preceded it, +18500ms / +63766ms) AND either initial swing
+            //     after engage or normal auto-attack cadence (>=650ms since LastAutoAttackUtc) -> 0-MP LMB basic attack!
+            //   * When NOT AutoAttackEngaged (standalone hotbar click, +57099ms / +59036ms) OR woven (<650ms after
+            //     LastAutoAttackUtc, +22493ms / +80301ms) -> Active Greatsword/Longbow hotbar skill!
+            if (session.AutoAttackEngaged &&
+                session.LastAutoAttackUtc != DateTimeOffset.MinValue &&
+                (now - session.LastAutoAttackUtc) > TimeSpan.FromMilliseconds(3500) &&
+                (now - session.AutoAttackEngagedUtc) > TimeSpan.FromMilliseconds(3000))
+            {
+                session.AutoAttackEngaged = false;
+            }
+
+            bool isEngagedAuto57 = !forceRmbSkill && !forceHotbarSkill &&
+                                   payload.Length is >= 55 and <= 58 &&
+                                   session.AutoAttackEngaged &&
+                                   (session.LastAutoAttackUtc == DateTimeOffset.MinValue ||
+                                    (now - session.AutoAttackEngagedUtc) <= TimeSpan.FromMilliseconds(2000) ||
+                                    (now - session.LastAutoAttackUtc) >= TimeSpan.FromMilliseconds(650));
+            bool isLmbLength = !forceRmbSkill && !forceHotbarSkill && (payload.Length == 54 || isEngagedAuto57);
+            bool isRmbCast = !forceBasicAttack && !forceHotbarSkill && !isEngagedAuto57 && (forceRmbSkill || payload.Length == 53);
+
+            // Ignore paired 15B hotbar confirmation sub-packets arriving within 150ms of the primary cast packet
+            // so UE4's two-packet hotbar click doesn't self-reject with OnCooldown.
+            if (!forceBasicAttack && !forceHotbarSkill && !isLmbLength && !isRmbCast && payload.Length == 15 &&
+                (now - session.LastSkillCastUtc) < TimeSpan.FromMilliseconds(150))
+            {
+                return true;
+            }
+
+            if (payload.Length >= 70 && !forceRmbSkill && !forceBasicAttack && !forceHotbarSkill)
+            {
+                // 70-71B C2S 0x12344473 matches verified 'Q' defense/block cast in 231357.pcapng.
+                // Resolve weapon-specific defense binding (auto-swapping to Greatsword when Iron Point Parry 1936926228u is cast from Longbow).
+                profile = ResolveDefenseCastProfile(session);
+            }
+            else if (forceBasicAttack || isLmbLength)
+            {
+                // Verified 54B C2S 0x12344473 (PROTOCOL.md) maps to 0-MP LMB basic attack combo for the active weapon.
+                // Reset ComboIndex to 0 if the player paused attacking longer than ComboResetIdleMs (2600ms).
+                if (session.LastAutoAttackUtc != DateTimeOffset.MinValue &&
+                    (now - session.LastAutoAttackUtc) > TimeSpan.FromMilliseconds(ComboResetIdleMs))
+                {
+                    session.AutoAttackComboStep = 0;
+                }
+
+                isLmbAutoAttack = true;
+                SkillCastProfile[] lmbChain = activeWeaponSlot == 1 ? DaggerLmbProfiles : GreatswordLmbProfiles;
+                int currentStep = session.AutoAttackComboStep % lmbChain.Length;
+                profile = lmbChain[currentStep];
+            }
+            else if (isRmbCast)
+            {
+                // Verified 53B C2S 0x12344473 ([642]) executes the active weapon's RMB signature skill.
+                profile = activeWeaponSlot == 1 ? SecondaryRmbSkillProfile : PrimaryRmbSkillProfile;
+            }
+            else
+            {
+                // Gate 1 / Room 2 lock: only cycle active weapon's hotbar skills (WeaponSlot == activeWeaponSlot, or WeaponSlot == 0 while locked).
+                SkillCastProfile[] allowedPool = weaponSwapUnlocked
+                    ? StarterHotbarProfiles.Where(p => p.WeaponSlot == activeWeaponSlot).ToArray()
+                    : StarterHotbarProfiles.Where(p => p.WeaponSlot == 0).ToArray();
+                if (allowedPool.Length == 0)
+                {
+                    allowedPool = StarterHotbarProfiles;
+                }
+                int startIdx = session.HotbarCycleIndex;
+                SkillCastProfile? readyChoice = null;
+                for (int offset = 0; offset < allowedPool.Length; offset++)
+                {
+                    SkillCastProfile candidate = allowedPool[(startIdx + offset) % allowedPool.Length];
+                    if (!session.SkillCooldownsUtc.TryGetValue(candidate.SkillHash, out DateTimeOffset cdUntil) || now >= cdUntil)
+                    {
+                        readyChoice = candidate;
+                        session.HotbarCycleIndex = startIdx + offset + 1;
+                        break;
+                    }
+                }
+
+                if (readyChoice is { } chosen)
+                {
+                    profile = chosen;
+                }
+                else if (payload.Length is >= 55 and <= 58 && !forceHotbarSkill)
+                {
+                    // All hotbar skills on cooldown: fall back cleanly to 0-MP LMB basic attack combo so LMB never dead-ends.
+                    isLmbAutoAttack = true;
+                    SkillCastProfile[] lmbChain = activeWeaponSlot == 1 ? DaggerLmbProfiles : GreatswordLmbProfiles;
+                    profile = lmbChain[session.AutoAttackComboStep % lmbChain.Length];
+                }
+                else
+                {
+                    session.HotbarCycleIndex++;
+                    profile = allowedPool[startIdx % allowedPool.Length];
+                }
+            }
+
+            ResolvedSkillExecution execSpec = SkillExecutionEngine.Resolve(
+                session,
+                gameDataRepository,
+                profile.SkillHash,
+                profile.ParentSkillId,
+                profile.MpCost,
+                profile.StaminaCost,
+                profile.RangeCm,
+                profile.CooldownMs,
+                profile.WeaponSlot);
+            effectiveMpCost = (isLmbAutoAttack || session.InfiniteMp) ? 0 : execSpec.MpCost;
+            effectiveStaminaCost = session.InfiniteMp ? 0 : execSpec.StaminaCost;
+            effectiveRangeCm = execSpec.MaxRangeCm;
+            effectiveCooldownMs = session.NoCooldown ? 0 : execSpec.CooldownMs;
+            int requiredWeaponSlot = execSpec.WeaponSlot;
+            isDashSkill = execSpec.IsDash;
+            resolvedSpec = execSpec;
+
+            activeAutoBaseId = activeWeaponSlot == 1 ? DaggerAutoBaseId : GreatswordAutoBaseId;
+            levelSummaryValue = activeWeaponSlot == 1 ? 804 : 3344;
+            tier = activeWeaponSlot == 1 ? 3 : 5;
+
+            if (!profile.IsDefenseBlock)
+            {
+                float refX = session.HasPlaintextPosition ? session.X : session.AnchorX;
+                float refY = session.HasPlaintextPosition ? session.Y : session.AnchorY;
+
+                ulong targetId = session.CurrentTargetEntityId > 0
+                    ? session.CurrentTargetEntityId
+                    : session.PrimaryCombatNpcEntityId;
+
+                if (targetId == 0 || !session.SpawnedNpcs.TryGetValue(targetId, out targetNpc) || targetNpc.CurrentHp <= 0)
+                {
+                    float maxAutoSelectDist = activeWeaponSlot == 1
+                        ? MathF.Max(effectiveRangeCm, 1450.0f)
+                        : (!session.HasPlaintextPosition
+                            ? MathF.Max(effectiveRangeCm + 450.0f, 800.0f)
+                            : MathF.Min(MathF.Max(effectiveRangeCm, 350.0f) + 100.0f, 450.0f));
+                    float maxAutoSelectDistSq = maxAutoSelectDist * maxAutoSelectDist;
+                    targetNpc = session.SpawnedNpcs.Values
+                        .Where(n => n.CurrentHp > 0 && n.IsHostile &&
+                                    (((n.X - refX) * (n.X - refX)) + ((n.Y - refY) * (n.Y - refY))) <= maxAutoSelectDistSq)
+                        .OrderBy(n => n.HasDiedOnce ? 1 : 0)
+                        .ThenBy(n => ((n.X - refX) * (n.X - refX)) + ((n.Y - refY) * (n.Y - refY)))
+                        .FirstOrDefault();
+
+                    if (targetNpc is not null)
+                    {
+                        session.CurrentTargetEntityId = targetNpc.EntityId;
+                        session.PrimaryCombatNpcEntityId = targetNpc.EntityId;
+                        autoLockedTarget = true;
+                    }
+                }
+
+                if (targetNpc is not null)
+                {
+                    if (session.HasPlaintextPosition)
+                    {
+                        casterX = session.X;
+                        casterY = session.Y;
+                        casterZ = session.Z;
+                    }
+                    else
+                    {
+                        // Only advance Anchor by actual earned encrypted move credit so melee skills
+                        // cannot hit distant monsters from across the room.
+                        AdvanceCombatAnchorByMoveCredit(session, targetNpc, effectiveRangeCm, _floorGrid);
+                        casterX = session.AnchorX;
+                        casterY = session.AnchorY;
+                        casterZ = session.AnchorZ;
+                    }
+
+                    float distanceCm = Vector3.Distance(
+                        new Vector3(casterX, casterY, casterZ),
+                        new Vector3(targetNpc.X, targetNpc.Y, targetNpc.Z));
+                    float allowedToleranceCm = activeWeaponSlot == 1 ? RangeToleranceCm : 100.0f;
+
+                    if (effectiveRangeCm > 0 && distanceCm > effectiveRangeCm + allowedToleranceCm)
+                    {
+                        // If the locked target is out of range but another alive hostile is right in melee/skill range,
+                        // switch cleanly to that in-range monster rather than rejecting or hitting a distant mob.
+                        float maxSwapDist = effectiveRangeCm + allowedToleranceCm;
+                        float maxSwapDistSq = maxSwapDist * maxSwapDist;
+                        NpcRuntimeState? inRangeNpc = session.SpawnedNpcs.Values
+                            .Where(n => n.CurrentHp > 0 && n.IsHostile && n.EntityId != targetNpc.EntityId &&
+                                        (((n.X - casterX) * (n.X - casterX)) + ((n.Y - casterY) * (n.Y - casterY))) <= maxSwapDistSq)
+                            .OrderBy(n => ((n.X - casterX) * (n.X - casterX)) + ((n.Y - casterY) * (n.Y - casterY)))
+                            .FirstOrDefault();
+                        if (inRangeNpc is not null)
+                        {
+                            targetNpc = inRangeNpc;
+                            session.CurrentTargetEntityId = inRangeNpc.EntityId;
+                            session.PrimaryCombatNpcEntityId = inRangeNpc.EntityId;
+                            autoLockedTarget = true;
+                        }
+                        else
+                        {
+                            rejectReason = $"OutOfRange (Dist={distanceCm:F1}cm > Allowed={effectiveRangeCm + allowedToleranceCm:F0}cm)";
+                        }
+                    }
+
+                    casterHeading = ComputeWireHeading(targetNpc.X - casterX, targetNpc.Y - casterY);
+                }
+                else
+                {
+                    casterX = refX;
+                    casterY = refY;
+                    casterZ = session.HasPlaintextPosition ? session.Z : session.AnchorZ;
+                    casterHeading = session.Heading;
+                }
+            }
+            else
+            {
+                casterX = session.HasPlaintextPosition ? session.X : session.AnchorX;
+                casterY = session.HasPlaintextPosition ? session.Y : session.AnchorY;
+                casterZ = session.HasPlaintextPosition ? session.Z : session.AnchorZ;
+                casterHeading = session.Heading;
+            }
+
+            DateTimeOffset earliestNextCastUtc = session.ActionLockUntilUtc > DateTimeOffset.MinValue
+                ? session.ActionLockUntilUtc.AddMilliseconds(-ActionLockInputBufferMs)
+                : DateTimeOffset.MinValue;
+
+            // Enforce strict server-side animation lock (with 200ms input-buffer tail) so spam clicks never clip active swings.
+            // Q Defense Block is an intentional retail cancel (verified 231357.pcapng [676], 25.7ms after swing start).
+            // Allow hotbar skills (non-basic-attack) to weave/cancel an active basic-attack swing cleanly so UE4 never hangs on "Skill pending".
+            bool canCancelAutoAttack = !isLmbAutoAttack && session.PendingPlayerHits.Count == 0;
+            if (rejectReason is null && !profile.IsDefenseBlock && !canCancelAutoAttack && now < earliestNextCastUtc)
+            {
+                rejectedByAnimationLock = true;
+                rejectReason = $"AnimationLocked ({(earliestNextCastUtc - now).TotalMilliseconds:F0}ms remaining)";
+            }
+            else if (rejectReason is null && !session.NoCooldown && !profile.IsDefenseBlock && !isLmbAutoAttack && !isRmbCast &&
+                     !SkillCooldownTracker.IsGlobalCooldownReady(session, now, out double gcdRemMs))
+            {
+                rejectReason = $"GlobalCooldown ({gcdRemMs:F0}ms remaining)";
+            }
+            else if (rejectReason is null && !session.NoCooldown && !isLmbAutoAttack &&
+                     !SkillCooldownTracker.IsSkillReady(session, profile.SkillHash, now, out double cdRemMs))
+            {
+                rejectReason = $"OnCooldown ({cdRemMs:F0}ms remaining)";
+            }
+            else if (rejectReason is null && effectiveMpCost > 0 && session.CurrentMp < effectiveMpCost)
+            {
+                rejectReason = $"InsufficientMP (Have={session.CurrentMp}, Need={effectiveMpCost})";
+            }
+            else if (rejectReason is null && effectiveStaminaCost > 0 && session.CurrentStamina < effectiveStaminaCost)
+            {
+                rejectReason = $"InsufficientStamina (Have={session.CurrentStamina}, Need={effectiveStaminaCost})";
+            }
+
+            currentMp = session.CurrentMp;
+            maxMp = session.MaxMp > 0 ? session.MaxMp : 450;
+            currentStamina = session.CurrentStamina;
+
+            if (rejectReason is not null)
+            {
+                castSeq = session.CastSequence;
+                actionSlot3 = session.ActionSlotSequence;
+            }
+            else
+            {
+                castSeq = session.CastSequence += 6;
+                actionSlot3 = session.ActionSlotSequence += 2;
+                actorStateSeq = session.ActorStateSequence += 2;
+                session.EncryptedStepsWithoutCast = 0;
+                session.LastSkillCastUtc = now;
+                if (forceHotbarSkill)
+                {
+                    session.LastHotbarTriggerUtc = now;
+                }
+                session.ActiveCastSkillHash = profile.SkillHash;
+                session.CurrentMp = Math.Max(0, session.CurrentMp - effectiveMpCost);
+                session.CurrentStamina = Math.Max(0, session.CurrentStamina - effectiveStaminaCost);
+                currentMp = session.CurrentMp;
+                currentStamina = session.CurrentStamina;
+                SkillCooldownTracker.RecordCooldown(
+                    session,
+                    profile.SkillHash,
+                    effectiveCooldownMs,
+                    profile.CooldownFeatureId,
+                    resolvedSpec.GlobalCooldownMs,
+                    isLmbAutoAttack,
+                    profile.IsDefenseBlock,
+                    now);
+
+                if (requiredWeaponSlot >= 0 && requiredWeaponSlot != session.ActiveWeaponSlot &&
+                    (requiredWeaponSlot == 0 || weaponSwapUnlocked))
+                {
+                    session.ActiveWeaponSlot = requiredWeaponSlot;
+                    session.AutoAttackComboStep = 0;
+                    activeWeaponSlot = requiredWeaponSlot;
+                    activeAutoBaseId = activeWeaponSlot == 1 ? DaggerAutoBaseId : GreatswordAutoBaseId;
+                    levelSummaryValue = activeWeaponSlot == 1 ? 804 : 3344;
+                    tier = activeWeaponSlot == 1 ? 3 : 5;
+                    autoSwappedWeapon = true;
+                }
+
+                if (isLmbAutoAttack)
+                {
+                    SkillCastProfile[] lmbChain = activeWeaponSlot == 1 ? DaggerLmbProfiles : GreatswordLmbProfiles;
+                    int nextStep = (session.AutoAttackComboStep + 1) % lmbChain.Length;
+                    session.AutoAttackComboStep = nextStep;
+                    session.LastAutoAttackUtc = now;
+                    nextComboVariantId = lmbChain[nextStep].SkillHash;
+                }
+
+                SkillDefinition? registeredDef = SkillDefinitionRegistry.Default.TryGet(profile.SkillHash);
+                if (registeredDef is not null)
+                {
+                    SkillEffectProcessor.ApplyCastEffects(session, registeredDef.Effects, now);
+                    if (!isLmbAutoAttack && !profile.IsDefenseBlock)
+                    {
+                        SkillChainTracker.OnActiveSkillCast(session, SkillDefinitionRegistry.Default, profile.SkillHash, now);
+                    }
+                }
+
+                int animationLockMs = CombatMath.ComputeActionLockMs(
+                    profile.IsDefenseBlock,
+                    isLmbAutoAttack,
+                    resolvedSpec.AnimationDurationMs,
+                    resolvedSpec.CastTimeMs,
+                    profile.AnimationLockMs);
+                if (profile.IsDefenseBlock)
+                {
+                    // Verified 231357.pcapng [684]: Q defense block resets LMB combo chain back to Hit 0.
+                    SkillChainTracker.ResetBasicChain(session);
+                    session.BlockActiveUntilUtc = now.AddSeconds(2.5);
+                    session.ActionLockUntilUtc = now.AddMilliseconds(animationLockMs);
+                    session.PendingCastEndAtUtc = now.AddMilliseconds(animationLockMs);
+                }
+                else
+                {
+                    if (!session.InCombatStance)
+                    {
+                        session.InCombatStance = true;
+                        emitCombatStance = true;
+                    }
+
+                    SkillAreaSpec areaSpec = registeredDef?.Area ?? new SkillAreaSpec(
+                        activeWeaponSlot == 0 && !isDashSkill ? SkillAreaShape.Arc : SkillAreaShape.SingleTarget,
+                        RadiusOrLengthCm: effectiveRangeCm > 0 ? effectiveRangeCm : 350f,
+                        WidthOrAngle: 150f,
+                        MaxTargets: activeWeaponSlot == 0 && !isDashSkill ? 3 : 1);
+
+                    List<NpcRuntimeState> hitTargets = SkillAreaResolver.ResolveTargets(
+                        session,
+                        areaSpec,
+                        targetNpc,
+                        casterX,
+                        casterY,
+                        casterHeading);
+
+                    if (hitTargets.Count > 0)
+                    {
+                        targetNpc ??= hitTargets[0];
+                        int impactDelayMs = resolvedSpec.HitFrameMs > 0
+                            ? resolvedSpec.HitFrameMs
+                            : Math.Max(120, profile.ImpactDelayMs);
+                        int effectiveHitTimeMs = resolvedSpec.HitTimeMs > 0
+                            ? resolvedSpec.HitTimeMs
+                            : profile.HitTimeMs;
+                        int lastHitLandMs = impactDelayMs;
+
+                        WorldTemplateCatalog? catalog = gameDataRepository?.CachedCatalog;
+                        SkillTemplateEntity? skillTpl = null;
+                        SkillEffectEntity? skillEff = null;
+                        int wireSkillKey = unchecked((int)profile.SkillHash);
+                        int parentSkillKey = unchecked((int)profile.ParentSkillId);
+                        if (catalog is not null)
+                        {
+                            if (!catalog.Skills.TryGetValue(wireSkillKey, out skillTpl) && parentSkillKey != 0)
+                            {
+                                catalog.Skills.TryGetValue(parentSkillKey, out skillTpl);
+                            }
+
+                            if (catalog.SkillEffects is not null &&
+                                !catalog.SkillEffects.TryGetValue(wireSkillKey, out skillEff) && parentSkillKey != 0)
+                            {
+                                catalog.SkillEffects.TryGetValue(parentSkillKey, out skillEff);
+                            }
+                        }
+
+                        DamageType damageType = CombatDamageCalculator.InferDamageType(skillTpl?.WeaponType, activeWeaponSlot);
+                        CombatantStats attackerStats = CombatantStats.ForPlayer(session, damageType);
+                        float avgWeaponBase = (attackerStats.MinDamage + attackerStats.MaxDamage) * 0.5f;
+                        SkillPotency skillPotency = CombatDamageCalculator.ResolveSkillPotency(
+                            skillTpl,
+                            skillEff,
+                            profile.PerHitDamage,
+                            damageType,
+                            avgWeaponBase);
+
+                        for (int targetIdx = 0; targetIdx < hitTargets.Count; targetIdx++)
+                        {
+                            NpcRuntimeState victim = hitTargets[targetIdx];
+                            victim.IsAggroed = true;
+                            NpcTemplateEntity? npcTpl = null;
+                            catalog?.Npcs.TryGetValue(victim.NpcTemplateId, out npcTpl);
+                            CombatantStats defenderStats = CombatantStats.ForNpc(victim, npcTpl);
+                            float distToVictim = MathF.Sqrt(((victim.X - casterX) * (victim.X - casterX)) + ((victim.Y - casterY) * (victim.Y - casterY)));
+                            int flightMs = areaSpec.FlightMs(distToVictim);
+
+                            for (int hitIndex = 0; hitIndex < profile.HitCount; hitIndex++)
+                            {
+                                // Retail 110200.pcapng [280..289]: Valiant Brawl (1912351328) chains 3 distinct swing stages
+                                // (1912351328 -> 1912482400 -> 1910516320) with retail EffectId/ReactionFlags/HitTimeMs & stagger.
+                                bool isValiantBrawlChain = profile.SkillHash == 1912351328u && profile.HitCount == 3;
+                                uint hitSkillHash = isValiantBrawlChain
+                                    ? hitIndex switch { 1 => 1912482400u, 2 => 1910516320u, _ => 1912351328u }
+                                    : profile.SkillHash;
+                                uint hitEffectId = isValiantBrawlChain && hitIndex == 2
+                                    ? 1905880654u
+                                    : profile.EffectId;
+                                int hitReactionFlags = isValiantBrawlChain
+                                    ? hitIndex switch { 1 => 168, 2 => 36, _ => 50 }
+                                    : profile.ReactionFlags;
+                                int hitTimeForRow = isValiantBrawlChain && hitIndex == 2
+                                    ? 598
+                                    : effectiveHitTimeMs;
+                                int hitLandMs = isValiantBrawlChain
+                                    ? (hitIndex switch { 0 => 130, 1 => 475, _ => 985 }) + flightMs
+                                    : CombatMath.ComputeHitLandMs(impactDelayMs, hitIndex) + flightMs;
+                                lastHitLandMs = Math.Max(lastHitLandMs, hitLandMs);
+                                DamageCalculationResult rolled = CombatDamageCalculator.CalculateHit(
+                                    new DamageRollInput(
+                                        Attacker: attackerStats,
+                                        Defender: defenderStats,
+                                        Skill: skillPotency,
+                                        DefaultReactionFlags: hitReactionFlags,
+                                        DefaultEffectId: hitEffectId,
+                                        DefaultSkillHash: hitSkillHash,
+                                        DefenderCurrentHp: victim.CurrentHp));
+
+                                session.PendingPlayerHits.Add(new PendingPlayerSkillImpact
+                                {
+                                    ExecSyncDueAtUtc = now.AddMilliseconds(Math.Max(60, hitLandMs / 2)),
+                                    DueAtUtc = now.AddMilliseconds(hitLandMs),
+                                    TargetEntityId = victim.EntityId,
+                                    CastSequence = castSeq,
+                                    ActionSlot3 = actionSlot3,
+                                    SkillHash = hitSkillHash,
+                                    EffectId = hitEffectId,
+                                    RawDamage = rolled.RawDamage,
+                                    IsCritical = rolled.IsCritical,
+                                    IsGlancing = rolled.IsGlancing,
+                                    IsHeavyAttack = rolled.IsHeavyAttack,
+                                    IsEvaded = rolled.IsEvaded,
+                                    HitCount = rolled.HitCount,
+                                    Flag21 = rolled.Flag21,
+                                    HitTimeMs = hitTimeForRow,
+                                    ReactionFlags = rolled.ReactionFlags,
+                                    CooldownFeatureId = profile.CooldownFeatureId,
+                                    IsFinalHitOfCast = targetIdx == hitTargets.Count - 1 && hitIndex == profile.HitCount - 1
+                                });
+                            }
+                        }
+
+                        session.PendingPlayerHits.Sort((a, b) => a.DueAtUtc.CompareTo(b.DueAtUtc));
+
+                        // Sync action lock and cast-end clear cleanly right after the hit lands so skills never stall on "skill pending".
+                        int swingEndMs = Math.Clamp(lastHitLandMs + 220, 450, animationLockMs);
+                        session.ActionLockUntilUtc = now.AddMilliseconds(swingEndMs);
+                        session.PendingCastEndAtUtc = now.AddMilliseconds(Math.Max(lastHitLandMs + 160, swingEndMs - 60));
+                    }
+                    else
+                    {
+                        session.ActionLockUntilUtc = now.AddMilliseconds(animationLockMs);
+                        session.PendingCastEndAtUtc = now.AddMilliseconds(animationLockMs);
+                    }
+                }
+            }
+        }
+
+        if (rejectReason is not null)
+        {
+            if (rejectedByAnimationLock)
+            {
+                // Do NOT emit 0x1234443B / 0x1234444A while a swing montage is actively playing; let CombatAndSkillEngine finish it naturally.
+                logger.LogDebug(
+                    "World [C2S] SkillCast IGNORED ({Reason}, Skill=0x{Skill:X8}) -> Target={Target} on session {SessionId}.",
+                    rejectReason,
+                    profile.SkillHash,
+                    targetNpc?.EntityId ?? 0UL,
+                    session.SessionId);
+                return true;
+            }
+
+            // Emit clean skill-end for BOTH the rejected skill hash and active auto-attack (Flag2=0 omitted -> clears "Skill pending") + input-control unlock.
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
+                new ZoneSkillInstanceEndNotify { InstanceHash = profile.SkillHash, Flag2 = 0 }.ToByteArray()));
+            if (profile.SkillHash != activeAutoBaseId)
+            {
+                outboundWriter.TryWrite(new RawPacketFrame(
+                    WorldOpcodes.ZoneSkillInstanceEndNotifyS2C,
+                    new ZoneSkillInstanceEndNotify { InstanceHash = activeAutoBaseId, Flag2 = 0 }.ToByteArray()));
+            }
+
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneSkillCastEndNotifyS2C,
+                new ZoneSkillCastEndNotify { EntityId = session.EntityId, Flag2 = 0 }.ToByteArray()));
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZonePlayerStatsUpdateS2C,
+                new ZonePlayerStatsUpdate
+                {
+                    Delta = new ZonePlayerStatsDelta
+                    {
+                        CurrentMp = new ZoneStatIntValue { Value = currentMp },
+                        CurrentStamina = new ZoneStatIntValue { Value = currentStamina },
+                        LevelSummary = new ZonePlayerLevelSummary
+                        {
+                            Summary = new ZonePlayerLevelValue { Id = 12, Value = levelSummaryValue },
+                            Tier = tier
+                        },
+                        Entries =
+                        {
+                            new ZoneStatEntry { StatId = 28, BaseValue = maxMp, TotalValue = maxMp }
+                        }
+                    },
+                    UnknownField2 = ByteString.Empty
+                }.ToByteArray()));
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneInputControlNotifyS2C,
+                new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
+
+            logger.LogInformation(
+                "World [C2S] SkillCast REJECTED ({Reason}, Skill=0x{Skill:X8}) -> Target={Target} on session {SessionId}.",
+                rejectReason,
+                profile.SkillHash,
+                targetNpc?.EntityId ?? 0UL,
+                session.SessionId);
+            return true;
+        }
+
+        if (autoSwappedWeapon)
+        {
+            _equipmentHandler.EmitWeaponSwapBatch(session, activeWeaponSlot, outboundWriter, now);
+        }
+
+        if (autoLockedTarget && targetNpc is not null)
+        {
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneTargetSelectNotifyS2C,
+                new ZoneTargetSelectNotify
+                {
+                    SourceEntityId = session.EntityId,
+                    TargetEntityId = targetNpc.EntityId,
+                    Mode3 = 2,
+                    OwnerEntityId = session.EntityId,
+                    Mode5 = 2
+                }.ToByteArray()));
+        }
+
+        if (emitCombatStance)
+        {
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneTargetRelationNotifyS2C,
+                new ZoneTargetRelationNotify
+                {
+                    EntityId = session.EntityId,
+                    Flag2 = 2
+                }.ToByteArray()));
+        }
+
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        if (casterX == 0.0f && casterY == 0.0f && casterZ == 0.0f)
+        {
+            casterX = session.X;
+            casterY = session.Y;
+            casterZ = session.Z;
+        }
+
+        // Guard against out-of-bounds or below-map Transform coordinates on Q Defense Block / encrypted-position casts
+        // so UE4 never teleports the caster under the terrain when applying 0x12344474.
+        if (_floorGrid.TryResolveFloorZ(session.ZoneId, casterX, casterY, casterZ, maxDeltaZ: 250.0f, out float safeFloorZ))
+        {
+            if (casterZ < safeFloorZ - 20.0f)
+            {
+                casterZ = safeFloorZ + 10.0f;
+            }
+        }
+        else if (profile.IsDefenseBlock && !session.HasPlaintextPosition && (session.X != 0.0f || session.Y != 0.0f))
+        {
+            casterX = session.X;
+            casterY = session.Y;
+            casterZ = session.Z;
+        }
+
+        if (profile.IsDefenseBlock && casterZ < session.Z - 200.0f && session.Z != 0.0f)
+        {
+            casterZ = session.Z;
+        }
+
+        double aimRad = (casterHeading * Math.PI) / 65536.0;
+        // Stationary Q Defense Block (Iron Point Parry / Overtaker) MUST keep PositionOnly == Transform (zero offset)
+        // and never overwrite or translate the player's (X, Y, Z) coordinates.
+        float aimX = profile.IsDefenseBlock
+            ? casterX
+            : (targetNpc is not null ? targetNpc.X : casterX + (MathF.Cos((float)aimRad) * 400.0f));
+        float aimY = profile.IsDefenseBlock
+            ? casterY
+            : (targetNpc is not null ? targetNpc.Y : casterY + (MathF.Sin((float)aimRad) * 400.0f));
+        float aimZ = profile.IsDefenseBlock
+            ? casterZ
+            : (targetNpc is not null ? targetNpc.Z : casterZ);
+        ZoneDashMotion? dashMotion = null;
+
+        if (isDashSkill && !profile.IsDefenseBlock)
+        {
+            // Never emit DashMotion when already within melee standoff of targetNpc (avoids backwards snap/teleport
+            // when session.Anchor lags behind the client's actual position during encrypted movement).
+            bool alreadyInMeleeStandoff = targetNpc is not null &&
+                Vector2.Distance(new Vector2(casterX, casterY), new Vector2(targetNpc.X, targetNpc.Y)) <= 260.0f;
+            if (!alreadyInMeleeStandoff)
+            {
+                (float destX, float destY, float destZ, ZoneDashMotion motion) = SkillExecutionEngine.ApplyDashMovement(
+                    session,
+                    resolvedSpec,
+                    casterX,
+                    casterY,
+                    casterZ,
+                    casterHeading,
+                    targetNpc,
+                    EstimateSafeAnchorZ,
+                    now,
+                    _floorGrid);
+                aimX = destX;
+                aimY = destY;
+                aimZ = destZ;
+                dashMotion = motion;
+            }
+        }
+
+        // Verified in 231357.pcapng (100% of 0x12344474 frames) and 135442.log:
+        // Field #7 (Transform) MUST always be populated with valid world coordinates; omitting #7 causes UE4 to
+        // deserialize default (0, 0, 0) and teleport the caster to world origin.
+        // For dash/charge skills (Precision Dash 1911937964, [646]/[974]/[2073]), #10 (DashMotion) carries the
+        // 270ms destination transform and #9 OwnerOrFlag=1 so UE4 dashes forward instead of snapping back to #7.
+        var skillStart = new ZoneEntityCombatStateNotify
+        {
+            EntityId = session.EntityId,
+            Sequence = castSeq,
+            ActionSlot3 = actionSlot3,
+            StateHash = profile.SkillHash,
+            TimerA = (!profile.IsDefenseBlock && resolvedSpec.TimerAMs > 0) ? resolvedSpec.TimerAMs : profile.TimerA,
+            TimerB = profile.TimerB,
+            Transform = new WorldTransform
+            {
+                Position = new WorldVector3 { X = casterX, Y = casterY, Z = casterZ },
+                Heading = casterHeading
+            },
+            PositionOnly = new WorldTransform
+            {
+                Position = new WorldVector3 { X = aimX, Y = aimY, Z = aimZ }
+            },
+            OwnerOrFlag = profile.IsDefenseBlock || isDashSkill || targetNpc is null ? 1UL : targetNpc.EntityId,
+            DashMotion = dashMotion,
+            ServerTime = timestamp
+        };
+
+        if (profile.IsDefenseBlock)
+        {
+            skillStart.AliveFlag = 1;
+        }
+
+        int resolvedCastMs = resolvedSpec.CastTimeMs > 0 ? resolvedSpec.CastTimeMs : skillStart.TimerA;
+        int resolvedHitFrameMs = resolvedSpec.HitFrameMs > 0 ? resolvedSpec.HitFrameMs : Math.Max(120, profile.ImpactDelayMs);
+        uint castOpcode = forceRmbSkill ? WorldOpcodes.ZoneSkillTriggerC2S : WorldOpcodes.ZoneActionOrSkillCastC2S;
+        int loggedComboIndex = isLmbAutoAttack
+            ? (session.AutoAttackComboStep == 0 ? (activeWeaponSlot == 1 ? 2 : 3) : session.AutoAttackComboStep - 1)
+            : -1;
+        logger.LogInformation(
+            "[SkillTiming] Opcode=0x{Opcode:X8} Skill=0x{SkillHash:X8} Status={Status} Source={Source} ComboIndex={ComboIndex} CastMs={CastMs} HitFrameMs={HitFrameMs} TimerA={TimerA} TimerB={TimerB}",
+            castOpcode,
+            profile.SkillHash,
+            resolvedSpec.CatalogHit ? "CatalogHit" : "FallbackMiss",
+            resolvedSpec.TimingSource,
+            loggedComboIndex,
+            resolvedCastMs,
+            resolvedHitFrameMs,
+            skillStart.TimerA,
+            skillStart.TimerB);
+
+        var mpDelta = new ZonePlayerStatsUpdate
+        {
+            Delta = new ZonePlayerStatsDelta
+            {
+                CurrentMp = new ZoneStatIntValue { Value = currentMp },
+                CurrentStamina = new ZoneStatIntValue { Value = currentStamina },
+                LevelSummary = new ZonePlayerLevelSummary
+                {
+                    Summary = new ZonePlayerLevelValue { Id = 12, Value = levelSummaryValue },
+                    Tier = tier
+                },
+                Entries =
+                {
+                    new ZoneStatEntry { StatId = 28, BaseValue = maxMp, TotalValue = maxMp }
+                }
+            },
+            UnknownField2 = ByteString.Empty
+        };
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneEntityCombatStateNotifyS2C, skillStart.ToByteArray()));
+        // Verified 110200.pcapng: 0x12346F72 DurationMs / RemainingMs are zigzag-encoded (2 * realMs) on the wire.
+        // Never emit hotbar cooldown sweeps for 0-MP basic attacks.
+        if (!isLmbAutoAttack && profile.CooldownFeatureId > 0 && effectiveCooldownMs > 0)
+        {
+            int wireCooldownMs = effectiveCooldownMs * 2;
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneFeatureUnlockNotifyS2C,
+                new ZoneTutorialFeatureUnlockNotify
+                {
+                    Entries =
+                    {
+                        new ZoneFeatureUnlockEntry
+                        {
+                            FeatureId = profile.CooldownFeatureId,
+                            DurationMs = wireCooldownMs,
+                            RemainingMs = wireCooldownMs
+                        }
+                    }
+                }.ToByteArray()));
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, mpDelta.ToByteArray()));
+
+        if (!profile.IsDefenseBlock && !isLmbAutoAttack)
+        {
+            int prevMontageSeq;
+            uint prevMontageSlot;
+            lock (session.SyncRoot)
+            {
+                prevMontageSeq = session.ActiveCastMontageSeq;
+                prevMontageSlot = session.ActiveCastMontageSlotType;
+                session.ActiveCastMontageSeq = actorStateSeq;
+                session.ActiveCastMontageSlotType = (uint)castSeq;
+            }
+
+            if (prevMontageSeq > 0)
+            {
+                outboundWriter.TryWrite(new RawPacketFrame(
+                    WorldOpcodes.ZoneActorStateRemoveNotifyS2C,
+                    new ZoneActorStateRemoveNotify
+                    {
+                        StateHash = 1881241310u,
+                        EntityId = session.EntityId,
+                        SlotType = prevMontageSlot > 0 ? prevMontageSlot : 44u,
+                        TargetEntityId = session.EntityId,
+                        Sequence = prevMontageSeq,
+                        Flag6 = 1
+                    }.ToByteArray()));
+            }
+
+            // Verified active-skill actor combat montage state ([649], [977], [2076] in 231357.pcapng).
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneActorStateNotifyS2C,
+                new ZoneActorStateNotify
+                {
+                    StateHash = 1881241310u,
+                    EntityId = session.EntityId,
+                    SlotType = (uint)castSeq,
+                    TargetEntityId = session.EntityId,
+                    StateFlagA = 6000,
+                    StateFlagB = 6000,
+                    LifeMode = 2,
+                    Sequence = actorStateSeq,
+                    ParentHash = profile.SkillHash,
+                    ActorFlags = 2
+                }.ToByteArray()));
+        }
+
+        if (profile.IsDefenseBlock)
+        {
+            var blockFeatures = new ZoneTutorialFeatureUnlockNotify
+            {
+                Entries =
+                {
+                    new ZoneFeatureUnlockEntry { FeatureId = 118, DurationMs = 2000, RemainingMs = 2000 },
+                    new ZoneFeatureUnlockEntry { FeatureId = 8000, DurationMs = 1000, RemainingMs = 1000 },
+                    new ZoneFeatureUnlockEntry { FeatureId = 8002, DurationMs = 1000, RemainingMs = 1000 },
+                    new ZoneFeatureUnlockEntry { FeatureId = 8004, DurationMs = 1000, RemainingMs = 1000 },
+                    new ZoneFeatureUnlockEntry { FeatureId = 8006, DurationMs = 1000, RemainingMs = 1000 }
+                }
+            };
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, blockFeatures.ToByteArray()));
+        }
+
+        if (isLmbAutoAttack && nextComboVariantId != 0)
+        {
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneActiveSkillBarNotifyS2C,
+                new ZoneActiveSkillBarNotify
+                {
+                    PresetId = 1,
+                    Entries =
+                    {
+                        new ZoneActiveSkillEntry
+                        {
+                            SkillId = activeAutoBaseId,
+                            EquippedVariantOrFlag = nextComboVariantId,
+                            UnknownField3 = 1
+                        }
+                    }
+                }.ToByteArray()));
+        }
+
+        logger.LogInformation(
+            "World [C2S] SkillCast (0x{Req:X8}, {Len}B, Seq={Seq}, Skill=0x{Skill:X8}, Block={IsBlock}, Swap={AutoSwap}, MpCost={MpCost}, StamCost={StamCost}, MP={Mp}/{MaxMp}, Stam={Stam}/{MaxStam}) -> Target={Target} on session {SessionId}.",
+            sourceOpcode,
+            payload.Length,
+            castSeq,
+            profile.SkillHash,
+            profile.IsDefenseBlock,
+            autoSwappedWeapon,
+            effectiveMpCost,
+            effectiveStaminaCost,
+            currentMp,
+            session.MaxMp,
+            currentStamina,
+            session.MaxStamina,
+            targetNpc?.EntityId ?? 0UL,
+            session.SessionId);
+        return true;
+    }
+
+
+    private SkillCastProfile ResolveDefenseCastProfile(WorldSessionState session)
+    {
+        WeaponDefenseSkillBinding activeBinding = _equipmentHandler.ResolveActiveDefenseBinding(session);
+        if (activeBinding.ActiveVariantSkillId != 0u)
+        {
+            return BlockSkillProfile with
+            {
+                SkillHash = activeBinding.ActiveVariantSkillId,
+                ParentSkillId = activeBinding.BaseSkillId,
+                WeaponSlot = session.ActiveWeaponSlot
+            };
+        }
+
+        // Longbow (1926003110u, Overtaker) active variant wire ID is unverified; fall back to verified Greatsword
+        // Iron Point Parry (1926432504u -> 1936926228u) with WeaponSlot=0 so HandleSkillCast auto-swaps cleanly.
+        return BlockSkillProfile;
+    }
+
+
+    private (int MpCost, int StaminaCost, int RangeCm, int CooldownMs, int WeaponSlot) ResolveEffectiveSkillSpec(
+        WorldSessionState session,
+        SkillCastProfile profile)
+    {
+        SkillTemplateEntity? tpl = null;
+        IReadOnlyDictionary<int, SkillTemplateEntity>? skillSource =
+            session.SkillTemplates.Count > 0
+                ? session.SkillTemplates
+                : gameDataRepository?.CachedCatalog?.Skills;
+
+        if (skillSource is { Count: > 0 })
+        {
+            int hashKey = unchecked((int)profile.SkillHash);
+            int halfHashKey = unchecked((int)(profile.SkillHash >> 1));
+            int parentKey = unchecked((int)profile.ParentSkillId);
+            int halfParentKey = unchecked((int)(profile.ParentSkillId >> 1));
+
+            if (!skillSource.TryGetValue(hashKey, out tpl) &&
+                (profile.ParentSkillId == 0 || !skillSource.TryGetValue(parentKey, out tpl)) &&
+                !skillSource.TryGetValue(halfHashKey, out tpl) &&
+                profile.ParentSkillId != 0)
+            {
+                skillSource.TryGetValue(halfParentKey, out tpl);
+            }
+        }
+
+        SkillSetComboMetadata? comboMeta = null;
+        if (gameDataRepository?.CachedCatalog?.SkillSetCombos is { Count: > 0 } combos)
+        {
+            if (!combos.TryGetValue(profile.ParentSkillId, out comboMeta))
+            {
+                combos.TryGetValue(profile.SkillHash, out comboMeta);
+            }
+        }
+
+        int rawMpCost = tpl is { ManaCost: > 0 }
+            ? (tpl.ManaCost > 500 ? tpl.ManaCost / 10 : tpl.ManaCost)
+            : (comboMeta is { IsBasicAttack: true } ? 0 : profile.MpCost);
+        int mpCost = rawMpCost > 0 && session.MaxMp > 0 && session.MaxMp < 3000
+            ? Math.Max(8, (int)Math.Round(rawMpCost * (session.MaxMp / 3000.0)))
+            : rawMpCost;
+        int staminaCost = profile.StaminaCost;
+        int rangeCm = tpl is { RangeCm: > 0 }
+            ? (tpl.RangeCm <= 50 ? tpl.RangeCm * 100 : tpl.RangeCm)
+            : profile.RangeCm;
+        int cooldownMs = tpl is { CooldownMs: > 0 } ? tpl.CooldownMs : profile.CooldownMs;
+
+        int weaponSlot = profile.WeaponSlot;
+        string weaponType = !string.IsNullOrWhiteSpace(tpl?.WeaponType)
+            ? tpl.WeaponType
+            : (comboMeta?.WeaponType ?? string.Empty);
+        if (!string.IsNullOrWhiteSpace(weaponType))
+        {
+            if (weaponType.Contains("Dagger", StringComparison.OrdinalIgnoreCase) ||
+                weaponType.Contains("Bow", StringComparison.OrdinalIgnoreCase) ||
+                weaponType.Contains("Crossbow", StringComparison.OrdinalIgnoreCase) ||
+                weaponType.Contains("Staff", StringComparison.OrdinalIgnoreCase) ||
+                weaponType.Contains("Wand", StringComparison.OrdinalIgnoreCase))
+            {
+                weaponSlot = 1;
+            }
+            else if (weaponType.Contains("Sword", StringComparison.OrdinalIgnoreCase) ||
+                     weaponType.Contains("Greatsword", StringComparison.OrdinalIgnoreCase))
+            {
+                weaponSlot = 0;
+            }
+        }
+
+        return (mpCost, staminaCost, rangeCm, cooldownMs, weaponSlot);
+    }
+}

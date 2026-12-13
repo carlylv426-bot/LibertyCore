@@ -1,0 +1,3095 @@
+{
+  "table": "teleports",
+  "schema_version": 1,
+  "count": 386,
+  "records": [
+    {
+      "teleport_id": 6113661,
+      "name_key": "SG_FieldBoss_BasiliskDarkness_3",
+      "map_id": 10000,
+      "pos_x": -194940.0,
+      "pos_y": 634999.0,
+      "pos_z": -35249.0
+    },
+    {
+      "teleport_id": 14973794,
+      "name_key": "L15_Siege_UnderCastle_02",
+      "map_id": 10800,
+      "pos_x": -669291.7,
+      "pos_y": -490390.8,
+      "pos_z": -48811.5
+    },
+    {
+      "teleport_id": 19826034,
+      "name_key": "TEST_SE_Velentra_Zone_1",
+      "map_id": 11717,
+      "pos_x": -686070.6,
+      "pos_y": -256195.28,
+      "pos_z": -33954.617
+    },
+    {
+      "teleport_id": 20967847,
+      "name_key": "TR_Section2_StartPoint",
+      "map_id": 12002,
+      "pos_x": 279721.72,
+      "pos_y": 585847.5,
+      "pos_z": -35007.082
+    },
+    {
+      "teleport_id": 23336012,
+      "name_key": "#TreHeim_End",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 23503917,
+      "name_key": "LA_DarkredForest",
+      "map_id": 10000,
+      "pos_x": -327715.78,
+      "pos_y": 531443.7,
+      "pos_z": -48070.95
+    },
+    {
+      "teleport_id": 28308366,
+      "name_key": "TL_BercantManor_DyeStorage",
+      "map_id": 10000,
+      "pos_x": -149255.0,
+      "pos_y": 394970.0,
+      "pos_z": -40018.0
+    },
+    {
+      "teleport_id": 28915888,
+      "name_key": "TL_HerbaVillage",
+      "map_id": 10000,
+      "pos_x": -275281.38,
+      "pos_y": 376281.97,
+      "pos_z": -34581.234
+    },
+    {
+      "teleport_id": 42132031,
+      "name_key": "TEST_SiegeWarfarePunder4",
+      "map_id": 10000,
+      "pos_x": -223535.0,
+      "pos_y": 713468.0,
+      "pos_z": -31820.0
+    },
+    {
+      "teleport_id": 47364869,
+      "name_key": "LA_SileousAbyssB5F",
+      "map_id": 10000,
+      "pos_x": -288453.97,
+      "pos_y": 511272.0,
+      "pos_z": -88243.14
+    },
+    {
+      "teleport_id": 52802338,
+      "name_key": "DR_ForgottenPlain",
+      "map_id": 10000,
+      "pos_x": -433162.0,
+      "pos_y": 98028.0,
+      "pos_z": -21743.0
+    },
+    {
+      "teleport_id": 55440037,
+      "name_key": "TEST_SD_40_Level_07",
+      "map_id": 99619,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 55563341,
+      "name_key": "TEST_PartyDungeon_Lacuine_Start",
+      "map_id": 99621,
+      "pos_x": -191544.48,
+      "pos_y": 543958.7,
+      "pos_z": -49496.246
+    },
+    {
+      "teleport_id": 63218324,
+      "name_key": "TEST_SiegeWarfareUsurpingArea",
+      "map_id": 10000,
+      "pos_x": -220008.0,
+      "pos_y": 732408.0,
+      "pos_z": -31014.0
+    },
+    {
+      "teleport_id": 66188507,
+      "name_key": "LA_WorldImpact_Minutrite_Boarding4",
+      "map_id": 10000,
+      "pos_x": -159877.95,
+      "pos_y": 338415.12,
+      "pos_z": -27335.613
+    },
+    {
+      "teleport_id": 67021666,
+      "name_key": "PD_P09_Dublekey_BossZone",
+      "map_id": 11109,
+      "pos_x": -54053.0,
+      "pos_y": 707680.4,
+      "pos_z": -44404.1
+    },
+    {
+      "teleport_id": 67676138,
+      "name_key": "TL_BlackAnvilForge_WayPoint",
+      "map_id": 10000,
+      "pos_x": -298215.0,
+      "pos_y": 269725.0,
+      "pos_z": -24665.0
+    },
+    {
+      "teleport_id": 69220028,
+      "name_key": "TEST_SD_40_Level_03",
+      "map_id": 99615,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 70407751,
+      "name_key": "TEST_SD_40_Level_10",
+      "map_id": 99622,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 72590907,
+      "name_key": "LA_CastlerHarbor",
+      "map_id": 10000,
+      "pos_x": -474796.34,
+      "pos_y": 574211.94,
+      "pos_z": -50710.355
+    },
+    {
+      "teleport_id": 85998114,
+      "name_key": "TL_TruthTempleGate",
+      "map_id": 10000,
+      "pos_x": -239015.0,
+      "pos_y": 420910.0,
+      "pos_z": -39910.0
+    },
+    {
+      "teleport_id": 93241595,
+      "name_key": "TL_FieldBoss_FishManDagon",
+      "map_id": 10000,
+      "pos_x": -231804.56,
+      "pos_y": 444566.47,
+      "pos_z": -39815.805
+    },
+    {
+      "teleport_id": 95937155,
+      "name_key": "CR_AltarOfResurrection_Elite_01",
+      "map_id": 12001,
+      "pos_x": -685979.9,
+      "pos_y": -259059.98,
+      "pos_z": -33965.598
+    },
+    {
+      "teleport_id": 98220135,
+      "name_key": "PD_Boss_Helliver_01",
+      "map_id": 11101,
+      "pos_x": -352243.72,
+      "pos_y": 495173.75,
+      "pos_z": -60443.156
+    },
+    {
+      "teleport_id": 99119573,
+      "name_key": "L15_A02_Valley_02",
+      "map_id": 10800,
+      "pos_x": -655948.4,
+      "pos_y": -467218.56,
+      "pos_z": -42267.434
+    },
+    {
+      "teleport_id": 109090281,
+      "name_key": "TEST_GludioWaterChange",
+      "map_id": 99109,
+      "pos_x": -412308.44,
+      "pos_y": 419313.8,
+      "pos_z": -53457.77
+    },
+    {
+      "teleport_id": 109345461,
+      "name_key": "CSD_Normal_01",
+      "map_id": 11901,
+      "pos_x": 470815.47,
+      "pos_y": 916792.6,
+      "pos_z": -25848.469
+    },
+    {
+      "teleport_id": 122617521,
+      "name_key": "TOG_Base_A1",
+      "map_id": 16000,
+      "pos_x": -932500.0,
+      "pos_y": 937910.0,
+      "pos_z": -39490.0
+    },
+    {
+      "teleport_id": 123248712,
+      "name_key": "L15_A05_ElfField_01",
+      "map_id": 10800,
+      "pos_x": -726480.9,
+      "pos_y": -444592.2,
+      "pos_z": -40796.44
+    },
+    {
+      "teleport_id": 126479728,
+      "name_key": "TL_QuietisDemense_PilgrimGarden",
+      "map_id": 10000,
+      "pos_x": -198785.0,
+      "pos_y": 407155.0,
+      "pos_z": -33660.0
+    },
+    {
+      "teleport_id": 132611126,
+      "name_key": "TEST_SG_SandyHillBay",
+      "map_id": 99109,
+      "pos_x": -149741.0,
+      "pos_y": 624728.0,
+      "pos_z": -51092.0
+    },
+    {
+      "teleport_id": 134176661,
+      "name_key": "L13_A05_SilentFrozenLand",
+      "map_id": 10700,
+      "pos_x": 47175.95,
+      "pos_y": 68641.9,
+      "pos_z": -52893.57
+    },
+    {
+      "teleport_id": 156912068,
+      "name_key": "LA_WorldImpact_GigantriteB_ViewPoint2",
+      "map_id": 10000,
+      "pos_x": -191338.9,
+      "pos_y": 692004.7,
+      "pos_z": -29138.465
+    },
+    {
+      "teleport_id": 158716881,
+      "name_key": "SG_SanctumofDesire_WaterVol_Fire",
+      "map_id": 10000,
+      "pos_x": -111615.0,
+      "pos_y": 534320.0,
+      "pos_z": -42282.0
+    },
+    {
+      "teleport_id": 159328176,
+      "name_key": "LA_PhonosSettlement",
+      "map_id": 10000,
+      "pos_x": -439192.0,
+      "pos_y": 406199.5,
+      "pos_z": -43833.047
+    },
+    {
+      "teleport_id": 160929109,
+      "name_key": "SG_StongardCastle_Siege_Ruin2",
+      "map_id": 10000,
+      "pos_x": -209495.95,
+      "pos_y": 692931.1,
+      "pos_z": -32340.92
+    },
+    {
+      "teleport_id": 162813311,
+      "name_key": "WI_Nightmare",
+      "map_id": 10101,
+      "pos_x": -855697.0,
+      "pos_y": 629871.0,
+      "pos_z": -51097.0
+    },
+    {
+      "teleport_id": 175922662,
+      "name_key": "NI_NorthWaterFront",
+      "map_id": 10200,
+      "pos_x": -598675.7,
+      "pos_y": 812455.94,
+      "pos_z": -50852.92
+    },
+    {
+      "teleport_id": 176786891,
+      "name_key": "SG_TheAnthillEnterance",
+      "map_id": 10000,
+      "pos_x": -191898.0,
+      "pos_y": 548478.0,
+      "pos_z": -49818.0
+    },
+    {
+      "teleport_id": 182144643,
+      "name_key": "L13_A04_TumgirRuins",
+      "map_id": 10700,
+      "pos_x": 127010.49,
+      "pos_y": -16429.984,
+      "pos_z": -33519.855
+    },
+    {
+      "teleport_id": 187583779,
+      "name_key": "LA_SurveillantHill",
+      "map_id": 10000,
+      "pos_x": -441439.2,
+      "pos_y": 426095.25,
+      "pos_z": -44171.75
+    },
+    {
+      "teleport_id": 191684586,
+      "name_key": "TEST_SiegeWarfareResurrection2",
+      "map_id": 10000,
+      "pos_x": -231770.0,
+      "pos_y": 711737.0,
+      "pos_z": -31520.0
+    },
+    {
+      "teleport_id": 192115848,
+      "name_key": "TL_TruthTemple_TalusS100A",
+      "map_id": 10000,
+      "pos_x": -235866.34,
+      "pos_y": 415290.06,
+      "pos_z": -61329.53
+    },
+    {
+      "teleport_id": 195845867,
+      "name_key": "FieldBoss_Grimthurgh_Exavis",
+      "map_id": 10700,
+      "pos_x": 206574.77,
+      "pos_y": 10874.289,
+      "pos_z": -43138.48
+    },
+    {
+      "teleport_id": 196048791,
+      "name_key": "SG_SanctumofDesire_WaterVol_Wave",
+      "map_id": 10000,
+      "pos_x": -106832.0,
+      "pos_y": 549213.0,
+      "pos_z": -41862.0
+    },
+    {
+      "teleport_id": 196207309,
+      "name_key": "TL_CrimsonMansionB2F",
+      "map_id": 10000,
+      "pos_x": -238570.0,
+      "pos_y": 308652.0,
+      "pos_z": -46093.0
+    },
+    {
+      "teleport_id": 198330108,
+      "name_key": "SG_SanctumofDesire_WaterVol_Storm",
+      "map_id": 10000,
+      "pos_x": -117434.0,
+      "pos_y": 536920.0,
+      "pos_z": -42065.0
+    },
+    {
+      "teleport_id": 200692753,
+      "name_key": "LA_WorldImpact_GigantriteC_ViewPoint1",
+      "map_id": 10000,
+      "pos_x": -473398.97,
+      "pos_y": 428441.44,
+      "pos_z": -45282.1
+    },
+    {
+      "teleport_id": 202821212,
+      "name_key": "TL_BercantManor_FlowerPlantation",
+      "map_id": 10000,
+      "pos_x": -175263.0,
+      "pos_y": 389645.0,
+      "pos_z": -41805.0
+    },
+    {
+      "teleport_id": 205799577,
+      "name_key": "SG_WastelandofMana_DE_Water",
+      "map_id": 10000,
+      "pos_x": -93150.0,
+      "pos_y": 577311.0,
+      "pos_z": -27155.0
+    },
+    {
+      "teleport_id": 212470823,
+      "name_key": "TL_BercantManor_ThornyVillage",
+      "map_id": 10000,
+      "pos_x": -160275.0,
+      "pos_y": 377575.0,
+      "pos_z": -40095.0
+    },
+    {
+      "teleport_id": 214086968,
+      "name_key": "PD_Boss_Kertakey_01",
+      "map_id": 11112,
+      "pos_x": -54053.0,
+      "pos_y": 707680.4,
+      "pos_z": -44404.1
+    },
+    {
+      "teleport_id": 214308748,
+      "name_key": "TL_FieldBoss_Limuny",
+      "map_id": 10000,
+      "pos_x": -150018.5,
+      "pos_y": 309014.34,
+      "pos_z": -35979.85
+    },
+    {
+      "teleport_id": 224762127,
+      "name_key": "TL_WorldBoss_DelugeNoah",
+      "map_id": 10000,
+      "pos_x": -230197.47,
+      "pos_y": 474557.38,
+      "pos_z": -27596.51
+    },
+    {
+      "teleport_id": 227851201,
+      "name_key": "DR_LandOfFire",
+      "map_id": 10000,
+      "pos_x": -338825.0,
+      "pos_y": 31074.0,
+      "pos_z": -20063.0
+    },
+    {
+      "teleport_id": 234317141,
+      "name_key": "L13_A04_TombOfTumgir_3F",
+      "map_id": 10700,
+      "pos_x": 240412.77,
+      "pos_y": -27772.998,
+      "pos_z": -31195.412
+    },
+    {
+      "teleport_id": 238294367,
+      "name_key": "LA_WindhillShores",
+      "map_id": 10000,
+      "pos_x": -431312.5,
+      "pos_y": 595456.4,
+      "pos_z": -51118.723
+    },
+    {
+      "teleport_id": 244259064,
+      "name_key": "LA_SileousAbyssB5F_Elite_01",
+      "map_id": 10000,
+      "pos_x": -242515.12,
+      "pos_y": 495558.8,
+      "pos_z": -85645.55
+    },
+    {
+      "teleport_id": 248744982,
+      "name_key": "WI_TuarenPlunder",
+      "map_id": 10100,
+      "pos_x": -816116.0,
+      "pos_y": 564002.0,
+      "pos_z": -50650.0
+    },
+    {
+      "teleport_id": 248994381,
+      "name_key": "SG_PartyDungeon_Enterance",
+      "map_id": 10000,
+      "pos_x": -273215.1,
+      "pos_y": 605270.44,
+      "pos_z": -40674.797
+    },
+    {
+      "teleport_id": 250566760,
+      "name_key": "WorldBoss_Ramus",
+      "map_id": 10700,
+      "pos_x": -14563.8,
+      "pos_y": 34709.9,
+      "pos_z": -53120.91
+    },
+    {
+      "teleport_id": 250588927,
+      "name_key": "NI_SanctuaryOfSeals",
+      "map_id": 11401,
+      "pos_x": -574323.0,
+      "pos_y": 848611.0,
+      "pos_z": -51048.0
+    },
+    {
+      "teleport_id": 261078784,
+      "name_key": "TEST_Interaction",
+      "map_id": 99401,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 263499569,
+      "name_key": "SG_FieldBoss_KingMineBoom09",
+      "map_id": 10000,
+      "pos_x": -222779.34,
+      "pos_y": 648104.2,
+      "pos_z": -38414.69
+    },
+    {
+      "teleport_id": 273686827,
+      "name_key": "WI_WhisperingPlain",
+      "map_id": 10106,
+      "pos_x": -856479.0,
+      "pos_y": 574133.4,
+      "pos_z": -48030.0
+    },
+    {
+      "teleport_id": 273881214,
+      "name_key": "LA_WorldImpact_GigantriteB_ViewPoint1",
+      "map_id": 10000,
+      "pos_x": -487972.75,
+      "pos_y": 565076.3,
+      "pos_z": -47665.28
+    },
+    {
+      "teleport_id": 276870677,
+      "name_key": "TEST_DR_Shadow_Plateau",
+      "map_id": 99616,
+      "pos_x": -315397.0,
+      "pos_y": 59518.0,
+      "pos_z": -20837.0
+    },
+    {
+      "teleport_id": 278840559,
+      "name_key": "SG_StongardCastle_Siege_Ruin1",
+      "map_id": 10000,
+      "pos_x": -201699.11,
+      "pos_y": 690189.56,
+      "pos_z": -32023.09
+    },
+    {
+      "teleport_id": 284208232,
+      "name_key": "WI_Storage_Inside",
+      "map_id": 10101,
+      "pos_x": -876418.0,
+      "pos_y": 632893.0,
+      "pos_z": -51081.0
+    },
+    {
+      "teleport_id": 291309351,
+      "name_key": "TL_BerkantsMansion2F_Bedroom",
+      "map_id": 10000,
+      "pos_x": -134645.0,
+      "pos_y": 319065.0,
+      "pos_z": -32995.0
+    },
+    {
+      "teleport_id": 308645456,
+      "name_key": "TEST_SiegeWarfareResurrection1",
+      "map_id": 10000,
+      "pos_x": -209638.0,
+      "pos_y": 717741.0,
+      "pos_z": -31793.0
+    },
+    {
+      "teleport_id": 318703019,
+      "name_key": "LA_WorldImpact_GigantriteC_ViewPoint2",
+      "map_id": 10000,
+      "pos_x": -106335.92,
+      "pos_y": 626321.1,
+      "pos_z": -43568.55
+    },
+    {
+      "teleport_id": 323239790,
+      "name_key": "SG_WastelandofMana",
+      "map_id": 10000,
+      "pos_x": -108005.0,
+      "pos_y": 553246.0,
+      "pos_z": -20130.0
+    },
+    {
+      "teleport_id": 324910979,
+      "name_key": "NI_NebulaIsland",
+      "map_id": 11401,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 327573824,
+      "name_key": "SG_TempleofSilavesEntrance_In",
+      "map_id": 10000,
+      "pos_x": -241717.14,
+      "pos_y": 686078.4,
+      "pos_z": -48513.87
+    },
+    {
+      "teleport_id": 332424733,
+      "name_key": "LA_SileousAbyssB5F_Boss_01",
+      "map_id": 10000,
+      "pos_x": -272971.62,
+      "pos_y": 461080.94,
+      "pos_z": -85045.55
+    },
+    {
+      "teleport_id": 334688052,
+      "name_key": "TEST_SD_40_Level_08",
+      "map_id": 99620,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 337516916,
+      "name_key": "LA_FieldBoss_DeathAzrael_1",
+      "map_id": 10000,
+      "pos_x": -299497.62,
+      "pos_y": 469033.66,
+      "pos_z": -48075.0
+    },
+    {
+      "teleport_id": 347230680,
+      "name_key": "TL_BlackAnvilForge_WesternMine",
+      "map_id": 10000,
+      "pos_x": -286800.0,
+      "pos_y": 237630.0,
+      "pos_z": -38240.0
+    },
+    {
+      "teleport_id": 351032340,
+      "name_key": "L13_A04_TombOfTumgir_2F",
+      "map_id": 10700,
+      "pos_x": 244163.61,
+      "pos_y": -31412.312,
+      "pos_z": -37014.727
+    },
+    {
+      "teleport_id": 372268504,
+      "name_key": "TEST_DR_Draco_Grasslands",
+      "map_id": 99616,
+      "pos_x": -377807.0,
+      "pos_y": 159910.0,
+      "pos_z": -31929.0
+    },
+    {
+      "teleport_id": 374986974,
+      "name_key": "TL_QuietisDemense_GuardianForest",
+      "map_id": 10000,
+      "pos_x": -254670.0,
+      "pos_y": 406460.0,
+      "pos_z": -33685.0
+    },
+    {
+      "teleport_id": 383472193,
+      "name_key": "LA_RuinsofTurane",
+      "map_id": 10000,
+      "pos_x": -404420.88,
+      "pos_y": 444114.72,
+      "pos_z": -55070.062
+    },
+    {
+      "teleport_id": 386613178,
+      "name_key": "TL_BlackAnvilForge_MaterialStorage",
+      "map_id": 10000,
+      "pos_x": -269200.0,
+      "pos_y": 221095.0,
+      "pos_z": -35390.0
+    },
+    {
+      "teleport_id": 393051897,
+      "name_key": "LA_SileousAbyssB6F_Elite_01",
+      "map_id": 10000,
+      "pos_x": -362253.88,
+      "pos_y": 496904.22,
+      "pos_z": -94539.32
+    },
+    {
+      "teleport_id": 415228679,
+      "name_key": "TEST_Gigantrite_Map",
+      "map_id": 99410,
+      "pos_x": -7938.328,
+      "pos_y": 26292.39,
+      "pos_z": 14525.587
+    },
+    {
+      "teleport_id": 421846354,
+      "name_key": "PD_Boss_Guytan_03",
+      "map_id": 11111,
+      "pos_x": -581619.94,
+      "pos_y": 868030.94,
+      "pos_z": -45012.008
+    },
+    {
+      "teleport_id": 434973400,
+      "name_key": "L15_Siege_UnderCastle_01",
+      "map_id": 10800,
+      "pos_x": -669531.56,
+      "pos_y": -542988.56,
+      "pos_z": -48812.508
+    },
+    {
+      "teleport_id": 436899961,
+      "name_key": "L15_Siege_CastleWall_Dwarf_01",
+      "map_id": 10800,
+      "pos_x": -657024.6,
+      "pos_y": -516741.0,
+      "pos_z": -46833.43
+    },
+    {
+      "teleport_id": 437949791,
+      "name_key": "TL_FieldBoss_NornBercant_1",
+      "map_id": 10000,
+      "pos_x": -150035.3,
+      "pos_y": 362554.38,
+      "pos_z": -39719.96
+    },
+    {
+      "teleport_id": 440705823,
+      "name_key": "TEST_SD_40_Level_04",
+      "map_id": 99616,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 446348744,
+      "name_key": "TR_Section3_StartPoint",
+      "map_id": 12002,
+      "pos_x": 326653.03,
+      "pos_y": 503972.2,
+      "pos_z": -49568.19
+    },
+    {
+      "teleport_id": 448946092,
+      "name_key": "TL_BercantManor_WindmillHill",
+      "map_id": 10000,
+      "pos_x": -174885.0,
+      "pos_y": 372260.0,
+      "pos_z": -40220.0
+    },
+    {
+      "teleport_id": 459374220,
+      "name_key": "#TreHeim_Start",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 466192964,
+      "name_key": "LA_SileousAbyssB4F",
+      "map_id": 10000,
+      "pos_x": -329014.12,
+      "pos_y": 515286.78,
+      "pos_z": -72534.74
+    },
+    {
+      "teleport_id": 469482927,
+      "name_key": "L13_A04_TumgirRuins_SulfurSpring_FE_01",
+      "map_id": 10700,
+      "pos_x": 116075.305,
+      "pos_y": 8683.0,
+      "pos_z": -40074.234
+    },
+    {
+      "teleport_id": 475724530,
+      "name_key": "NI_Brokenruins",
+      "map_id": 10200,
+      "pos_x": -564965.44,
+      "pos_y": 881861.1,
+      "pos_z": -46913.33
+    },
+    {
+      "teleport_id": 482259769,
+      "name_key": "CR_AltarOfResurrection_Elite_02",
+      "map_id": 12001,
+      "pos_x": -693297.4,
+      "pos_y": -269227.78,
+      "pos_z": -33055.176
+    },
+    {
+      "teleport_id": 483650013,
+      "name_key": "PD_Boss_Helliver_02",
+      "map_id": 11104,
+      "pos_x": -352243.72,
+      "pos_y": 495173.75,
+      "pos_z": -60443.156
+    },
+    {
+      "teleport_id": 484515951,
+      "name_key": "L15_A02_Valley_01",
+      "map_id": 10800,
+      "pos_x": -655240.1,
+      "pos_y": -567707.4,
+      "pos_z": -42267.434
+    },
+    {
+      "teleport_id": 484865948,
+      "name_key": "TEST_SiegeWarfarePunder3",
+      "map_id": 10000,
+      "pos_x": -224153.0,
+      "pos_y": 710715.0,
+      "pos_z": -31920.0
+    },
+    {
+      "teleport_id": 496329080,
+      "name_key": "LA_WorldImpact_Minutrite_Boarding3",
+      "map_id": 10000,
+      "pos_x": -173286.05,
+      "pos_y": 298576.1,
+      "pos_z": -9685.151
+    },
+    {
+      "teleport_id": 503969466,
+      "name_key": "L15_A03_SiegeEntrance_Elf_01",
+      "map_id": 10800,
+      "pos_x": -706982.3,
+      "pos_y": -478338.56,
+      "pos_z": -47205.715
+    },
+    {
+      "teleport_id": 508014347,
+      "name_key": "TOG_Base_A2",
+      "map_id": 16000,
+      "pos_x": -915592.0,
+      "pos_y": 932100.0,
+      "pos_z": -40128.0
+    },
+    {
+      "teleport_id": 508758865,
+      "name_key": "#TowerOfGreed_End",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 529345295,
+      "name_key": "CSD_Normal_02",
+      "map_id": 11901,
+      "pos_x": 472965.47,
+      "pos_y": 868949.56,
+      "pos_z": -26489.96
+    },
+    {
+      "teleport_id": 539275432,
+      "name_key": "LA_FieldBoss_SpiritTreeGuardian_1",
+      "map_id": 10000,
+      "pos_x": -337140.8,
+      "pos_y": 465157.8,
+      "pos_z": -42943.445
+    },
+    {
+      "teleport_id": 547139854,
+      "name_key": "TL_CrimsonMansionB1F",
+      "map_id": 10000,
+      "pos_x": -255067.0,
+      "pos_y": 310581.0,
+      "pos_z": -40044.0
+    },
+    {
+      "teleport_id": 558116780,
+      "name_key": "DR_DracoCastle",
+      "map_id": 10000,
+      "pos_x": -445204.0,
+      "pos_y": -20170.0,
+      "pos_z": -30969.0
+    },
+    {
+      "teleport_id": 559605121,
+      "name_key": "PD_Boss_Shakarux_01",
+      "map_id": 11113,
+      "pos_x": -84189.68,
+      "pos_y": 531535.56,
+      "pos_z": -24510.371
+    },
+    {
+      "teleport_id": 561042234,
+      "name_key": "L15_A04_DwarfField_01",
+      "map_id": 10800,
+      "pos_x": -601276.0,
+      "pos_y": -516554.66,
+      "pos_z": -40798.996
+    },
+    {
+      "teleport_id": 562302520,
+      "name_key": "L13_A04_AntiKingArmyFortress_Tower_ins_Start",
+      "map_id": 10700,
+      "pos_x": 117171.52,
+      "pos_y": -101019.04,
+      "pos_z": -17611.729
+    },
+    {
+      "teleport_id": 563827726,
+      "name_key": "TL_BerkantsMansion2F_Barracks1",
+      "map_id": 10000,
+      "pos_x": -134410.0,
+      "pos_y": 331275.0,
+      "pos_z": -32980.0
+    },
+    {
+      "teleport_id": 564738708,
+      "name_key": "#Ingame_Start",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 565831604,
+      "name_key": "LA_FieldBoss_ElderBalthasar_1",
+      "map_id": 10000,
+      "pos_x": -273139.7,
+      "pos_y": 459349.16,
+      "pos_z": -85013.445
+    },
+    {
+      "teleport_id": 585663189,
+      "name_key": "L15_B01_Base_01",
+      "map_id": 10800,
+      "pos_x": -635890.0,
+      "pos_y": -601170.0,
+      "pos_z": -37455.0
+    },
+    {
+      "teleport_id": 586153254,
+      "name_key": "CR_RuinsOfOblivion_Entrance",
+      "map_id": 12001,
+      "pos_x": -753242.2,
+      "pos_y": -113533.305,
+      "pos_z": -47087.406
+    },
+    {
+      "teleport_id": 594758592,
+      "name_key": "SG_FieldBoss_LesserDemon_1",
+      "map_id": 10000,
+      "pos_x": -102583.0,
+      "pos_y": 542148.0,
+      "pos_z": -41834.0
+    },
+    {
+      "teleport_id": 596480351,
+      "name_key": "SG_FieldBoss_EvilEyeSurveilant_1",
+      "map_id": 10000,
+      "pos_x": -85029.0,
+      "pos_y": 531578.0,
+      "pos_z": -24378.0
+    },
+    {
+      "teleport_id": 599104180,
+      "name_key": "TL_BlackAnvilForge_Bridge",
+      "map_id": 10000,
+      "pos_x": -273345.0,
+      "pos_y": 238580.0,
+      "pos_z": -35710.0
+    },
+    {
+      "teleport_id": 600891012,
+      "name_key": "TL_ThornTreeMoutain_Way1",
+      "map_id": 10000,
+      "pos_x": -117665.0,
+      "pos_y": 357655.0,
+      "pos_z": -29910.0
+    },
+    {
+      "teleport_id": 616369879,
+      "name_key": "L15_A03_SiegeEntrance_Dwarf_01",
+      "map_id": 10800,
+      "pos_x": -634850.94,
+      "pos_y": -516637.38,
+      "pos_z": -47205.715
+    },
+    {
+      "teleport_id": 616372893,
+      "name_key": "TL_ThornTreeMoutain_Way5",
+      "map_id": 10000,
+      "pos_x": -177260.0,
+      "pos_y": 434640.0,
+      "pos_z": -30720.0
+    },
+    {
+      "teleport_id": 616526997,
+      "name_key": "TL_BlackAnvilForge_UndergroudMine2",
+      "map_id": 10000,
+      "pos_x": -289125.0,
+      "pos_y": 233220.0,
+      "pos_z": -50935.0
+    },
+    {
+      "teleport_id": 617683544,
+      "name_key": "#Nix_Start",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 627557584,
+      "name_key": "PD_Boss_Lequineasse_01",
+      "map_id": 11125,
+      "pos_x": -192196.12,
+      "pos_y": 566319.2,
+      "pos_z": -53668.35
+    },
+    {
+      "teleport_id": 629286609,
+      "name_key": "SG_TempleofSilaves_B2",
+      "map_id": 10000,
+      "pos_x": -197051.0,
+      "pos_y": 715143.0,
+      "pos_z": -54388.0
+    },
+    {
+      "teleport_id": 632206215,
+      "name_key": "LA_WorldBoss_SkeletonGiantWarrior_RushGroup",
+      "map_id": 10000,
+      "pos_x": -412308.44,
+      "pos_y": 419313.8,
+      "pos_z": -53457.77
+    },
+    {
+      "teleport_id": 634951569,
+      "name_key": "TL_BercantManor_SheepRanch",
+      "map_id": 10000,
+      "pos_x": -187120.0,
+      "pos_y": 354505.0,
+      "pos_z": -36640.0
+    },
+    {
+      "teleport_id": 642643962,
+      "name_key": "LA_NestLand",
+      "map_id": 10000,
+      "pos_x": -332325.75,
+      "pos_y": 592353.7,
+      "pos_z": -46532.184
+    },
+    {
+      "teleport_id": 652512579,
+      "name_key": "LA_DestroyedTemple_SouthEntry",
+      "map_id": 10000,
+      "pos_x": -344638.0,
+      "pos_y": 500458.0,
+      "pos_z": -50766.0
+    },
+    {
+      "teleport_id": 654823699,
+      "name_key": "LA_DestroyedTemple",
+      "map_id": 10000,
+      "pos_x": -294025.38,
+      "pos_y": 474936.84,
+      "pos_z": -48307.727
+    },
+    {
+      "teleport_id": 676159017,
+      "name_key": "TL_SwampofSilence",
+      "map_id": 10000,
+      "pos_x": -405281.88,
+      "pos_y": 282663.72,
+      "pos_z": -44191.75
+    },
+    {
+      "teleport_id": 678743470,
+      "name_key": "SG_VientaVillageTaxDelivery_CastleStart",
+      "map_id": 10000,
+      "pos_x": -256165.67,
+      "pos_y": 615817.1,
+      "pos_z": -44226.08
+    },
+    {
+      "teleport_id": 694075720,
+      "name_key": "L15_A01_Grave_02",
+      "map_id": 10800,
+      "pos_x": -644927.1,
+      "pos_y": -447474.88,
+      "pos_z": -41502.234
+    },
+    {
+      "teleport_id": 697313059,
+      "name_key": "TR_BossZone_02",
+      "map_id": 12002,
+      "pos_x": 298410.25,
+      "pos_y": 530737.6,
+      "pos_z": -45834.285
+    },
+    {
+      "teleport_id": 702501908,
+      "name_key": "SG_AkiduValley_Crane_01",
+      "map_id": 10000,
+      "pos_x": -65525.0,
+      "pos_y": 488794.0,
+      "pos_z": -51256.0
+    },
+    {
+      "teleport_id": 703251570,
+      "name_key": "TEST_SG_PortalCombatAreaTEST_03",
+      "map_id": 10000,
+      "pos_x": -169928.4,
+      "pos_y": 567063.9,
+      "pos_z": -41321.87
+    },
+    {
+      "teleport_id": 704637126,
+      "name_key": "LA_SileousAbyssB6F",
+      "map_id": 10000,
+      "pos_x": -292980.0,
+      "pos_y": 499388.62,
+      "pos_z": -86391.6
+    },
+    {
+      "teleport_id": 711950090,
+      "name_key": "SG_CaninaTown",
+      "map_id": 10000,
+      "pos_x": -113817.0,
+      "pos_y": 477485.0,
+      "pos_z": -33020.0
+    },
+    {
+      "teleport_id": 715334115,
+      "name_key": "TEST_SE_Velentra",
+      "map_id": 11716,
+      "pos_x": -236468.17,
+      "pos_y": 446390.22,
+      "pos_z": -39015.938
+    },
+    {
+      "teleport_id": 717343697,
+      "name_key": "TEST_RaidBoss_1",
+      "map_id": 99626,
+      "pos_x": -539938.44,
+      "pos_y": -28853.451,
+      "pos_z": -33677.85
+    },
+    {
+      "teleport_id": 728972176,
+      "name_key": "CSD_Movement_04",
+      "map_id": 11901,
+      "pos_x": 526397.6,
+      "pos_y": 776401.6,
+      "pos_z": -27275.0
+    },
+    {
+      "teleport_id": 731941955,
+      "name_key": "WI_Storage_Cutscene",
+      "map_id": 10101,
+      "pos_x": -870456.0,
+      "pos_y": 633386.0,
+      "pos_z": -51146.0
+    },
+    {
+      "teleport_id": 734879766,
+      "name_key": "L15_A06_OrcField_01",
+      "map_id": 10800,
+      "pos_x": -726316.25,
+      "pos_y": -589382.25,
+      "pos_z": -40795.87
+    },
+    {
+      "teleport_id": 744729970,
+      "name_key": "TOG_Base_B1",
+      "map_id": 16000,
+      "pos_x": -899184.0,
+      "pos_y": 919654.0,
+      "pos_z": -39909.0
+    },
+    {
+      "teleport_id": 745289404,
+      "name_key": "SG_StongardCastle_Location_04",
+      "map_id": 10000,
+      "pos_x": -224477.94,
+      "pos_y": 715488.44,
+      "pos_z": -31919.5
+    },
+    {
+      "teleport_id": 749622269,
+      "name_key": "TL_BlackAnvilForge_BigHammerBar",
+      "map_id": 10000,
+      "pos_x": -262840.0,
+      "pos_y": 263025.0,
+      "pos_z": -35448.0
+    },
+    {
+      "teleport_id": 753502221,
+      "name_key": "TL_FieldBoss_Leviathan_1",
+      "map_id": 10000,
+      "pos_x": -438249.72,
+      "pos_y": 250780.64,
+      "pos_z": -49553.066
+    },
+    {
+      "teleport_id": 754315679,
+      "name_key": "SG_RagingTreesWilderness",
+      "map_id": 10000,
+      "pos_x": -173086.0,
+      "pos_y": 514743.0,
+      "pos_z": -39085.0
+    },
+    {
+      "teleport_id": 759258471,
+      "name_key": "SG_SanctumofDesireEntrance",
+      "map_id": 10000,
+      "pos_x": -80548.0,
+      "pos_y": 542442.0,
+      "pos_z": -40737.0
+    },
+    {
+      "teleport_id": 776654982,
+      "name_key": "TEST_StongardWaterChange",
+      "map_id": 99109,
+      "pos_x": -412308.44,
+      "pos_y": 419313.8,
+      "pos_z": -28349.943
+    },
+    {
+      "teleport_id": 777827313,
+      "name_key": "TEST_DR_Draco_Hunters_Camp",
+      "map_id": 99616,
+      "pos_x": -249001.0,
+      "pos_y": 133588.0,
+      "pos_z": -26214.0
+    },
+    {
+      "teleport_id": 791802660,
+      "name_key": "LA_WorldImpact_GigantriteB_Boarding2",
+      "map_id": 10000,
+      "pos_x": -339742.1,
+      "pos_y": 561256.8,
+      "pos_z": -34915.754
+    },
+    {
+      "teleport_id": 793946747,
+      "name_key": "TEST_DR_Draco_Castle",
+      "map_id": 99616,
+      "pos_x": -465261.0,
+      "pos_y": -25712.0,
+      "pos_z": -25756.0
+    },
+    {
+      "teleport_id": 795636184,
+      "name_key": "PD_Boss_Kalligras_04",
+      "map_id": 11110,
+      "pos_x": -361107.0,
+      "pos_y": 404542.0,
+      "pos_z": -54831.0
+    },
+    {
+      "teleport_id": 802866335,
+      "name_key": "LA_WorldImpact_GigantriteA_Boarding1",
+      "map_id": 10000,
+      "pos_x": -354981.53,
+      "pos_y": 457274.12,
+      "pos_z": -27332.174
+    },
+    {
+      "teleport_id": 811033061,
+      "name_key": "TL_QuietisDemense_GloriousAltar",
+      "map_id": 10000,
+      "pos_x": -275145.0,
+      "pos_y": 430440.0,
+      "pos_z": -33055.0
+    },
+    {
+      "teleport_id": 811045106,
+      "name_key": "L15_A01_Grave_01",
+      "map_id": 10800,
+      "pos_x": -641321.75,
+      "pos_y": -585462.6,
+      "pos_z": -41498.996
+    },
+    {
+      "teleport_id": 815363737,
+      "name_key": "TR_BossZone_01",
+      "map_id": 12002,
+      "pos_x": 308990.6,
+      "pos_y": 600604.5,
+      "pos_z": -34407.438
+    },
+    {
+      "teleport_id": 818316926,
+      "name_key": "TL_BerkantsMansionB1F_Library",
+      "map_id": 10000,
+      "pos_x": -153780.0,
+      "pos_y": 327786.0,
+      "pos_z": -40241.0
+    },
+    {
+      "teleport_id": 819332526,
+      "name_key": "SG_AkiduValley_Crane_02",
+      "map_id": 10000,
+      "pos_x": -49619.0,
+      "pos_y": 482486.0,
+      "pos_z": -49664.0
+    },
+    {
+      "teleport_id": 822666363,
+      "name_key": "PD_Boss_Kalligras_03",
+      "map_id": 11110,
+      "pos_x": -357185.0,
+      "pos_y": 394018.0,
+      "pos_z": -55222.0
+    },
+    {
+      "teleport_id": 830201945,
+      "name_key": "SG_SanctumofDesire_WaterVol_Earth",
+      "map_id": 10000,
+      "pos_x": -102812.0,
+      "pos_y": 547627.0,
+      "pos_z": -41882.0
+    },
+    {
+      "teleport_id": 835106606,
+      "name_key": "TL_QuietisDemense_WizardTomb",
+      "map_id": 10000,
+      "pos_x": -253535.0,
+      "pos_y": 436305.0,
+      "pos_z": -38825.0
+    },
+    {
+      "teleport_id": 839426847,
+      "name_key": "SG_StongardCastle_Location_03",
+      "map_id": 10000,
+      "pos_x": -229194.05,
+      "pos_y": 707770.9,
+      "pos_z": -31631.1
+    },
+    {
+      "teleport_id": 841801475,
+      "name_key": "LA_FieldBoss_LichMaenZeroK_1",
+      "map_id": 10000,
+      "pos_x": -366220.34,
+      "pos_y": 383169.47,
+      "pos_z": -54140.742
+    },
+    {
+      "teleport_id": 847460825,
+      "name_key": "SG_VientaVillageTaxDelivery_NonCastleStart",
+      "map_id": 10000,
+      "pos_x": -217357.47,
+      "pos_y": 640439.06,
+      "pos_z": -35693.6
+    },
+    {
+      "teleport_id": 872958570,
+      "name_key": "SG_WastelandofMana_DE_Wind",
+      "map_id": 10000,
+      "pos_x": -133260.0,
+      "pos_y": 559216.0,
+      "pos_z": -30555.0
+    },
+    {
+      "teleport_id": 875098835,
+      "name_key": "#Nix_End",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 879631059,
+      "name_key": "TL_QuietisDemense_QuietisHead",
+      "map_id": 10000,
+      "pos_x": -218105.0,
+      "pos_y": 387555.0,
+      "pos_z": -29350.0
+    },
+    {
+      "teleport_id": 886212373,
+      "name_key": "L13_A03_SnowfieldOfChaos",
+      "map_id": 10700,
+      "pos_x": 173321.58,
+      "pos_y": 219480.0,
+      "pos_z": -49067.438
+    },
+    {
+      "teleport_id": 890744371,
+      "name_key": "CSD_Movement_03",
+      "map_id": 11901,
+      "pos_x": 521695.0,
+      "pos_y": 817850.0,
+      "pos_z": -30455.0
+    },
+    {
+      "teleport_id": 895837958,
+      "name_key": "SG_StongardCastle_Location_07",
+      "map_id": 10000,
+      "pos_x": -217960.17,
+      "pos_y": 707831.3,
+      "pos_z": -31915.504
+    },
+    {
+      "teleport_id": 896203976,
+      "name_key": "TOG_Base_B2",
+      "map_id": 16000,
+      "pos_x": -934820.0,
+      "pos_y": 896354.0,
+      "pos_z": -39843.0
+    },
+    {
+      "teleport_id": 896433299,
+      "name_key": "L13_B01_Etherion",
+      "map_id": 10700,
+      "pos_x": 106627.66,
+      "pos_y": 95450.82,
+      "pos_z": 120400.96
+    },
+    {
+      "teleport_id": 909681310,
+      "name_key": "LA_WorldImpact_GigantriteB_Boarding1",
+      "map_id": 10000,
+      "pos_x": -337843.47,
+      "pos_y": 552658.75,
+      "pos_z": -36494.008
+    },
+    {
+      "teleport_id": 925768292,
+      "name_key": "L13_A02_ScarOfOblivion",
+      "map_id": 10700,
+      "pos_x": 108464.13,
+      "pos_y": 67603.48,
+      "pos_z": -50382.23
+    },
+    {
+      "teleport_id": 930007522,
+      "name_key": "TL_QuietisDemense_QuietisWeapon",
+      "map_id": 10000,
+      "pos_x": -203300.0,
+      "pos_y": 413580.0,
+      "pos_z": -34690.0
+    },
+    {
+      "teleport_id": 941985717,
+      "name_key": "NI_Boss_60",
+      "map_id": 11401,
+      "pos_x": -558095.5,
+      "pos_y": 906695.44,
+      "pos_z": -63338.6
+    },
+    {
+      "teleport_id": 946285161,
+      "name_key": "SG_SandwormLair",
+      "map_id": 10000,
+      "pos_x": -222700.19,
+      "pos_y": 563309.3,
+      "pos_z": -42649.992
+    },
+    {
+      "teleport_id": 949093812,
+      "name_key": "TL_BerkantsMansion2F_Barracks2",
+      "map_id": 10000,
+      "pos_x": -151170.0,
+      "pos_y": 327445.0,
+      "pos_z": -32945.0
+    },
+    {
+      "teleport_id": 961546962,
+      "name_key": "L13_A04_TumgirRuins_SulfurSpring_test_01",
+      "map_id": 10700,
+      "pos_x": 62633.273,
+      "pos_y": -26753.047,
+      "pos_z": -19870.846
+    },
+    {
+      "teleport_id": 965535842,
+      "name_key": "SG_GreyclawForest",
+      "map_id": 10000,
+      "pos_x": -151785.0,
+      "pos_y": 469506.0,
+      "pos_z": -34760.0
+    },
+    {
+      "teleport_id": 970094589,
+      "name_key": "L13_A04_TumgirRuins_ins_001",
+      "map_id": 10750,
+      "pos_x": 176586.38,
+      "pos_y": 79396.95,
+      "pos_z": -75676.94
+    },
+    {
+      "teleport_id": 977082498,
+      "name_key": "FieldBoss_Exavis",
+      "map_id": 10700,
+      "pos_x": 206574.8,
+      "pos_y": 10874.28,
+      "pos_z": -43138.48
+    },
+    {
+      "teleport_id": 979690955,
+      "name_key": "SG_StongardCastle",
+      "map_id": 10000,
+      "pos_x": -212476.0,
+      "pos_y": 683778.0,
+      "pos_z": -32406.0
+    },
+    {
+      "teleport_id": 986790344,
+      "name_key": "TL_BerkantsMansion1F_Throne",
+      "map_id": 10000,
+      "pos_x": -150030.0,
+      "pos_y": 302500.0,
+      "pos_z": -35980.0
+    },
+    {
+      "teleport_id": 987336510,
+      "name_key": "TL_ThornTreeMoutain_Way2",
+      "map_id": 10000,
+      "pos_x": -119370.0,
+      "pos_y": 383820.0,
+      "pos_z": -37875.0
+    },
+    {
+      "teleport_id": 992576367,
+      "name_key": "TL_BlackAnvilForge_TradingPost",
+      "map_id": 10000,
+      "pos_x": -226915.0,
+      "pos_y": 227770.0,
+      "pos_z": -35600.0
+    },
+    {
+      "teleport_id": 993532021,
+      "name_key": "TL_TruthTemple1F",
+      "map_id": 10000,
+      "pos_x": -231940.0,
+      "pos_y": 425065.0,
+      "pos_z": -53795.0
+    },
+    {
+      "teleport_id": 1004655471,
+      "name_key": "L15_B01_Base_02",
+      "map_id": 10800,
+      "pos_x": -635890.0,
+      "pos_y": -432435.0,
+      "pos_z": -37455.0
+    },
+    {
+      "teleport_id": 1008830751,
+      "name_key": "TEST_SiegeWarfareBackdoor",
+      "map_id": 10000,
+      "pos_x": -207695.0,
+      "pos_y": 720910.0,
+      "pos_z": -30541.0
+    },
+    {
+      "teleport_id": 1012015779,
+      "name_key": "SG_WastelandofMana_DE_Earth",
+      "map_id": 10000,
+      "pos_x": -95573.0,
+      "pos_y": 548893.0,
+      "pos_z": -21140.0
+    },
+    {
+      "teleport_id": 1015238528,
+      "name_key": "SG_DenOfLycanthrope",
+      "map_id": 10000,
+      "pos_x": -169860.0,
+      "pos_y": 484533.0,
+      "pos_z": -35071.0
+    },
+    {
+      "teleport_id": 1019412297,
+      "name_key": "LA_GoldenRyeFarm",
+      "map_id": 10000,
+      "pos_x": -416399.62,
+      "pos_y": 566288.75,
+      "pos_z": -46805.496
+    },
+    {
+      "teleport_id": 1029514993,
+      "name_key": "LA_FieldBoss_ElderSema_1",
+      "map_id": 10000,
+      "pos_x": -350216.1,
+      "pos_y": 528761.06,
+      "pos_z": -96010.84
+    },
+    {
+      "teleport_id": 1031703897,
+      "name_key": "CR_RuinsOfOblivion_BossZone",
+      "map_id": 12001,
+      "pos_x": -745883.2,
+      "pos_y": -169388.0,
+      "pos_z": -44315.13
+    },
+    {
+      "teleport_id": 1035225895,
+      "name_key": "TL_ThornTreeMoutain_Way6",
+      "map_id": 10000,
+      "pos_x": -195565.0,
+      "pos_y": 441440.0,
+      "pos_z": -24650.0
+    },
+    {
+      "teleport_id": 1035347247,
+      "name_key": "TL_BlackAnvilForge_UndergroudMine1",
+      "map_id": 10000,
+      "pos_x": -275620.0,
+      "pos_y": 273895.0,
+      "pos_z": -48120.0
+    },
+    {
+      "teleport_id": 1067541692,
+      "name_key": "L15_Siege_CastleWall_Orc_01",
+      "map_id": 10800,
+      "pos_x": -698349.4,
+      "pos_y": -540754.06,
+      "pos_z": -46833.434
+    },
+    {
+      "teleport_id": 1069615063,
+      "name_key": "L13_A04_TombOfTumgir_1F",
+      "map_id": 10700,
+      "pos_x": 240354.66,
+      "pos_y": -26398.777,
+      "pos_z": -43269.723
+    },
+    {
+      "teleport_id": 1076647598,
+      "name_key": "SG_AntDE_North_test",
+      "map_id": 10000,
+      "pos_x": -225188.0,
+      "pos_y": 558149.0,
+      "pos_z": -47203.0
+    },
+    {
+      "teleport_id": 1088314535,
+      "name_key": "WI_Storage",
+      "map_id": 10101,
+      "pos_x": -875025.0,
+      "pos_y": 632961.0,
+      "pos_z": -51081.0
+    },
+    {
+      "teleport_id": 1092200885,
+      "name_key": "SG_FieldBoss_DoubleKey",
+      "map_id": 10000,
+      "pos_x": -55212.4,
+      "pos_y": 703886.0,
+      "pos_z": -44202.0
+    },
+    {
+      "teleport_id": 1108385445,
+      "name_key": "CSD_Movement_02",
+      "map_id": 11901,
+      "pos_x": 516970.0,
+      "pos_y": 872955.0,
+      "pos_z": -41000.0
+    },
+    {
+      "teleport_id": 1108733132,
+      "name_key": "#test_Start",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1113741200,
+      "name_key": "SG_StongardCastle_Location_06",
+      "map_id": 10000,
+      "pos_x": -216468.22,
+      "pos_y": 710280.56,
+      "pos_z": -31920.0
+    },
+    {
+      "teleport_id": 1114491998,
+      "name_key": "TOG_Base_B3",
+      "map_id": 16000,
+      "pos_x": -924310.0,
+      "pos_y": 901196.0,
+      "pos_z": -39896.0
+    },
+    {
+      "teleport_id": 1116967508,
+      "name_key": "L13_A04_TumgirRuins_ins_Start",
+      "map_id": 10700,
+      "pos_x": 167438.27,
+      "pos_y": 60044.605,
+      "pos_z": -82082.21
+    },
+    {
+      "teleport_id": 1119481392,
+      "name_key": "TL_ForestGreatTree",
+      "map_id": 10000,
+      "pos_x": -325916.0,
+      "pos_y": 329815.0,
+      "pos_z": -35050.0
+    },
+    {
+      "teleport_id": 1128834339,
+      "name_key": "TL_BerkantsMansionB1F_Weapons",
+      "map_id": 10000,
+      "pos_x": -141125.0,
+      "pos_y": 336600.0,
+      "pos_z": -38545.0
+    },
+    {
+      "teleport_id": 1136458524,
+      "name_key": "TEST_Minutrite_Map",
+      "map_id": 10000,
+      "pos_x": -428695.28,
+      "pos_y": 280079.4,
+      "pos_z": -47539.855
+    },
+    {
+      "teleport_id": 1144111795,
+      "name_key": "TEST_DR_Black_Dragons_Lair",
+      "map_id": 99616,
+      "pos_x": -297267.0,
+      "pos_y": -2793.0,
+      "pos_z": -24691.0
+    },
+    {
+      "teleport_id": 1144952731,
+      "name_key": "#Ingame_End",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1154834905,
+      "name_key": "WI_DavinciFortress",
+      "map_id": 10106,
+      "pos_x": -877789.0,
+      "pos_y": 609483.0,
+      "pos_z": -46416.0
+    },
+    {
+      "teleport_id": 1158648713,
+      "name_key": "SG_StongardCastle_Location_02",
+      "map_id": 10000,
+      "pos_x": -215854.38,
+      "pos_y": 712181.1,
+      "pos_z": -31920.0
+    },
+    {
+      "teleport_id": 1161561590,
+      "name_key": "TL_BerkantsMansionB1F_Storage",
+      "map_id": 10000,
+      "pos_x": -163480.0,
+      "pos_y": 310420.0,
+      "pos_z": -39265.0
+    },
+    {
+      "teleport_id": 1175299498,
+      "name_key": "TL_BercantManor_DyeSHop",
+      "map_id": 10000,
+      "pos_x": -129520.0,
+      "pos_y": 382100.0,
+      "pos_z": -39950.0
+    },
+    {
+      "teleport_id": 1175442669,
+      "name_key": "PD_Boss_Kalligras_02",
+      "map_id": 11110,
+      "pos_x": -364006.0,
+      "pos_y": 409682.0,
+      "pos_z": -52709.0
+    },
+    {
+      "teleport_id": 1183457699,
+      "name_key": "PD_Boss_Lacuine_02",
+      "map_id": 11106,
+      "pos_x": -194468.45,
+      "pos_y": 567751.6,
+      "pos_z": -53772.816
+    },
+    {
+      "teleport_id": 1185040334,
+      "name_key": "LA_ChallengerShelter",
+      "map_id": 10000,
+      "pos_x": -341118.12,
+      "pos_y": 556824.56,
+      "pos_z": -40318.754
+    },
+    {
+      "teleport_id": 1190247200,
+      "name_key": "SG_SactuaryExcavationSite",
+      "map_id": 10000,
+      "pos_x": -138195.0,
+      "pos_y": 578371.0,
+      "pos_z": -41774.0
+    },
+    {
+      "teleport_id": 1204892984,
+      "name_key": "SG_AkiduValley_Crane_03",
+      "map_id": 10000,
+      "pos_x": -48630.0,
+      "pos_y": 510367.0,
+      "pos_z": -51187.0
+    },
+    {
+      "teleport_id": 1209863090,
+      "name_key": "DR_DragonsLair",
+      "map_id": 10000,
+      "pos_x": -277848.0,
+      "pos_y": 12244.0,
+      "pos_z": -20337.0
+    },
+    {
+      "teleport_id": 1217718620,
+      "name_key": "PD_Boss_Graiai",
+      "map_id": 11117,
+      "pos_x": -209048.5,
+      "pos_y": 305847.8,
+      "pos_z": -39451.13
+    },
+    {
+      "teleport_id": 1224375918,
+      "name_key": "LA_FieldBoss_BugbearWarder_1",
+      "map_id": 10000,
+      "pos_x": -406588.38,
+      "pos_y": 471439.53,
+      "pos_z": -50919.58
+    },
+    {
+      "teleport_id": 1228748967,
+      "name_key": "TEST_SiegeWarfareArea",
+      "map_id": 10000,
+      "pos_x": -215005.0,
+      "pos_y": 694447.0,
+      "pos_z": -32154.0
+    },
+    {
+      "teleport_id": 1228877164,
+      "name_key": "TEST_SG_PortalCombatAreaTEST_09",
+      "map_id": 10000,
+      "pos_x": -192539.0,
+      "pos_y": 652744.0,
+      "pos_z": -35171.4
+    },
+    {
+      "teleport_id": 1230404131,
+      "name_key": "TEST_SiegeWarfareFireplace",
+      "map_id": 10000,
+      "pos_x": -225180.0,
+      "pos_y": 707799.0,
+      "pos_z": -31908.0
+    },
+    {
+      "teleport_id": 1259364677,
+      "name_key": "TL_FieldBoss_Manticus_1",
+      "map_id": 10000,
+      "pos_x": -211580.12,
+      "pos_y": 283086.38,
+      "pos_z": -28713.152
+    },
+    {
+      "teleport_id": 1269095283,
+      "name_key": "TL_BercantManor_HorsePasture",
+      "map_id": 10000,
+      "pos_x": -188135.0,
+      "pos_y": 329750.0,
+      "pos_z": -34520.0
+    },
+    {
+      "teleport_id": 1269199779,
+      "name_key": "DR_ShadowHighland",
+      "map_id": 10000,
+      "pos_x": -288357.0,
+      "pos_y": -45999.0,
+      "pos_z": -25922.0
+    },
+    {
+      "teleport_id": 1277376585,
+      "name_key": "TEST_DR_Drakes_Domain",
+      "map_id": 99616,
+      "pos_x": -227779.62,
+      "pos_y": 50164.727,
+      "pos_z": -15104.563
+    },
+    {
+      "teleport_id": 1280366069,
+      "name_key": "LA_FieldBoss_ElderTurncoat_1",
+      "map_id": 10000,
+      "pos_x": -317773.7,
+      "pos_y": 541574.75,
+      "pos_z": -48426.49
+    },
+    {
+      "teleport_id": 1285268970,
+      "name_key": "SG_FieldBoss_Erzabe_1",
+      "map_id": 10000,
+      "pos_x": -191781.3,
+      "pos_y": 565121.4,
+      "pos_z": -53433.07
+    },
+    {
+      "teleport_id": 1290200057,
+      "name_key": "L15_B01_Base_03",
+      "map_id": 10800,
+      "pos_x": -782025.0,
+      "pos_y": -516800.0,
+      "pos_z": -37455.0
+    },
+    {
+      "teleport_id": 1301491138,
+      "name_key": "LA_SileousAbyssB2F",
+      "map_id": 10000,
+      "pos_x": -342284.75,
+      "pos_y": 495568.88,
+      "pos_z": -57500.02
+    },
+    {
+      "teleport_id": 1306335067,
+      "name_key": "SG_WastelandofMana_DE_Fire",
+      "map_id": 10000,
+      "pos_x": -117870.0,
+      "pos_y": 541199.0,
+      "pos_z": -21658.0
+    },
+    {
+      "teleport_id": 1306443688,
+      "name_key": "TL_ThornTreeMoutain_Way3",
+      "map_id": 10000,
+      "pos_x": -146465.0,
+      "pos_y": 416490.0,
+      "pos_z": -28445.0
+    },
+    {
+      "teleport_id": 1311665386,
+      "name_key": "SG_FieldBoss_LycanthropeLeader_1",
+      "map_id": 10000,
+      "pos_x": -175495.0,
+      "pos_y": 472065.0,
+      "pos_z": -36232.0
+    },
+    {
+      "teleport_id": 1312762720,
+      "name_key": "L13_A01_LandOfSnowlight",
+      "map_id": 10700,
+      "pos_x": 101370.0,
+      "pos_y": 209580.0,
+      "pos_z": -40000.0
+    },
+    {
+      "teleport_id": 1325952604,
+      "name_key": "TL_BerkantsMansion1F_Offiece",
+      "map_id": 10000,
+      "pos_x": -134680.0,
+      "pos_y": 312395.0,
+      "pos_z": -36025.0
+    },
+    {
+      "teleport_id": 1331684563,
+      "name_key": "LA_SileousAbyssEnter",
+      "map_id": 10000,
+      "pos_x": -347114.0,
+      "pos_y": 512326.84,
+      "pos_z": -51325.844
+    },
+    {
+      "teleport_id": 1331796144,
+      "name_key": "TEST_SG_RandomTEST_01",
+      "map_id": 10000,
+      "pos_x": -81526.0,
+      "pos_y": 510443.0,
+      "pos_z": -32212.0
+    },
+    {
+      "teleport_id": 1333156037,
+      "name_key": "TL_BlackAnvilForge_Refinery",
+      "map_id": 10000,
+      "pos_x": -255200.0,
+      "pos_y": 221405.0,
+      "pos_z": -35550.0
+    },
+    {
+      "teleport_id": 1334522314,
+      "name_key": "TL_QuietisDemense_BlakCurtainHill",
+      "map_id": 10000,
+      "pos_x": -210995.0,
+      "pos_y": 393515.0,
+      "pos_z": -31800.0
+    },
+    {
+      "teleport_id": 1339810889,
+      "name_key": "TL_BerkantsMansion1F_Traning",
+      "map_id": 10000,
+      "pos_x": -143820.0,
+      "pos_y": 333090.0,
+      "pos_z": -36335.0
+    },
+    {
+      "teleport_id": 1349318387,
+      "name_key": "DR_DracoMeadow",
+      "map_id": 10000,
+      "pos_x": -363007.0,
+      "pos_y": 137061.0,
+      "pos_z": -20963.0
+    },
+    {
+      "teleport_id": 1374016296,
+      "name_key": "LA_WorldImpact_GigantriteB_Boarding",
+      "map_id": 10000,
+      "pos_x": -341679.78,
+      "pos_y": 558198.4,
+      "pos_z": -40306.656
+    },
+    {
+      "teleport_id": 1397409834,
+      "name_key": "TL_CrimsonMansion1F",
+      "map_id": 10000,
+      "pos_x": -253877.0,
+      "pos_y": 311993.0,
+      "pos_z": -32844.0
+    },
+    {
+      "teleport_id": 1404709387,
+      "name_key": "TL_ThornTreeMoutain_Way4",
+      "map_id": 10000,
+      "pos_x": -159900.0,
+      "pos_y": 433510.0,
+      "pos_z": -31850.0
+    },
+    {
+      "teleport_id": 1409964224,
+      "name_key": "WI_GuardPost",
+      "map_id": 10100,
+      "pos_x": -840581.0,
+      "pos_y": 563857.0,
+      "pos_z": -38775.0
+    },
+    {
+      "teleport_id": 1410285090,
+      "name_key": "FieldBoss_Tuban",
+      "map_id": 10700,
+      "pos_x": 231483.84,
+      "pos_y": 136435.11,
+      "pos_z": -83904.75
+    },
+    {
+      "teleport_id": 1416779847,
+      "name_key": "TL_ThornTreeMoutain_Station",
+      "map_id": 10000,
+      "pos_x": -117270.0,
+      "pos_y": 345220.0,
+      "pos_z": -27430.0
+    },
+    {
+      "teleport_id": 1418206339,
+      "name_key": "LA_SileousAbyssB3F",
+      "map_id": 10000,
+      "pos_x": -315173.06,
+      "pos_y": 512723.1,
+      "pos_z": -66010.24
+    },
+    {
+      "teleport_id": 1420903760,
+      "name_key": "SG_TempleofSilavesSealAreaCenter",
+      "map_id": 10000,
+      "pos_x": -201947.25,
+      "pos_y": 685821.9,
+      "pos_z": -50747.805
+    },
+    {
+      "teleport_id": 1429944315,
+      "name_key": "NI_SpiderForest",
+      "map_id": 10200,
+      "pos_x": -563075.0,
+      "pos_y": 851071.4,
+      "pos_z": -49221.21
+    },
+    {
+      "teleport_id": 1444285503,
+      "name_key": "TL_BlackAnvilForge_SupplyStorage",
+      "map_id": 10000,
+      "pos_x": -255240.0,
+      "pos_y": 276435.0,
+      "pos_z": -37260.0
+    },
+    {
+      "teleport_id": 1449707786,
+      "name_key": "TEST_SG_RandomTEST_02",
+      "map_id": 10000,
+      "pos_x": -45000.0,
+      "pos_y": 500615.0,
+      "pos_z": -35229.0
+    },
+    {
+      "teleport_id": 1452155224,
+      "name_key": "NI_GerengsHouse",
+      "map_id": 10200,
+      "pos_x": -569531.75,
+      "pos_y": 841213.75,
+      "pos_z": -48302.43
+    },
+    {
+      "teleport_id": 1456004298,
+      "name_key": "TL_BerkantsMansion2F_Library",
+      "map_id": 10000,
+      "pos_x": -151365.0,
+      "pos_y": 321500.0,
+      "pos_z": -32980.0
+    },
+    {
+      "teleport_id": 1457284450,
+      "name_key": "NI_Town",
+      "map_id": 11401,
+      "pos_x": -588013.8,
+      "pos_y": 847246.56,
+      "pos_z": -39835.2
+    },
+    {
+      "teleport_id": 1469844493,
+      "name_key": "L15_A03_SiegeEntrance_Orc_01",
+      "map_id": 10800,
+      "pos_x": -706731.94,
+      "pos_y": -555530.7,
+      "pos_z": -47205.72
+    },
+    {
+      "teleport_id": 1471906952,
+      "name_key": "SG_MoonshineDesert",
+      "map_id": 10000,
+      "pos_x": -183433.0,
+      "pos_y": 570114.0,
+      "pos_z": -41024.0
+    },
+    {
+      "teleport_id": 1473004182,
+      "name_key": "FieldBoss_ElderMelchior",
+      "map_id": 10700,
+      "pos_x": 8597.391,
+      "pos_y": 182892.42,
+      "pos_z": -39371.055
+    },
+    {
+      "teleport_id": 1474289827,
+      "name_key": "DR_DrakeColony",
+      "map_id": 10000,
+      "pos_x": -241152.0,
+      "pos_y": 57680.0,
+      "pos_z": -15974.0
+    },
+    {
+      "teleport_id": 1479984050,
+      "name_key": "LA_WorldImpact_GigantriteB_Boarding3",
+      "map_id": 10000,
+      "pos_x": -250421.94,
+      "pos_y": 692717.94,
+      "pos_z": -28819.594
+    },
+    {
+      "teleport_id": 1481162875,
+      "name_key": "SG_WedgeDesert",
+      "map_id": 10000,
+      "pos_x": -246778.0,
+      "pos_y": 641588.0,
+      "pos_z": -42370.0
+    },
+    {
+      "teleport_id": 1483424078,
+      "name_key": "PD_Boss_Kalligras_05",
+      "map_id": 11110,
+      "pos_x": -364221.0,
+      "pos_y": 394962.0,
+      "pos_z": -54820.0
+    },
+    {
+      "teleport_id": 1485322241,
+      "name_key": "SG_WastelandofMana_DE_Spirit",
+      "map_id": 10000,
+      "pos_x": -118590.0,
+      "pos_y": 583431.0,
+      "pos_z": -32473.0
+    },
+    {
+      "teleport_id": 1487111974,
+      "name_key": "FieldBoss_Grimthurgh",
+      "map_id": 10700,
+      "pos_x": 206574.8,
+      "pos_y": 10874.28,
+      "pos_z": -43138.48
+    },
+    {
+      "teleport_id": 1493232122,
+      "name_key": "TEST_SiegeWarfareCastleManager",
+      "map_id": 10000,
+      "pos_x": -219590.0,
+      "pos_y": 734640.0,
+      "pos_z": -30983.7
+    },
+    {
+      "teleport_id": 1498497772,
+      "name_key": "TEST_DR_Forgotten_Plain",
+      "map_id": 99616,
+      "pos_x": -398500.0,
+      "pos_y": 97724.0,
+      "pos_z": -25256.0
+    },
+    {
+      "teleport_id": 1516190792,
+      "name_key": "TL_FieldBoss_KingKanzeisin_1",
+      "map_id": 10000,
+      "pos_x": -340930.38,
+      "pos_y": 297691.22,
+      "pos_z": -34645.75
+    },
+    {
+      "teleport_id": 1527765234,
+      "name_key": "LA_WhiteBearFields",
+      "map_id": 10000,
+      "pos_x": -370124.4,
+      "pos_y": 567724.06,
+      "pos_z": -45989.004
+    },
+    {
+      "teleport_id": 1528418079,
+      "name_key": "CSD_Movement_01",
+      "map_id": 11901,
+      "pos_x": 525400.0,
+      "pos_y": 925435.0,
+      "pos_z": -34260.0
+    },
+    {
+      "teleport_id": 1529122472,
+      "name_key": "NI_Boss_24",
+      "map_id": 11401,
+      "pos_x": -599846.1,
+      "pos_y": 849916.8,
+      "pos_z": -50810.1
+    },
+    {
+      "teleport_id": 1533740586,
+      "name_key": "SG_StongardCastle_Location_05",
+      "map_id": 10000,
+      "pos_x": -216468.22,
+      "pos_y": 710280.56,
+      "pos_z": -31920.0
+    },
+    {
+      "teleport_id": 1537249211,
+      "name_key": "TL_TruthTempleB1F",
+      "map_id": 10000,
+      "pos_x": -239920.0,
+      "pos_y": 412890.0,
+      "pos_z": -61830.0
+    },
+    {
+      "teleport_id": 1543946803,
+      "name_key": "SG_StongardCastle_Location_01",
+      "map_id": 10000,
+      "pos_x": -220035.67,
+      "pos_y": 706754.6,
+      "pos_z": -31915.7
+    },
+    {
+      "teleport_id": 1544116733,
+      "name_key": "TOG_Base_B4",
+      "map_id": 16000,
+      "pos_x": -908272.0,
+      "pos_y": 901193.0,
+      "pos_z": -40084.0
+    },
+    {
+      "teleport_id": 1545910767,
+      "name_key": "CSD_Lobby",
+      "map_id": 11901,
+      "pos_x": 421445.0,
+      "pos_y": 919110.0,
+      "pos_z": -32000.0
+    },
+    {
+      "teleport_id": 1570954261,
+      "name_key": "TOG_Lobby_1F",
+      "map_id": 16001,
+      "pos_x": -919280.0,
+      "pos_y": 920350.0,
+      "pos_z": -39307.0
+    },
+    {
+      "teleport_id": 1578458819,
+      "name_key": "LA_CastlerTown",
+      "map_id": 10000,
+      "pos_x": -466434.72,
+      "pos_y": 569385.0,
+      "pos_z": -50012.0
+    },
+    {
+      "teleport_id": 1579834666,
+      "name_key": "LA_TowerofMagicians",
+      "map_id": 10000,
+      "pos_x": -355905.25,
+      "pos_y": 462000.34,
+      "pos_z": -41586.363
+    },
+    {
+      "teleport_id": 1581305633,
+      "name_key": "SG_AbandonedStonemasonTown",
+      "map_id": 10000,
+      "pos_x": -208868.94,
+      "pos_y": 649672.6,
+      "pos_z": -34346.883
+    },
+    {
+      "teleport_id": 1582952926,
+      "name_key": "L15_A01_Grave_03",
+      "map_id": 10800,
+      "pos_x": -765380.9,
+      "pos_y": -521482.88,
+      "pos_z": -41498.992
+    },
+    {
+      "teleport_id": 1585088339,
+      "name_key": "TL_FieldBoss_Kaiser",
+      "map_id": 10000,
+      "pos_x": -208646.81,
+      "pos_y": 344197.6,
+      "pos_z": -49329.58
+    },
+    {
+      "teleport_id": 1586960309,
+      "name_key": "TR_BossZone_03",
+      "map_id": 12002,
+      "pos_x": 371633.38,
+      "pos_y": 479646.28,
+      "pos_z": -42778.434
+    },
+    {
+      "teleport_id": 1587423857,
+      "name_key": "SG_TempleofSilavesEntrance_Out",
+      "map_id": 10000,
+      "pos_x": -243240.64,
+      "pos_y": 685767.1,
+      "pos_z": -48451.5
+    },
+    {
+      "teleport_id": 1589467406,
+      "name_key": "DR_DrugaHunterCamp",
+      "map_id": 10000,
+      "pos_x": -260099.0,
+      "pos_y": 133186.0,
+      "pos_z": -25240.0
+    },
+    {
+      "teleport_id": 1594262871,
+      "name_key": "PD_Boss_Kalligras_01",
+      "map_id": 11110,
+      "pos_x": -349956.0,
+      "pos_y": 387198.0,
+      "pos_z": -53324.0
+    },
+    {
+      "teleport_id": 1597237464,
+      "name_key": "SG_AntCave_entry",
+      "map_id": 10000,
+      "pos_x": -201402.83,
+      "pos_y": 537869.75,
+      "pos_z": -42109.465
+    },
+    {
+      "teleport_id": 1602449433,
+      "name_key": "PD_Boss_Lacuine_01",
+      "map_id": 11103,
+      "pos_x": -194468.45,
+      "pos_y": 567751.6,
+      "pos_z": -53772.816
+    },
+    {
+      "teleport_id": 1608188679,
+      "name_key": "SG_AkiduValley",
+      "map_id": 10000,
+      "pos_x": -86587.0,
+      "pos_y": 488117.0,
+      "pos_z": -34111.0
+    },
+    {
+      "teleport_id": 1612650921,
+      "name_key": "SG_AncientSandwormLair_RushGroup",
+      "map_id": 10000,
+      "pos_x": -234433.23,
+      "pos_y": 568220.2,
+      "pos_z": -40114.332
+    },
+    {
+      "teleport_id": 1626615904,
+      "name_key": "SG_StongardCastle_Siege_Ruin4",
+      "map_id": 10000,
+      "pos_x": -230136.89,
+      "pos_y": 691890.44,
+      "pos_z": -32339.701
+    },
+    {
+      "teleport_id": 1628585659,
+      "name_key": "TEST_PartyDungeon_Helliver_Start",
+      "map_id": 99617,
+      "pos_x": -333770.0,
+      "pos_y": 495560.0,
+      "pos_z": -59088.98
+    },
+    {
+      "teleport_id": 1641711730,
+      "name_key": "TL_BlackAnvilForge_UndergroudMine",
+      "map_id": 10000,
+      "pos_x": -264730.0,
+      "pos_y": 253225.0,
+      "pos_z": -45660.0
+    },
+    {
+      "teleport_id": 1670517173,
+      "name_key": "L13_A02_TowerOfShermir",
+      "map_id": 10700,
+      "pos_x": 138868.17,
+      "pos_y": 120138.99,
+      "pos_z": -55935.414
+    },
+    {
+      "teleport_id": 1676503154,
+      "name_key": "TR_Section3_Elite",
+      "map_id": 12002,
+      "pos_x": 352407.78,
+      "pos_y": 502026.3,
+      "pos_z": -46435.965
+    },
+    {
+      "teleport_id": 1679738475,
+      "name_key": "TEST_PartyDungeon_Lacuine_Boss",
+      "map_id": 99621,
+      "pos_x": -185430.97,
+      "pos_y": 577288.56,
+      "pos_z": -54584.355
+    },
+    {
+      "teleport_id": 1690894948,
+      "name_key": "CSD_Boss_02",
+      "map_id": 11901,
+      "pos_x": 424725.12,
+      "pos_y": 817838.3,
+      "pos_z": -31076.844
+    },
+    {
+      "teleport_id": 1693835170,
+      "name_key": "TEST_SD_40_Level_09",
+      "map_id": 99621,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 1694656279,
+      "name_key": "LA_HillofPurification",
+      "map_id": 10000,
+      "pos_x": -377823.56,
+      "pos_y": 493672.9,
+      "pos_z": -46561.71
+    },
+    {
+      "teleport_id": 1708246197,
+      "name_key": "WI_Spire",
+      "map_id": 10102,
+      "pos_x": -777256.56,
+      "pos_y": 576330.9,
+      "pos_z": -40704.08
+    },
+    {
+      "teleport_id": 1723760129,
+      "name_key": "LA_SileousAbyssB1F",
+      "map_id": 10000,
+      "pos_x": -335183.75,
+      "pos_y": 506601.6,
+      "pos_z": -55999.0
+    },
+    {
+      "teleport_id": 1732511374,
+      "name_key": "TEST_DR_Smoldering_Land",
+      "map_id": 99616,
+      "pos_x": -364304.0,
+      "pos_y": -7195.0,
+      "pos_z": -16009.373
+    },
+    {
+      "teleport_id": 1737999514,
+      "name_key": "SS_Solisium",
+      "map_id": 10000,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1741539982,
+      "name_key": "LA_WorldImpact_GigantriteA_ViewPoint1",
+      "map_id": 10000,
+      "pos_x": -465254.3,
+      "pos_y": 618135.7,
+      "pos_z": -46897.93
+    },
+    {
+      "teleport_id": 1748917242,
+      "name_key": "TEST_1",
+      "map_id": 99290,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1753881497,
+      "name_key": "CSD_Normal_03",
+      "map_id": 11901,
+      "pos_x": 471175.0,
+      "pos_y": 821735.0,
+      "pos_z": -35515.0
+    },
+    {
+      "teleport_id": 1761968210,
+      "name_key": "#TowerOfGreed_Start",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1762216077,
+      "name_key": "TL_BerkantsMansion1F_Hall",
+      "map_id": 10000,
+      "pos_x": -159945.0,
+      "pos_y": 325025.0,
+      "pos_z": -35895.0
+    },
+    {
+      "teleport_id": 1765118362,
+      "name_key": "SG_DawnBeach",
+      "map_id": 10000,
+      "pos_x": -149741.0,
+      "pos_y": 624728.0,
+      "pos_z": -51092.0
+    },
+    {
+      "teleport_id": 1765842845,
+      "name_key": "TOG_Base_A3",
+      "map_id": 16000,
+      "pos_x": -901850.0,
+      "pos_y": 939905.0,
+      "pos_z": -40374.0
+    },
+    {
+      "teleport_id": 1769537975,
+      "name_key": "TL_BerkantsMansion1F_Lobby",
+      "map_id": 10000,
+      "pos_x": -149975.0,
+      "pos_y": 334725.0,
+      "pos_z": -36690.0
+    },
+    {
+      "teleport_id": 1780363137,
+      "name_key": "TL_ArchBoss_GiantBroork_1",
+      "map_id": 10000,
+      "pos_x": -190082.17,
+      "pos_y": 254643.48,
+      "pos_z": -15015.904
+    },
+    {
+      "teleport_id": 1780588161,
+      "name_key": "TOG_Base_Path",
+      "map_id": 16000,
+      "pos_x": -885340.0,
+      "pos_y": 937775.0,
+      "pos_z": -39750.0
+    },
+    {
+      "teleport_id": 1781421968,
+      "name_key": "TEST_SD_40_Level_01",
+      "map_id": 99613,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 1787576003,
+      "name_key": "LA_DarkCrypt",
+      "map_id": 10000,
+      "pos_x": -390433.53,
+      "pos_y": 407330.38,
+      "pos_z": -52939.4
+    },
+    {
+      "teleport_id": 1787974126,
+      "name_key": "LA_WorldImpact_Minutrite_Boarding2",
+      "map_id": 10000,
+      "pos_x": -261962.25,
+      "pos_y": 362929.94,
+      "pos_z": -14176.893
+    },
+    {
+      "teleport_id": 1789957275,
+      "name_key": "SG_VientaTown",
+      "map_id": 10000,
+      "pos_x": -261635.0,
+      "pos_y": 613003.0,
+      "pos_z": -43548.0
+    },
+    {
+      "teleport_id": 1792907002,
+      "name_key": "CR_CorridorOfWoe_BossZone",
+      "map_id": 12001,
+      "pos_x": -817972.4,
+      "pos_y": -391812.03,
+      "pos_z": -35330.055
+    },
+    {
+      "teleport_id": 1793778874,
+      "name_key": "CR_AltarOfResurrection_BossZone",
+      "map_id": 12001,
+      "pos_x": -689078.3,
+      "pos_y": -287511.8,
+      "pos_z": -31613.936
+    },
+    {
+      "teleport_id": 1806143602,
+      "name_key": "LA_WorldImpact_Minutrite_ViewPoint1",
+      "map_id": 10000,
+      "pos_x": -601792.2,
+      "pos_y": 247888.05,
+      "pos_z": -48020.473
+    },
+    {
+      "teleport_id": 1807977640,
+      "name_key": "TL_BlackAnvilForge_EasternMine",
+      "map_id": 10000,
+      "pos_x": -252455.0,
+      "pos_y": 248790.0,
+      "pos_z": -44190.0
+    },
+    {
+      "teleport_id": 1809925898,
+      "name_key": "TEST_SiegeWarfarePunder2",
+      "map_id": 10000,
+      "pos_x": -227333.0,
+      "pos_y": 713378.0,
+      "pos_z": -31770.0
+    },
+    {
+      "teleport_id": 1811849037,
+      "name_key": "LA_BlackhowlPlains",
+      "map_id": 10000,
+      "pos_x": -460778.06,
+      "pos_y": 512259.3,
+      "pos_z": -48148.79
+    },
+    {
+      "teleport_id": 1833145225,
+      "name_key": "TEST_SD_40_Level_05",
+      "map_id": 99617,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 1838740947,
+      "name_key": "TL_FieldBoss_PakiloNaru_1",
+      "map_id": 10000,
+      "pos_x": -248130.88,
+      "pos_y": 219970.02,
+      "pos_z": -27403.85
+    },
+    {
+      "teleport_id": 1841437224,
+      "name_key": "TEST_SiegeWarfareKickArea",
+      "map_id": 10000,
+      "pos_x": -216178.0,
+      "pos_y": 700051.0,
+      "pos_z": -31890.0
+    },
+    {
+      "teleport_id": 1843792517,
+      "name_key": "PD_Boss_Kimerking_02",
+      "map_id": 11105,
+      "pos_x": -226118.0,
+      "pos_y": 716681.0,
+      "pos_z": -60931.0
+    },
+    {
+      "teleport_id": 1847614620,
+      "name_key": "TL_QuietisDemense_PilgrimShrine",
+      "map_id": 10000,
+      "pos_x": -233055.0,
+      "pos_y": 420155.0,
+      "pos_z": -33257.0
+    },
+    {
+      "teleport_id": 1847848388,
+      "name_key": "PD_Boss_Guytan_02",
+      "map_id": 11111,
+      "pos_x": -566638.1,
+      "pos_y": 851221.6,
+      "pos_z": -49297.215
+    },
+    {
+      "teleport_id": 1850943569,
+      "name_key": "SG_FieldBoss_BasiliskDarkness_1",
+      "map_id": 10000,
+      "pos_x": -200031.0,
+      "pos_y": 644972.0,
+      "pos_z": -35371.0
+    },
+    {
+      "teleport_id": 1858022628,
+      "name_key": "LA_WorldImpact_GigantriteC_Boarding2",
+      "map_id": 10000,
+      "pos_x": -225949.9,
+      "pos_y": 537781.9,
+      "pos_z": -17142.666
+    },
+    {
+      "teleport_id": 1881195691,
+      "name_key": "TEST_SiegeWarfareThrone",
+      "map_id": 10000,
+      "pos_x": -220000.0,
+      "pos_y": 737340.0,
+      "pos_z": -30868.0
+    },
+    {
+      "teleport_id": 1888345208,
+      "name_key": "TL_TruthTempleB2F",
+      "map_id": 10000,
+      "pos_x": -222165.0,
+      "pos_y": 405265.0,
+      "pos_z": -71330.0
+    },
+    {
+      "teleport_id": 1889847170,
+      "name_key": "L13_B02_UnderBorderDistrict",
+      "map_id": 10700,
+      "pos_x": 231279.92,
+      "pos_y": 135930.1,
+      "pos_z": -83841.91
+    },
+    {
+      "teleport_id": 1899432512,
+      "name_key": "TEST_2",
+      "map_id": 99400,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 1899910034,
+      "name_key": "PD_Boss_Kimon903_Start",
+      "map_id": 11126,
+      "pos_x": 233177.48,
+      "pos_y": -25318.977,
+      "pos_z": -43130.504
+    },
+    {
+      "teleport_id": 1927812784,
+      "name_key": "TEST_SiegeWarfarePunder1",
+      "map_id": 10000,
+      "pos_x": -224333.0,
+      "pos_y": 715885.0,
+      "pos_z": -31920.0
+    },
+    {
+      "teleport_id": 1928282435,
+      "name_key": "L15_A02_Valley_03",
+      "map_id": 10800,
+      "pos_x": -740540.25,
+      "pos_y": -516810.94,
+      "pos_z": -42285.863
+    },
+    {
+      "teleport_id": 1929765011,
+      "name_key": "TL_QuietisDemense_PilgrimWay",
+      "map_id": 10000,
+      "pos_x": -141460.0,
+      "pos_y": 433490.0,
+      "pos_z": -42820.0
+    },
+    {
+      "teleport_id": 1931937322,
+      "name_key": "TEST_SD_40_Level_02",
+      "map_id": 99614,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 1932668544,
+      "name_key": "LA_FieldBoss_Cornelus_1",
+      "map_id": 10000,
+      "pos_x": -319574.88,
+      "pos_y": 512490.06,
+      "pos_z": -67993.7
+    },
+    {
+      "teleport_id": 1939538004,
+      "name_key": "LA_WorldImpact_Minutrite_Boarding1",
+      "map_id": 10000,
+      "pos_x": -382324.34,
+      "pos_y": 280382.0,
+      "pos_z": -31399.236
+    },
+    {
+      "teleport_id": 1941314149,
+      "name_key": "CSD_MysticChamber",
+      "map_id": 11901,
+      "pos_x": 406580.0,
+      "pos_y": 933785.0,
+      "pos_z": -31808.0
+    },
+    {
+      "teleport_id": 1947207249,
+      "name_key": "WD_GuildHome_Legion_Enterance",
+      "map_id": 10000,
+      "pos_x": -232589.38,
+      "pos_y": 712803.2,
+      "pos_z": -30927.85
+    },
+    {
+      "teleport_id": 1951056435,
+      "name_key": "TEST_SD_40_Level_06",
+      "map_id": 99618,
+      "pos_x": 3702.767,
+      "pos_y": 9962.226,
+      "pos_z": 637.2322
+    },
+    {
+      "teleport_id": 1959212823,
+      "name_key": "SG_FieldBoss_ChimeraKimerKing",
+      "map_id": 10000,
+      "pos_x": -226280.69,
+      "pos_y": 710241.44,
+      "pos_z": -61027.75
+    },
+    {
+      "teleport_id": 1961843519,
+      "name_key": "PD_Boss_Kimerking_01",
+      "map_id": 11102,
+      "pos_x": -226118.0,
+      "pos_y": 716681.0,
+      "pos_z": -60931.0
+    },
+    {
+      "teleport_id": 1962329165,
+      "name_key": "LA_WorldImpact_Minutrite_Boarding5",
+      "map_id": 10000,
+      "pos_x": -238434.25,
+      "pos_y": 454812.34,
+      "pos_z": -23797.61
+    },
+    {
+      "teleport_id": 1967974021,
+      "name_key": "CR_CorridorOfWoe_Entrance",
+      "map_id": 12001,
+      "pos_x": -818032.1,
+      "pos_y": -347689.1,
+      "pos_z": -35547.97
+    },
+    {
+      "teleport_id": 1971033285,
+      "name_key": "CR_AltarOfResurrection_Entrance",
+      "map_id": 12001,
+      "pos_x": -686699.44,
+      "pos_y": -247198.16,
+      "pos_z": -32341.078
+    },
+    {
+      "teleport_id": 1983159819,
+      "name_key": "L15_Siege_CastleWall_Elf_01",
+      "map_id": 10800,
+      "pos_x": -698424.06,
+      "pos_y": -493008.7,
+      "pos_z": -46833.43
+    },
+    {
+      "teleport_id": 1983618458,
+      "name_key": "SG_FieldBoss_GolemTalus_1",
+      "map_id": 10000,
+      "pos_x": -193260.28,
+      "pos_y": 515716.66,
+      "pos_z": -39610.42
+    },
+    {
+      "teleport_id": 1990271831,
+      "name_key": "TR_Section1_StartPoint",
+      "map_id": 12002,
+      "pos_x": 295139.0,
+      "pos_y": 600857.0,
+      "pos_z": -49100.0
+    },
+    {
+      "teleport_id": 1994142017,
+      "name_key": "TL_BerkantsMansion1F_Kitchen",
+      "map_id": 10000,
+      "pos_x": -153820.0,
+      "pos_y": 319365.0,
+      "pos_z": -36140.0
+    },
+    {
+      "teleport_id": 1995345466,
+      "name_key": "CSD_Normal_04",
+      "map_id": 11901,
+      "pos_x": 472621.88,
+      "pos_y": 768603.6,
+      "pos_z": -32635.787
+    },
+    {
+      "teleport_id": 1996674204,
+      "name_key": "PD_Boss_Kimon903_01",
+      "map_id": 11126,
+      "pos_x": 242123.89,
+      "pos_y": -41254.38,
+      "pos_z": -43317.99
+    },
+    {
+      "teleport_id": 1998850622,
+      "name_key": "TOG_Base_A4",
+      "map_id": 16000,
+      "pos_x": -934798.0,
+      "pos_y": 917701.0,
+      "pos_z": -38491.0
+    },
+    {
+      "teleport_id": 1999289470,
+      "name_key": "PD_Boss_Guytan_01",
+      "map_id": 11111,
+      "pos_x": -563546.1,
+      "pos_y": 904568.4,
+      "pos_z": -47368.52
+    },
+    {
+      "teleport_id": 2000828461,
+      "name_key": "LA_WorldBoss_SkeletonGiantWarrior",
+      "map_id": 10000,
+      "pos_x": -407841.7,
+      "pos_y": 413949.3,
+      "pos_z": -53284.49
+    },
+    {
+      "teleport_id": 2002418155,
+      "name_key": "SG_FieldBoss_BasiliskDarkness_2",
+      "map_id": 10000,
+      "pos_x": -205200.0,
+      "pos_y": 642905.0,
+      "pos_z": -35425.0
+    },
+    {
+      "teleport_id": 2011384820,
+      "name_key": "L15_Siege_UnderCastle_03",
+      "map_id": 10800,
+      "pos_x": -714719.25,
+      "pos_y": -516688.66,
+      "pos_z": -48812.508
+    },
+    {
+      "teleport_id": 2027410887,
+      "name_key": "SG_LizardIsland",
+      "map_id": 10000,
+      "pos_x": -83511.0,
+      "pos_y": 660404.0,
+      "pos_z": -50171.0
+    },
+    {
+      "teleport_id": 2028461342,
+      "name_key": "LA_SileousAbyssB6F_Boss_01",
+      "map_id": 10000,
+      "pos_x": -349194.34,
+      "pos_y": 528142.06,
+      "pos_z": -94245.55
+    },
+    {
+      "teleport_id": 2034441481,
+      "name_key": "TL_QuietisDemense_PilgrimLake",
+      "map_id": 10000,
+      "pos_x": -184870.0,
+      "pos_y": 419240.0,
+      "pos_z": -40245.0
+    },
+    {
+      "teleport_id": 2040257591,
+      "name_key": "#test_End",
+      "map_id": 0,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 2044948182,
+      "name_key": "TEST_Move",
+      "map_id": 99601,
+      "pos_x": 231.2769,
+      "pos_y": -2373.8674,
+      "pos_z": 617.15
+    },
+    {
+      "teleport_id": 2051036328,
+      "name_key": "TL_BlackAnvilForge_Plaza",
+      "map_id": 10000,
+      "pos_x": -275475.0,
+      "pos_y": 260560.0,
+      "pos_z": -34560.0
+    },
+    {
+      "teleport_id": 2051465469,
+      "name_key": "TEST_Movement",
+      "map_id": 99900,
+      "pos_x": 0.0,
+      "pos_y": 0.0,
+      "pos_z": 0.0
+    },
+    {
+      "teleport_id": 2053445650,
+      "name_key": "NI_OrcTown",
+      "map_id": 10200,
+      "pos_x": -608279.5,
+      "pos_y": 861717.56,
+      "pos_z": -47673.992
+    },
+    {
+      "teleport_id": 2073725932,
+      "name_key": "TL_BercantManor_ThornGarden",
+      "map_id": 10000,
+      "pos_x": -150050.0,
+      "pos_y": 367925.0,
+      "pos_z": -39740.0
+    },
+    {
+      "teleport_id": 2074516410,
+      "name_key": "WD_GuildHome_Default_Enterance",
+      "map_id": 10000,
+      "pos_x": -271195.75,
+      "pos_y": 619971.5,
+      "pos_z": -41981.316
+    },
+    {
+      "teleport_id": 2088016778,
+      "name_key": "TL_QuietisDemense_QuietisScream",
+      "map_id": 10000,
+      "pos_x": -210735.0,
+      "pos_y": 375870.0,
+      "pos_z": -25735.0
+    },
+    {
+      "teleport_id": 2089364188,
+      "name_key": "LA_WorldBoss_SkeletonGiantWarrior_RushGroup_0",
+      "map_id": 10000,
+      "pos_x": -412308.44,
+      "pos_y": 419313.8,
+      "pos_z": -53457.77
+    },
+    {
+      "teleport_id": 2108418683,
+      "name_key": "SG_AkiduValley_OriginStone",
+      "map_id": 10000,
+      "pos_x": -55060.0,
+      "pos_y": 488645.0,
+      "pos_z": -34509.0
+    },
+    {
+      "teleport_id": 2109756382,
+      "name_key": "CSD_Boss_01",
+      "map_id": 11901,
+      "pos_x": 420074.16,
+      "pos_y": 869951.7,
+      "pos_z": -31067.39
+    },
+    {
+      "teleport_id": 2116452908,
+      "name_key": "CSD_FishingPlace",
+      "map_id": 11901,
+      "pos_x": 406595.0,
+      "pos_y": 937910.0,
+      "pos_z": -31990.0
+    },
+    {
+      "teleport_id": 2123408835,
+      "name_key": "SG_StongardCastle_Siege_Ruin3",
+      "map_id": 10000,
+      "pos_x": -223039.33,
+      "pos_y": 685089.6,
+      "pos_z": -32533.766
+    },
+    {
+      "teleport_id": 2134602776,
+      "name_key": "SG_LizardIsland_Jump",
+      "map_id": 10000,
+      "pos_x": -106343.0,
+      "pos_y": 625664.0,
+      "pos_z": -43568.0
+    },
+    {
+      "teleport_id": 2141495394,
+      "name_key": "PD_Boss_Lequineasse_Start",
+      "map_id": 11125,
+      "pos_x": -179951.67,
+      "pos_y": 551872.0,
+      "pos_z": -49382.645
+    }
+  ]
+}

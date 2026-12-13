@@ -1,0 +1,6685 @@
+{
+  "table": "crafts",
+  "schema_version": 1,
+  "count": 742,
+  "records": [
+    {
+      "craft_id": 1,
+      "name_key": "Usable_Food_Result_020",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 2,
+      "name_key": "Usable_Food_Result_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 3,
+      "name_key": "Usable_Food_Result_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 4,
+      "name_key": "Usable_Food_Result_003",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 5,
+      "name_key": "Usable_Food_Result_004",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 7,
+      "name_key": "Usable_Food_Result_005",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 8,
+      "name_key": "Usable_Food_Result_007",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 9,
+      "name_key": "Usable_Food_Result_008",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10,
+      "name_key": "Usable_Food_Result_009",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11,
+      "name_key": "Usable_Food_Result_010",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 12,
+      "name_key": "Usable_Food_Result_011",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 13,
+      "name_key": "Usable_Food_Result_012",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 14,
+      "name_key": "Usable_Food_Result_013",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 15,
+      "name_key": "Usable_Food_Result_014",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 16,
+      "name_key": "Usable_Food_Result_015",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 17,
+      "name_key": "Usable_Food_Result_016",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 19,
+      "name_key": "Usable_Food_Result_017",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20,
+      "name_key": "Usable_Food_Result_019",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21,
+      "name_key": "Usable_Food_Result_021",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22,
+      "name_key": "Usable_Food_Result_022",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 23,
+      "name_key": "Usable_Food_Result_023",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 24,
+      "name_key": "Usable_Food_Result_024",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 25,
+      "name_key": "Usable_Food_Result_025",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 26,
+      "name_key": "Usable_Food_Result_026",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 27,
+      "name_key": "Usable_Food_Result_044",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 28,
+      "name_key": "Usable_Food_Result_045",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 29,
+      "name_key": "Usable_Food_Result_046",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 30,
+      "name_key": "Usable_Food_Result_031",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 31,
+      "name_key": "Usable_Food_Result_032",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 32,
+      "name_key": "Usable_Food_Result_033",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 33,
+      "name_key": "Usable_Food_Result_034",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 34,
+      "name_key": "Usable_Food_Result_035",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 35,
+      "name_key": "Usable_Food_Result_036",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 36,
+      "name_key": "Usable_Food_Result_037",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 37,
+      "name_key": "Usable_Food_Result_038",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 38,
+      "name_key": "Usable_Food_Result_039",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 39,
+      "name_key": "Usable_Food_Result_041",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 41,
+      "name_key": "Usable_Food_Result_042",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 42,
+      "name_key": "Usable_Food_Result_043",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 43,
+      "name_key": "Usable_SharingFood_Result_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 44,
+      "name_key": "Usable_SharingFood_Result_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 45,
+      "name_key": "Usable_SharingFood_Result_003",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 46,
+      "name_key": "Usable_SharingFood_Result_004",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 47,
+      "name_key": "Usable_Food_Drink_005",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 48,
+      "name_key": "Usable_Food_Drink_006",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 49,
+      "name_key": "Usable_Food_Drink_007",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 54,
+      "name_key": "Usable_Food_Result_051",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 55,
+      "name_key": "Usable_Food_Result_052",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 56,
+      "name_key": "Usable_Food_Result_053",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 57,
+      "name_key": "Usable_Food_Result_054",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 58,
+      "name_key": "Usable_Food_Result_055",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 59,
+      "name_key": "Usable_Food_Result_056",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 60,
+      "name_key": "Usable_Food_Result_057",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 61,
+      "name_key": "Usable_Food_Result_058",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 62,
+      "name_key": "Usable_Food_Result_059",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 63,
+      "name_key": "Usable_Food_Result_060",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 64,
+      "name_key": "Usable_SharingFood_Result_005",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 65,
+      "name_key": "Usable_SharingFood_Result_006",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 66,
+      "name_key": "Event_Usable_Food_Result_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 10.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 67,
+      "name_key": "Event_Usable_Food_Result_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 10.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 68,
+      "name_key": "Usable_Food_Result_061",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 69,
+      "name_key": "Usable_Food_Result_062",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 70,
+      "name_key": "Usable_Food_Result_063",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 71,
+      "name_key": "Usable_Food_Result_064",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 72,
+      "name_key": "Event_Usable_Food_Result_003",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 73,
+      "name_key": "Food_ValentineChocolate_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 74,
+      "name_key": "Food_ValentineChocolate_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 75,
+      "name_key": "Food_ValentineChocolate_003",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 76,
+      "name_key": "Food_glutinousricecake_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 77,
+      "name_key": "Food_RaidEvent_Essence_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 78,
+      "name_key": "Food_RaidEvent_Essence_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 79,
+      "name_key": "Usable_Food_Potion_normal_03",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 80,
+      "name_key": "Usable_Food_Potion_normal_04",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 81,
+      "name_key": "Usable_Food_Potion_normal_05_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 82,
+      "name_key": "Usable_Food_Potion_normal_05_002",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 83,
+      "name_key": "Usable_Food_Potion_normal_05_003",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 84,
+      "name_key": "Usable_Food_Potion_normal_05_004",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 100.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 85,
+      "name_key": "Usable_Food_Drink_005_kA",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 86,
+      "name_key": "Usable_Food_Drink_006_kA",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 87,
+      "name_key": "Food_Summer_Cebiche_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 88,
+      "name_key": "Food_Summer_MiniFesta_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 89,
+      "name_key": "2026_Food_Halloween_GhostPumpkinLatte_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 90,
+      "name_key": "2026_Food_Halloween_PumpkinCake_001",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 91,
+      "name_key": "Usable_Item_drink_corrosion",
+      "craft_type": "Cooking",
+      "result_item": "",
+      "max_count": 100,
+      "critical_rate": 1000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10080,
+      "name_key": "scroll_contract_WD_B03_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_WD_B03_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10081,
+      "name_key": "scroll_contract_WD_B02_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_WD_B02_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10082,
+      "name_key": "scroll_contract_WD_B01_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_WD_B01_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10083,
+      "name_key": "scroll_contract_GD_B05_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_GD_B05_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10084,
+      "name_key": "scroll_contract_GD_B03_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_GD_B03_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10085,
+      "name_key": "package_fixed_stellaboom_2",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_stellaboom_2",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10086,
+      "name_key": "package_fixed_stellaboom_1",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_stellaboom_1",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10087,
+      "name_key": "misc_skillpaper_03",
+      "craft_type": "Crafting",
+      "result_item": "misc_skillpaper_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10088,
+      "name_key": "misc_skillpaper_02",
+      "craft_type": "Crafting",
+      "result_item": "misc_skillpaper_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10091,
+      "name_key": "material_sandworm_04",
+      "craft_type": "Crafting",
+      "result_item": "potion_resist_poison_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10116,
+      "name_key": "material_jewel_topaz_04",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10117,
+      "name_key": "material_jewel_topaz_03",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10118,
+      "name_key": "material_jewel_topaz_02",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10119,
+      "name_key": "material_jewel_sapphire_04",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10120,
+      "name_key": "material_jewel_sapphire_03",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10122,
+      "name_key": "material_jewel_ruby_04",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10124,
+      "name_key": "material_jewel_ruby_03",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10126,
+      "name_key": "material_jewel_ruby_02",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10127,
+      "name_key": "material_jewel_emerald_04",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_emerald_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10128,
+      "name_key": "material_jewel_emerald_03",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_emerald_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10159,
+      "name_key": "material_crystal_04_equip_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10160,
+      "name_key": "material_crystal_04_accessory_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10161,
+      "name_key": "material_crystal_04",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_04",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10163,
+      "name_key": "material_crystal_03_equip_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10164,
+      "name_key": "material_crystal_03_accessory_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10165,
+      "name_key": "material_crystal_03",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_03",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10167,
+      "name_key": "material_crystal_02_equip_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10168,
+      "name_key": "material_crystal_02_accessory_material",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10169,
+      "name_key": "material_crystal_02",
+      "craft_type": "Crafting",
+      "result_item": "material_crystal_02",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10279,
+      "name_key": "scroll_contract_Abyss_001",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10280,
+      "name_key": "scroll_contract_Abyss_002",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10281,
+      "name_key": "scroll_contract_Abyss_003",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10282,
+      "name_key": "scroll_contract_Abyss_004",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10450,
+      "name_key": "MainMaterial_ALL_kA_001",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10451,
+      "name_key": "MainMaterial_ALL_kAA_001",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10452,
+      "name_key": "MainMaterial_ALL_kA_001_equip_material",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10453,
+      "name_key": "MainMaterial_ALL_kAA_001_equip_material",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10454,
+      "name_key": "MainMaterial_ALL_kA_001_accessory_material",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10455,
+      "name_key": "MainMaterial_ALL_kAA_001_accessory_material",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10531,
+      "name_key": "SkillPoint_All_tuto",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kB_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10532,
+      "name_key": "Package_Selectable_GuilraidCoin_kAA2",
+      "craft_type": "Crafting",
+      "result_item": "Package_Selectable_GuilraidCoin_kAA2",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10635,
+      "name_key": "material_jewel_ruby_02_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_02_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10636,
+      "name_key": "material_jewel_ruby_03_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_03_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10637,
+      "name_key": "material_jewel_ruby_04_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10638,
+      "name_key": "material_jewel_topaz_02_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_02_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10639,
+      "name_key": "material_jewel_topaz_03_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_03_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10640,
+      "name_key": "material_jewel_topaz_04_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10642,
+      "name_key": "material_jewel_emerald_03_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_emerald_03_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10643,
+      "name_key": "material_jewel_emerald_04_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_emerald_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10644,
+      "name_key": "material_jewel_sapphire_03_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_03_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10645,
+      "name_key": "material_jewel_sapphire_04_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10667,
+      "name_key": "Trait_Resonance_Material_01_kAA_Weapon",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Material_01_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10668,
+      "name_key": "Trait_Resonance_Material_01_kAA_Equip",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Material_01_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10669,
+      "name_key": "Trait_Resonance_Material_01_kAA_Accessory",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Material_01_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10676,
+      "name_key": "Usable_Item_drink_Cleanse_unlimit_003",
+      "craft_type": "Crafting",
+      "result_item": "Usable_Item_drink_Cleanse_unlimit_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10677,
+      "name_key": "fishingrod_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "fishingrod_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10678,
+      "name_key": "fishingrod_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "fishingrod_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10679,
+      "name_key": "fishingrod_aa_t1_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "fishingrod_aa_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10680,
+      "name_key": "fishingrod_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "fishingrod_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10681,
+      "name_key": "fishingrod_a_t1_Exceptional_001",
+      "craft_type": "Crafting",
+      "result_item": "fishingrod_a_t1_Exceptional_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10713,
+      "name_key": "Package_Selectable_GuilraidCoin_01_kAA2_equip_box",
+      "craft_type": "Crafting",
+      "result_item": "Package_Selectable_GuilraidCoin_01_kAA2",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10751,
+      "name_key": "scroll_contract_Abyss_005",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10752,
+      "name_key": "scroll_contract_Abyss_006",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10753,
+      "name_key": "scroll_contract_Abyss_007",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10754,
+      "name_key": "scroll_contract_Abyss_008",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10756,
+      "name_key": "scroll_contract_L04_B01_b_01",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_L04_B01_b_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10770,
+      "name_key": "bow_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10771,
+      "name_key": "sword2h_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10772,
+      "name_key": "crossbow_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10773,
+      "name_key": "staff_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10774,
+      "name_key": "dagger_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10775,
+      "name_key": "sword_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10776,
+      "name_key": "wand_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10786,
+      "name_key": "Package_Random_Chaos_Rune_kAA_001_341_Weapon",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_001_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10787,
+      "name_key": "Package_Random_Chaos_Rune_kAA_002_341_Weapon",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_002_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10788,
+      "name_key": "Package_Random_Chaos_Rune_kAA_003_341_Weapon",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_003_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10789,
+      "name_key": "Package_Random_Chaos_Rune_kAA_004_341_Weapon",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_004_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10790,
+      "name_key": "Package_Random_Chaos_Rune_kAA_001_341_Equip",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_001_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10791,
+      "name_key": "Package_Random_Chaos_Rune_kAA_002_341_Equip",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_002_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10792,
+      "name_key": "Package_Random_Chaos_Rune_kAA_003_341_Equip",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_003_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10793,
+      "name_key": "Package_Random_Chaos_Rune_kAA_004_341_Equip",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_004_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10794,
+      "name_key": "Package_Random_Chaos_Rune_kAA_001_341_Accessory",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_001_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10795,
+      "name_key": "Package_Random_Chaos_Rune_kAA_002_341_Accessory",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_002_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10796,
+      "name_key": "Package_Random_Chaos_Rune_kAA_003_341_Accessory",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_003_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10797,
+      "name_key": "Package_Random_Chaos_Rune_kAA_004_341_Accessory",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_Chaos_Rune_kAA_004_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10799,
+      "name_key": "spear_aa2_t1_normal_006",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa2_t1_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10833,
+      "name_key": "Usable_Item_drink_Cleanse_unlimit_010",
+      "craft_type": "Crafting",
+      "result_item": "Usable_Item_drink_Cleanse_unlimit_010",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10834,
+      "name_key": "Usable_Item_drink_Cleanse_unlimit_011",
+      "craft_type": "Crafting",
+      "result_item": "Usable_Item_drink_Cleanse_unlimit_011",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10835,
+      "name_key": "Usable_Item_drink_Cleanse_unlimit_012",
+      "craft_type": "Crafting",
+      "result_item": "Usable_Item_drink_Cleanse_unlimit_012",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10836,
+      "name_key": "Usable_Item_drink_Cleanse_unlimit_013",
+      "craft_type": "Crafting",
+      "result_item": "Usable_Item_drink_Cleanse_unlimit_013",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10842,
+      "name_key": "SkillPoint_kB_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kB_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10843,
+      "name_key": "SkillPoint_kA_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kA_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10844,
+      "name_key": "SkillPoint_kAA_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kAA_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10845,
+      "name_key": "SkillPoint_Almighty_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_Almighty_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10846,
+      "name_key": "SkillPoint_kA_All_UP",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kA_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10847,
+      "name_key": "SkillPoint_kAA_All_UP",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kAA_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10848,
+      "name_key": "SkillPoint_kB_All_tuto",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kB_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10887,
+      "name_key": "material_Ammo_002_runepiece_120",
+      "craft_type": "Crafting",
+      "result_item": "material_Ammo_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10888,
+      "name_key": "MainMaterial_ALL_kAA_001_runepiece_120",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10889,
+      "name_key": "Package_Select_Chaos_Rune_001_341_runepiece_120",
+      "craft_type": "Crafting",
+      "result_item": "Package_Select_Chaos_Rune_001_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10890,
+      "name_key": "Package_Select_Chaos_Rune_002_341_runepiece_120",
+      "craft_type": "Crafting",
+      "result_item": "Package_Select_Chaos_Rune_002_341",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10891,
+      "name_key": "Package_Select_Chaos_Rune_002_371_runepiece_120",
+      "craft_type": "Crafting",
+      "result_item": "Package_Select_Chaos_Rune_002_371",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10892,
+      "name_key": "Trait_Resonance_Material_01_kAA2_371",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Material_01_kAA2",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10893,
+      "name_key": "Trait_Choice_Change_Material_kAA_371",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Choice_Change_Material_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10894,
+      "name_key": "Trait_Change_Material_02_kAA_371",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Change_Material_02_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10895,
+      "name_key": "MainMaterial_ALL_kAA2_001_371",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_resonance_box_001_371",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10896,
+      "name_key": "potion_normal_04_371",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_resonance_box_002_371",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10897,
+      "name_key": "material_Ammo_002_371",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_resonance_box_003_371",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10898,
+      "name_key": "Trait_Resonance_Material_01_kAA2",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Material_01_kAA2",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10900,
+      "name_key": "package_fixed_Trait_Choice_Change_000",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_Trait_Choice_Change_000",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10901,
+      "name_key": "package_fixed_Trait_Choice_Change_002",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_Trait_Choice_Change_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10911,
+      "name_key": "scroll_contract_Abyss_005_kAA3",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_005_kAA3",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10912,
+      "name_key": "scroll_contract_Abyss_006_kAA3",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_006_kAA3",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10913,
+      "name_key": "scroll_contract_Abyss_007_kAA3",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_007_kAA3",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 10914,
+      "name_key": "scroll_contract_Abyss_008_kAA3",
+      "craft_type": "Crafting",
+      "result_item": "scroll_contract_Abyss_008_kAA3",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11137,
+      "name_key": "MainMaterial_ALL_kA_001_runepiece",
+      "craft_type": "Crafting",
+      "result_item": "MainMaterial_ALL_kAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11140,
+      "name_key": "material_Ammo_002_runepiece",
+      "craft_type": "Crafting",
+      "result_item": "material_Ammo_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11232,
+      "name_key": "orb_aa_t2_normal_005",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t2_normal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11233,
+      "name_key": "Package_Random_EA_Perk_001_431",
+      "craft_type": "Crafting",
+      "result_item": "Package_Random_EA_Perk_001_491",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11234,
+      "name_key": "Package_Selectable_EA_Perk_001_441",
+      "craft_type": "Crafting",
+      "result_item": "Package_Selectable_EA_Perk_001_491",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11235,
+      "name_key": "Package_Selectable_EA_Perk_002_443",
+      "craft_type": "Crafting",
+      "result_item": "Package_Selectable_EA_Perk_002_491",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 11236,
+      "name_key": "Package_Selectable_EA_Perk_003_491",
+      "craft_type": "Crafting",
+      "result_item": "Package_Selectable_EA_Perk_003_491",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20014,
+      "name_key": "bow_aa_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20066,
+      "name_key": "crossbow_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20074,
+      "name_key": "dagger_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20196,
+      "name_key": "staff_aa_t1_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_t1_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20204,
+      "name_key": "sword_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20212,
+      "name_key": "sword2h_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20220,
+      "name_key": "wand_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20611,
+      "name_key": "belt_aa_t1_nomal_007",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t1_nomal_007",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20618,
+      "name_key": "bracelet_aa_t1_nomal_007",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t1_nomal_007",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20620,
+      "name_key": "bracelet_aa_t1_nomal_009",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t1_nomal_009",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20626,
+      "name_key": "cape_aa_t2_boss_004",
+      "craft_type": "Crafting",
+      "result_item": "cape_aa_t2_boss_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20741,
+      "name_key": "bow_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20742,
+      "name_key": "sword2h_aa_t2_boss_002",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_t2_boss_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20743,
+      "name_key": "crossbow_aa_t2_polymorph_002",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_t2_polymorph_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20744,
+      "name_key": "staff_aa_t2_polymorph_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_t2_polymorph_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20745,
+      "name_key": "dagger_aa_t2_boss_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_t2_boss_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20746,
+      "name_key": "sword_aa_t2_boss_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_t2_boss_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20747,
+      "name_key": "wand_aa_t2_polymorph_002",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_t2_polymorph_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20756,
+      "name_key": "spear_aa_t1_Arch_004",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_t1_Arch_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 20761,
+      "name_key": "spear_aa2_t1_Arch_005",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa2_t1_Arch_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21130,
+      "name_key": "bow_aa_t1_nomal_009",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_t1_nomal_009",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21131,
+      "name_key": "sword2h_aa_t2_polymorph_002",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_t2_polymorph_002",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21132,
+      "name_key": "crossbow_aa_t2_polymorph_003",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_t2_polymorph_003",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21133,
+      "name_key": "staff_aa_t1_nomal_009",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_t1_nomal_009",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21134,
+      "name_key": "dagger_aa_t2_polymorph_002",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_t2_polymorph_002",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21135,
+      "name_key": "sword_aa_t2_polymorph_002",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_t2_polymorph_002",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21136,
+      "name_key": "wand_aa_t2_polymorph_003",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_t2_polymorph_003",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21137,
+      "name_key": "spear_aa_t1_Arch_005",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_t1_Arch_005",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21250,
+      "name_key": "cloak_aa_t3_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_t3_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21251,
+      "name_key": "cloak_aa_t3_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_t3_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21288,
+      "name_key": "necklace_aa_t3_boss_005",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_t3_boss_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21304,
+      "name_key": "bracelet_aa_t3_boss_006",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t3_boss_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21311,
+      "name_key": "belt_aa_t3_boss_005",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t3_boss_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21327,
+      "name_key": "orb_aa_t1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21332,
+      "name_key": "orb_aa_t2_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t2_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21333,
+      "name_key": "orb_aa_t1_arch_002",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t1_arch_002",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21396,
+      "name_key": "bow_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21397,
+      "name_key": "sword2h_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21398,
+      "name_key": "crossbow_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21399,
+      "name_key": "staff_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21400,
+      "name_key": "dagger_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21401,
+      "name_key": "sword_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21402,
+      "name_key": "wand_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21403,
+      "name_key": "spear_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21404,
+      "name_key": "orb_aa_t3_upgrade_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t3_upgrade_arch_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21519,
+      "name_key": "package_fixed_Trait_Choice_Change_003",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_Trait_Choice_Change_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21521,
+      "name_key": "Trait_Open_Stone_kAA",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Open_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21522,
+      "name_key": "Trait_Open_Stone_kAAA",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Open_Stone_kAAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21523,
+      "name_key": "TraitExp_Stone_kAA_80",
+      "craft_type": "Crafting",
+      "result_item": "TraitExp_Stone_kAA_80",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21524,
+      "name_key": "TraitExp_Stone_kAAA_80",
+      "craft_type": "Crafting",
+      "result_item": "TraitExp_Stone_kAAA_80",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21527,
+      "name_key": "SkillPoint_kS_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_kS_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21528,
+      "name_key": "SkillPoint_Almighty_kS_All",
+      "craft_type": "Crafting",
+      "result_item": "SkillPoint_Almighty_kS_All",
+      "max_count": 1000,
+      "critical_rate": 400.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21529,
+      "name_key": "material_jewel_sapphire_05_bound_c",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_05_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21530,
+      "name_key": "field_item_scroll_attack_001",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21531,
+      "name_key": "field_item_scroll_attack_005",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21532,
+      "name_key": "field_item_scroll_defense_006",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21533,
+      "name_key": "field_item_scroll_attack_006",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21534,
+      "name_key": "field_item_scroll_defense_005",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21535,
+      "name_key": "field_item_scroll_attack_002",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21536,
+      "name_key": "field_item_scroll_attack_003",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21537,
+      "name_key": "field_item_scroll_attack_004",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_attack_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21538,
+      "name_key": "field_item_scroll_defense_001",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21539,
+      "name_key": "field_item_scroll_defense_002",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21540,
+      "name_key": "field_item_scroll_defense_003",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21541,
+      "name_key": "field_item_scroll_defense_004",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_defense_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21542,
+      "name_key": "field_item_scroll_support_001",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_support_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21543,
+      "name_key": "field_item_scroll_support_002",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_support_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21544,
+      "name_key": "field_item_scroll_support_003",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_support_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21545,
+      "name_key": "field_item_scroll_support_005",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_support_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21546,
+      "name_key": "field_item_scroll_toy_001",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_toy_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21547,
+      "name_key": "field_item_scroll_toy_002",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_toy_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21548,
+      "name_key": "field_item_scroll_toy_003",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_toy_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21549,
+      "name_key": "field_item_scroll_toy_004",
+      "craft_type": "Crafting",
+      "result_item": "field_item_scroll_toy_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21550,
+      "name_key": "Package_Fixed_TraitExp_Stone_kAA",
+      "craft_type": "Crafting",
+      "result_item": "Package_Fixed_TraitExp_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21551,
+      "name_key": "Package_Fixed_TraitExp_Stone_kAAA",
+      "craft_type": "Crafting",
+      "result_item": "Package_Fixed_TraitExp_Stone_kAAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21553,
+      "name_key": "belt_aa_S1_002_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_S1_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21554,
+      "name_key": "feet_aa_S1_plate_001_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_plate_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21555,
+      "name_key": "feet_aa_S1_plate_002_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_plate_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21556,
+      "name_key": "chest_aa_S1_plate_003_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_plate_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21557,
+      "name_key": "chest_aa_S1_leather_001_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_leather_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21558,
+      "name_key": "chest_aa_S1_leather_002_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_leather_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21559,
+      "name_key": "feet_aa_S1_fabric_001_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_fabric_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21560,
+      "name_key": "feet_aa_S1_fabric_002_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_fabric_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21561,
+      "name_key": "chest_aa_S1_fabric_003_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_fabric_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21562,
+      "name_key": "cloak_aa_S1_001_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21563,
+      "name_key": "ring_aa_S1_005_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21564,
+      "name_key": "necklace_aa_S1_003_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21565,
+      "name_key": "brooch_aa_t3_normal_008_token",
+      "craft_type": "Crafting",
+      "result_item": "brooch_aa_t3_normal_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21566,
+      "name_key": "brooch_aa_t3_normal_009_token",
+      "craft_type": "Crafting",
+      "result_item": "brooch_aa_t3_normal_009",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21567,
+      "name_key": "brooch_aa_t3_normal_010_token",
+      "craft_type": "Crafting",
+      "result_item": "brooch_aa_t3_normal_010",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21568,
+      "name_key": "brooch_aa_t3_normal_014_token",
+      "craft_type": "Crafting",
+      "result_item": "brooch_aa_t3_normal_014",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21569,
+      "name_key": "cloak_aa_t3_nomal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_t3_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21570,
+      "name_key": "cloak_aa_t3_nomal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_t3_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21580,
+      "name_key": "cloak_aa_S1_002_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_S1_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21583,
+      "name_key": "ring_aa_S1_006_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21586,
+      "name_key": "bracelet_aa_S1_003_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21587,
+      "name_key": "sword2h_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21588,
+      "name_key": "sword2h_a_t2_nomal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21589,
+      "name_key": "sword2h_a_t2_nomal_002_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t2_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21590,
+      "name_key": "sword_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21591,
+      "name_key": "sword_a_t3_Arthropod_001_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t3_Arthropod_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21592,
+      "name_key": "sword_a_t4_nomal_002_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t4_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21593,
+      "name_key": "crossbow_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21594,
+      "name_key": "crossbow_a_t2_nomal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21595,
+      "name_key": "crossbow_a_t3_Arthropod_001_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t3_Arthropod_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21596,
+      "name_key": "dagger_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21597,
+      "name_key": "dagger_a_t3_beast_002_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t3_beast_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21598,
+      "name_key": "dagger_a_t4_nomal_001_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t4_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21599,
+      "name_key": "staff_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21600,
+      "name_key": "staff_a_t2_nomal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t2_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21601,
+      "name_key": "staff_a_t2_nomal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21602,
+      "name_key": "bow_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21603,
+      "name_key": "bow_a_t2_nomal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21604,
+      "name_key": "bow_a_t3_Arthropod_001_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t3_Arthropod_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21605,
+      "name_key": "spear_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21606,
+      "name_key": "spear_aa2_t1_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa2_t1_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21607,
+      "name_key": "spear_aa2_t1_normal_007_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa2_t1_normal_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21608,
+      "name_key": "wand_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21609,
+      "name_key": "wand_a_t2_nomal_001_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21610,
+      "name_key": "wand_a_t2_nomal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21611,
+      "name_key": "gauntlet_aa_t2_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21612,
+      "name_key": "gauntlet_aa_t2_normal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21613,
+      "name_key": "gauntlet_aa_t2_normal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_normal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21614,
+      "name_key": "orb_aa_t3_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t3_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21615,
+      "name_key": "orb_aa_t2_normal_003_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t2_normal_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21616,
+      "name_key": "orb_aa_t2_normal_002_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_t2_normal_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21617,
+      "name_key": "legs_plate_aa_t3_normal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_aa_t3_normal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21618,
+      "name_key": "legs_leather_aa_t3_normal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_aa_t3_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21619,
+      "name_key": "legs_leather_aa_t3_normal_007_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_aa_t3_normal_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21620,
+      "name_key": "legs_plate_aa_t1_nomal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_aa_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21621,
+      "name_key": "legs_leather_aa_t1_nomal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_aa_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21622,
+      "name_key": "legs_leather_aa_t1_set_004_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_aa_t1_set_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21623,
+      "name_key": "legs_plate_aa_t2_set_002_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_aa_t2_set_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21624,
+      "name_key": "legs_leather_aa_t1_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_aa_t1_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21625,
+      "name_key": "hands_fabric_aa_t3_normal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_aa_t3_normal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21626,
+      "name_key": "hands_plate_aa_t2_set_002_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_aa_t2_set_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21627,
+      "name_key": "hands_leather_aa_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_aa_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21628,
+      "name_key": "hands_fabric_aa_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_aa_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21629,
+      "name_key": "hands_fabric_a_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_a_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21630,
+      "name_key": "hands_plate_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21631,
+      "name_key": "hands_fabric_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21632,
+      "name_key": "feet_plate_aa_t3_normal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_aa_t3_normal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21633,
+      "name_key": "feet_leather_aa_t3_normal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_aa_t3_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21634,
+      "name_key": "feet_leather_aa_t3_normal_007_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_aa_t3_normal_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21635,
+      "name_key": "feet_fabric_aa_t3_normal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_aa_t3_normal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21636,
+      "name_key": "feet_fabric_aa_t2_set_002_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_aa_t2_set_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21637,
+      "name_key": "feet_fabric_a_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_a_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21638,
+      "name_key": "chest_plate_aa_t2_set_002_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_aa_t2_set_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21639,
+      "name_key": "chest_leather_aa_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_aa_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21640,
+      "name_key": "chest_fabric_aa_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_aa_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21641,
+      "name_key": "head_leather_aa_t1_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_aa_t1_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21642,
+      "name_key": "head_plate_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21643,
+      "name_key": "head_fabric_aa_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_aa_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21644,
+      "name_key": "cloak_b_t2_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_b_t2_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21645,
+      "name_key": "cloak_a_t2_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_a_t2_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21646,
+      "name_key": "belt_aa_t3_normal_010_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t3_normal_010",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21647,
+      "name_key": "belt_aa_t3_normal_007_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t3_normal_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21648,
+      "name_key": "belt_aa_t3_normal_009_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t3_normal_009",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21649,
+      "name_key": "belt_aa_t3_normal_008_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t3_normal_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21650,
+      "name_key": "belt_aa_t1_nomal_009_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t1_nomal_009",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21651,
+      "name_key": "belt_aa_t2_boss_002_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t2_boss_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21652,
+      "name_key": "belt_aa_t2_boss_003_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t2_boss_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21653,
+      "name_key": "belt_aa_t1_nomal_010_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_t1_nomal_010",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21654,
+      "name_key": "bracelet_aa_t3_normal_009_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t3_normal_009",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21655,
+      "name_key": "bracelet_aa_t2_boss_002_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t2_boss_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21656,
+      "name_key": "bracelet_aa_t1_nomal_008_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t1_nomal_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21657,
+      "name_key": "bracelet_aa_t2_boss_003_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t2_boss_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21658,
+      "name_key": "bracelet_aa_t3_normal_004_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t3_normal_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21659,
+      "name_key": "bracelet_aa_t3_normal_001_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_t3_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21660,
+      "name_key": "ring_aa_t3_normal_012_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_normal_012",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21661,
+      "name_key": "ring_aa_t3_normal_015_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_normal_015",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21662,
+      "name_key": "ring_aa_t3_normal_014_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_normal_014",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21663,
+      "name_key": "ring_aa_t2_boss_002_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t2_boss_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21664,
+      "name_key": "ring_aa_t1_nomal_011_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t1_nomal_011",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21665,
+      "name_key": "ring_aa_t3_boss_003_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_boss_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21666,
+      "name_key": "ring_aa_t3_normal_001_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21667,
+      "name_key": "ring_aa_t1_nomal_013_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t1_nomal_013",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21668,
+      "name_key": "ring_aa_t1_nomal_012_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t1_nomal_012",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21669,
+      "name_key": "ring_aa_t3_boss_004_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_t3_boss_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21670,
+      "name_key": "necklace_aa_t3_normal_001_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_t3_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21671,
+      "name_key": "necklace_aa_t2_boss_002_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_t2_boss_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21672,
+      "name_key": "necklace_aa_t1_nomal_008_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_t1_nomal_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21673,
+      "name_key": "necklace_aa_t3_normal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_t3_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21674,
+      "name_key": "earring_aa_t3_normal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_t3_normal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21675,
+      "name_key": "earring_aa_t3_normal_006_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_t3_normal_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21676,
+      "name_key": "chest_fabric_aa_t1_nomal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_aa_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21677,
+      "name_key": "chest_fabric_aa_t2_set_002_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_aa_t2_set_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21679,
+      "name_key": "legs_plate_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21680,
+      "name_key": "legs_fabric_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21681,
+      "name_key": "hands_leather_aa_t1_set_004_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_aa_t1_set_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21682,
+      "name_key": "hands_leather_aa_t1_set_003_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_aa_t1_set_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21683,
+      "name_key": "head_leather_aa_t1_set_004_token",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_aa_t1_set_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21684,
+      "name_key": "head_fabric_aa_t1_set_001_token",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_aa_t1_set_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21685,
+      "name_key": "cloak_aa_t1_nomal_005_token",
+      "craft_type": "Crafting",
+      "result_item": "cloak_aa_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21686,
+      "name_key": "sword2h_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21687,
+      "name_key": "sword2h_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21688,
+      "name_key": "sword_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21689,
+      "name_key": "sword_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21690,
+      "name_key": "dagger_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21691,
+      "name_key": "dagger_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21692,
+      "name_key": "crossbow_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21693,
+      "name_key": "crossbow_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21694,
+      "name_key": "bow_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21695,
+      "name_key": "bow_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21696,
+      "name_key": "staff_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21697,
+      "name_key": "staff_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21698,
+      "name_key": "wand_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21699,
+      "name_key": "wand_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21700,
+      "name_key": "spear_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21701,
+      "name_key": "spear_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21702,
+      "name_key": "orb_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21703,
+      "name_key": "orb_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21704,
+      "name_key": "gauntlet_aa_S1_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21705,
+      "name_key": "gauntlet_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21706,
+      "name_key": "head_aa_S1_plate_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_plate_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21707,
+      "name_key": "head_aa_S1_plate_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_plate_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21708,
+      "name_key": "head_aa_S1_plate_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_plate_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21709,
+      "name_key": "head_aa_S1_fabric_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_fabric_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21710,
+      "name_key": "head_aa_S1_fabric_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_fabric_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21711,
+      "name_key": "hands_aa_S1_plate_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_plate_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21712,
+      "name_key": "hands_aa_S1_fabric_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_fabric_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21713,
+      "name_key": "hands_aa_S1_fabric_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_fabric_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21714,
+      "name_key": "hands_aa_S1_fabric_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_fabric_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21715,
+      "name_key": "legs_aa_S1_plate_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_plate_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21716,
+      "name_key": "legs_aa_S1_plate_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_plate_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21717,
+      "name_key": "legs_aa_S1_leather_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_leather_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21718,
+      "name_key": "legs_aa_S1_leather_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_leather_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21719,
+      "name_key": "legs_aa_S1_fabric_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_fabric_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21720,
+      "name_key": "feet_aa_S1_leather_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_leather_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21721,
+      "name_key": "feet_aa_S1_leather_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_leather_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21722,
+      "name_key": "necklace_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21723,
+      "name_key": "necklace_aa_S1_005_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_S1_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21724,
+      "name_key": "bracelet_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21725,
+      "name_key": "bracelet_aa_S1_005_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_S1_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21726,
+      "name_key": "belt_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21727,
+      "name_key": "belt_aa_S1_005_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_S1_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21728,
+      "name_key": "ring_aa_S1_007_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_007",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21729,
+      "name_key": "ring_aa_S1_008_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_008",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21730,
+      "name_key": "ring_aa_S1_009_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_009",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21731,
+      "name_key": "ring_aa_S1_010_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_010",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21732,
+      "name_key": "earring_aa_S1_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_S1_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21733,
+      "name_key": "earring_aa_S1_005_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_S1_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21734,
+      "name_key": "sword2h_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21735,
+      "name_key": "sword_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21736,
+      "name_key": "dagger_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21737,
+      "name_key": "crossbow_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21738,
+      "name_key": "bow_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21739,
+      "name_key": "staff_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21740,
+      "name_key": "wand_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21741,
+      "name_key": "spear_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21742,
+      "name_key": "orb_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21743,
+      "name_key": "gauntlet_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21744,
+      "name_key": "head_aa_S1_plate_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_plate_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21745,
+      "name_key": "head_aa_S1_leather_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_leather_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21746,
+      "name_key": "head_aa_S1_leather_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_leather_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21747,
+      "name_key": "head_aa_S1_fabric_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_fabric_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21748,
+      "name_key": "chest_aa_S1_plate_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_plate_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21749,
+      "name_key": "chest_aa_S1_leather_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_leather_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21750,
+      "name_key": "chest_aa_S1_leather_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_leather_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21751,
+      "name_key": "chest_aa_S1_fabric_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_fabric_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21752,
+      "name_key": "hands_aa_S1_plate_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_plate_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21753,
+      "name_key": "hands_aa_S1_leather_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_leather_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21754,
+      "name_key": "hands_aa_S1_leather_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_leather_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21755,
+      "name_key": "hands_aa_S1_fabric_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_fabric_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21756,
+      "name_key": "legs_aa_S1_plate_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_plate_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21757,
+      "name_key": "legs_aa_S1_leather_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_leather_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21758,
+      "name_key": "legs_aa_S1_leather_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_leather_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21759,
+      "name_key": "legs_aa_S1_fabric_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_fabric_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21760,
+      "name_key": "feet_aa_S1_plate_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_plate_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21761,
+      "name_key": "feet_aa_S1_leather_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_leather_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21762,
+      "name_key": "feet_aa_S1_leather_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_leather_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21763,
+      "name_key": "feet_aa_S1_fabric_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_fabric_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21764,
+      "name_key": "necklace_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21765,
+      "name_key": "bracelet_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21766,
+      "name_key": "belt_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21767,
+      "name_key": "ring_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21768,
+      "name_key": "ring_aa_S1_rift_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_rift_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21769,
+      "name_key": "earring_aa_S1_rift_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_S1_rift_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21770,
+      "name_key": "sword2h_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21771,
+      "name_key": "sword_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21772,
+      "name_key": "dagger_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21773,
+      "name_key": "crossbow_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21774,
+      "name_key": "bow_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21775,
+      "name_key": "staff_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21776,
+      "name_key": "wand_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21777,
+      "name_key": "spear_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21778,
+      "name_key": "orb_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21779,
+      "name_key": "gauntlet_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21780,
+      "name_key": "necklace_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "necklace_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21781,
+      "name_key": "bracelet_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21782,
+      "name_key": "belt_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "belt_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21783,
+      "name_key": "ring_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21784,
+      "name_key": "ring_aa_S1_002_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "ring_aa_S1_002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21785,
+      "name_key": "earring_aa_S1_001_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "earring_aa_S1_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21786,
+      "name_key": "sword2h_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21787,
+      "name_key": "sword2h_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21788,
+      "name_key": "sword_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21789,
+      "name_key": "sword_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "sword_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21790,
+      "name_key": "dagger_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21791,
+      "name_key": "dagger_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "dagger_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21792,
+      "name_key": "crossbow_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21793,
+      "name_key": "crossbow_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21794,
+      "name_key": "bow_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21795,
+      "name_key": "bow_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "bow_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21796,
+      "name_key": "staff_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21797,
+      "name_key": "staff_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "staff_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21798,
+      "name_key": "wand_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21799,
+      "name_key": "wand_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "wand_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21800,
+      "name_key": "spear_b_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "spear_b_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21801,
+      "name_key": "spear_b_t1_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "spear_b_t1_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21802,
+      "name_key": "orb_b_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_b_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21803,
+      "name_key": "orb_b_t1_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "orb_b_t1_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21804,
+      "name_key": "gauntlet_b_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_b_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21805,
+      "name_key": "gauntlet_b_t1_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_b_t1_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21806,
+      "name_key": "sword2h_a_t2_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21807,
+      "name_key": "sword2h_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21808,
+      "name_key": "sword2h_a_t3_mythicbeast_003",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t3_mythicbeast_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21809,
+      "name_key": "sword2h_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21810,
+      "name_key": "sword_a_t2_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t2_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21811,
+      "name_key": "sword_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21812,
+      "name_key": "sword_a_t2_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21813,
+      "name_key": "sword_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "sword_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21814,
+      "name_key": "dagger_a_t2_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21815,
+      "name_key": "dagger_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21816,
+      "name_key": "dagger_a_t2_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t2_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21817,
+      "name_key": "dagger_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "dagger_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21818,
+      "name_key": "crossbow_a_t2_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21819,
+      "name_key": "crossbow_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21820,
+      "name_key": "crossbow_a_t2_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t2_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21821,
+      "name_key": "crossbow_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21822,
+      "name_key": "bow_a_t2_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21823,
+      "name_key": "bow_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21824,
+      "name_key": "bow_a_t2_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t2_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21825,
+      "name_key": "bow_a_t3_beast_003",
+      "craft_type": "Crafting",
+      "result_item": "bow_a_t3_beast_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21826,
+      "name_key": "staff_a_t2_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t2_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21827,
+      "name_key": "staff_a_t2_nomal_006",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t2_nomal_006",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21828,
+      "name_key": "staff_a_t4_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t4_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21829,
+      "name_key": "staff_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "staff_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21830,
+      "name_key": "wand_a_t2_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t2_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21831,
+      "name_key": "wand_a_t2_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t2_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21832,
+      "name_key": "wand_a_t3_beast_002",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t3_beast_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21833,
+      "name_key": "wand_a_t3_Arthropod_002",
+      "craft_type": "Crafting",
+      "result_item": "wand_a_t3_Arthropod_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21834,
+      "name_key": "spear_a_t1_normal_000",
+      "craft_type": "Crafting",
+      "result_item": "spear_a_t1_normal_000",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21835,
+      "name_key": "spear_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "spear_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21836,
+      "name_key": "spear_a_t1_normal_004",
+      "craft_type": "Crafting",
+      "result_item": "spear_a_t1_normal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21837,
+      "name_key": "spear_a_t1_normal_005",
+      "craft_type": "Crafting",
+      "result_item": "spear_a_t1_normal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21838,
+      "name_key": "orb_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21839,
+      "name_key": "orb_a_t1_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "orb_a_t1_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21840,
+      "name_key": "orb_a_t1_normal_003",
+      "craft_type": "Crafting",
+      "result_item": "orb_a_t1_normal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21841,
+      "name_key": "orb_a_t2_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_a_t2_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21842,
+      "name_key": "gauntlet_a_t1_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_a_t1_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21843,
+      "name_key": "gauntlet_a_t1_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_a_t1_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21844,
+      "name_key": "gauntlet_a_t2_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_a_t2_normal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21845,
+      "name_key": "gauntlet_a_t2_normal_002",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_a_t2_normal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21846,
+      "name_key": "head_plate_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21847,
+      "name_key": "head_plate_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21848,
+      "name_key": "head_leather_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21849,
+      "name_key": "head_leather_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21850,
+      "name_key": "head_fabric_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21851,
+      "name_key": "head_fabric_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21852,
+      "name_key": "chest_plate_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21853,
+      "name_key": "chest_plate_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21854,
+      "name_key": "chest_leather_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21855,
+      "name_key": "chest_leather_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21856,
+      "name_key": "chest_fabric_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21857,
+      "name_key": "chest_fabric_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21858,
+      "name_key": "hands_plate_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21859,
+      "name_key": "hands_plate_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21860,
+      "name_key": "hands_leather_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21861,
+      "name_key": "hands_leather_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21862,
+      "name_key": "hands_fabric_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21863,
+      "name_key": "hands_fabric_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21864,
+      "name_key": "legs_plate_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21865,
+      "name_key": "legs_plate_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21866,
+      "name_key": "legs_leather_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21867,
+      "name_key": "legs_leather_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21868,
+      "name_key": "legs_fabric_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21869,
+      "name_key": "legs_fabric_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21870,
+      "name_key": "feet_plate_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21871,
+      "name_key": "feet_plate_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21872,
+      "name_key": "feet_leather_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21873,
+      "name_key": "feet_leather_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21874,
+      "name_key": "feet_fabric_b_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_b_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21875,
+      "name_key": "feet_fabric_b_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_b_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21876,
+      "name_key": "head_plate_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21877,
+      "name_key": "head_plate_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21878,
+      "name_key": "head_plate_a_t2_set_001",
+      "craft_type": "Crafting",
+      "result_item": "head_plate_a_t2_set_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21879,
+      "name_key": "head_leather_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21880,
+      "name_key": "head_leather_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21881,
+      "name_key": "head_leather_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "head_leather_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21882,
+      "name_key": "head_fabric_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21883,
+      "name_key": "head_fabric_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21884,
+      "name_key": "head_fabric_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "head_fabric_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21885,
+      "name_key": "chest_plate_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21886,
+      "name_key": "chest_plate_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21887,
+      "name_key": "chest_plate_a_t2_set_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_plate_a_t2_set_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21888,
+      "name_key": "chest_leather_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21889,
+      "name_key": "chest_leather_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21890,
+      "name_key": "chest_leather_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "chest_leather_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21891,
+      "name_key": "chest_fabric_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21892,
+      "name_key": "chest_fabric_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21893,
+      "name_key": "chest_fabric_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "chest_fabric_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21894,
+      "name_key": "hands_plate_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21895,
+      "name_key": "hands_plate_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21896,
+      "name_key": "hands_plate_a_t2_set_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_plate_a_t2_set_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21897,
+      "name_key": "hands_leather_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21898,
+      "name_key": "hands_leather_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21899,
+      "name_key": "hands_leather_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "hands_leather_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21900,
+      "name_key": "hands_fabric_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21901,
+      "name_key": "hands_fabric_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21902,
+      "name_key": "hands_fabric_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "hands_fabric_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21903,
+      "name_key": "legs_plate_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21904,
+      "name_key": "legs_plate_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21905,
+      "name_key": "legs_plate_a_t2_set_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_plate_a_t2_set_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21906,
+      "name_key": "legs_leather_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21907,
+      "name_key": "legs_leather_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21908,
+      "name_key": "legs_leather_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "legs_leather_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21909,
+      "name_key": "legs_fabric_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21910,
+      "name_key": "legs_fabric_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21911,
+      "name_key": "legs_fabric_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "legs_fabric_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21912,
+      "name_key": "feet_plate_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21913,
+      "name_key": "feet_plate_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21914,
+      "name_key": "feet_plate_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "feet_plate_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21915,
+      "name_key": "feet_leather_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21916,
+      "name_key": "feet_leather_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21917,
+      "name_key": "feet_leather_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "feet_leather_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21918,
+      "name_key": "feet_fabric_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21919,
+      "name_key": "feet_fabric_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21920,
+      "name_key": "feet_fabric_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "feet_fabric_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21921,
+      "name_key": "necklace_b_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "necklace_b_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21922,
+      "name_key": "necklace_b_t1_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "necklace_b_t1_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21923,
+      "name_key": "bracelet_b_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_b_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21924,
+      "name_key": "bracelet_b_t1_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_b_t1_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21925,
+      "name_key": "ring_b_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "ring_b_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21926,
+      "name_key": "ring_b_t1_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "ring_b_t1_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21927,
+      "name_key": "belt_b_t1_nomal_004",
+      "craft_type": "Crafting",
+      "result_item": "belt_b_t1_nomal_004",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21928,
+      "name_key": "belt_b_t1_nomal_005",
+      "craft_type": "Crafting",
+      "result_item": "belt_b_t1_nomal_005",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21929,
+      "name_key": "necklace_a_Nudge_001",
+      "craft_type": "Crafting",
+      "result_item": "necklace_a_Nudge_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21930,
+      "name_key": "necklace_a_Nudge_002",
+      "craft_type": "Crafting",
+      "result_item": "necklace_a_Nudge_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21931,
+      "name_key": "necklace_a_Nudge_003",
+      "craft_type": "Crafting",
+      "result_item": "necklace_a_Nudge_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21932,
+      "name_key": "bracelet_a_Nudge_001",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_a_Nudge_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21933,
+      "name_key": "bracelet_a_Nudge_002",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_a_Nudge_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21934,
+      "name_key": "bracelet_a_Nudge_003",
+      "craft_type": "Crafting",
+      "result_item": "bracelet_a_Nudge_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21935,
+      "name_key": "ring_a_Nudge_001",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_Nudge_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21936,
+      "name_key": "ring_a_Nudge_002",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_Nudge_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21937,
+      "name_key": "ring_a_Nudge_003",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_Nudge_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21938,
+      "name_key": "ring_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21939,
+      "name_key": "ring_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21940,
+      "name_key": "ring_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "ring_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21941,
+      "name_key": "belt_a_t1_nomal_001",
+      "craft_type": "Crafting",
+      "result_item": "belt_a_t1_nomal_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21942,
+      "name_key": "belt_a_t1_nomal_002",
+      "craft_type": "Crafting",
+      "result_item": "belt_a_t1_nomal_002",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21943,
+      "name_key": "belt_a_t1_nomal_003",
+      "craft_type": "Crafting",
+      "result_item": "belt_a_t1_nomal_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21944,
+      "name_key": "Raid_stone_01",
+      "craft_type": "Crafting",
+      "result_item": "Raid_stone_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21945,
+      "name_key": "ChaosMaterial_kAAA_001",
+      "craft_type": "Crafting",
+      "result_item": "ChaosMaterial_kAAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21946,
+      "name_key": "package_5_TreaSureBox_Key_0002",
+      "craft_type": "Crafting",
+      "result_item": "package_5_TreaSureBox_Key_0002",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21947,
+      "name_key": "package_gold_1050000qty",
+      "craft_type": "Crafting",
+      "result_item": "package_gold_1050000qty",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21948,
+      "name_key": "contract_coin_box_500",
+      "craft_type": "Crafting",
+      "result_item": "contract_coin_box_500",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21949,
+      "name_key": "Package_Fixed_social_coin_100qty",
+      "craft_type": "Crafting",
+      "result_item": "Package_Fixed_social_coin_100qty",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21950,
+      "name_key": "package_fixed_stellaboom_10ea",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_stellaboom_10ea",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21951,
+      "name_key": "Trait_Resonance_Stone_kAA",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21952,
+      "name_key": "gauntlet_aa_t2_normal_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_normal_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21953,
+      "name_key": "gauntlet_aa_t2_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21955,
+      "name_key": "gauntlet_aa_t2_arch_002",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_arch_002",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21957,
+      "name_key": "gauntlet_aa_t2_arch_003",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_arch_003",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21959,
+      "name_key": "gauntlet_aa_t2_arch_004",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_t2_arch_004",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21964,
+      "name_key": "Trait_Resonance_Stone_kAA_By_Before",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21965,
+      "name_key": "Raid_stone_01_By_Resonance",
+      "craft_type": "Crafting",
+      "result_item": "Raid_stone_01",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21966,
+      "name_key": "ChaosMaterial_kAAA_001_By_Resonance",
+      "craft_type": "Crafting",
+      "result_item": "ChaosMaterial_kAAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21968,
+      "name_key": "package_gold_2181800qty_By_Resonance",
+      "craft_type": "Crafting",
+      "result_item": "package_gold_2181800qty",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21969,
+      "name_key": "Package_Fixed_social_coin_100qty_By_Resonance",
+      "craft_type": "Crafting",
+      "result_item": "Package_Fixed_social_coin_100qty",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21970,
+      "name_key": "package_fixed_stellaboom_10ea_By_Resonance",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_stellaboom_10ea",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21971,
+      "name_key": "ChaosMaterial_kAAA_001_By_OldOpenStone",
+      "craft_type": "Crafting",
+      "result_item": "ChaosMaterial_kAAA_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21972,
+      "name_key": "Trait_Open_Stone_kAA_By_Before",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Open_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21973,
+      "name_key": "Material_StatSweep_001",
+      "craft_type": "Crafting",
+      "result_item": "Material_StatSweep_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21975,
+      "name_key": "TraitExp_Stone_kAAA_80_By_kAA",
+      "craft_type": "Crafting",
+      "result_item": "TraitExp_Stone_kAAA_80",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 21977,
+      "name_key": "Trait_Open_Stone_kAAA_By_Before",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Open_Stone_kAAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22018,
+      "name_key": "material_jewel_sapphire_04_bound_c_by_origin",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_sapphire_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22019,
+      "name_key": "material_jewel_emerald_04_bound_c_by_origin",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_emerald_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22020,
+      "name_key": "material_jewel_ruby_04_bound_c_by_origin",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_ruby_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22021,
+      "name_key": "material_jewel_topaz_04_bound_c_by_origin",
+      "craft_type": "Crafting",
+      "result_item": "material_jewel_topaz_04_bound_c",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22022,
+      "name_key": "sword2h_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22023,
+      "name_key": "sword_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22024,
+      "name_key": "dagger_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22025,
+      "name_key": "crossbow_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22026,
+      "name_key": "bow_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22027,
+      "name_key": "staff_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22028,
+      "name_key": "wand_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22029,
+      "name_key": "spear_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22030,
+      "name_key": "orb_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22031,
+      "name_key": "gauntlet_aa_S1_arch_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_arch_001",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22042,
+      "name_key": "material_DelugeNoah_05",
+      "craft_type": "Crafting",
+      "result_item": "material_DelugeNoah_05",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22043,
+      "name_key": "material_Broork_05",
+      "craft_type": "Crafting",
+      "result_item": "material_Broork_05",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22044,
+      "name_key": "material_arcboss_piece_003",
+      "craft_type": "Crafting",
+      "result_item": "material_arcboss_piece_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22045,
+      "name_key": "material_arcboss_piece_004",
+      "craft_type": "Crafting",
+      "result_item": "material_arcboss_piece_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22046,
+      "name_key": "package_fixed_Trait_Choice_Change_003_by_Token_T3_10",
+      "craft_type": "Crafting",
+      "result_item": "package_fixed_Trait_Choice_Change_443",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22047,
+      "name_key": "sword2h_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22048,
+      "name_key": "sword_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22049,
+      "name_key": "dagger_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22050,
+      "name_key": "crossbow_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22051,
+      "name_key": "bow_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22052,
+      "name_key": "staff_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22053,
+      "name_key": "wand_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22054,
+      "name_key": "spear_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22055,
+      "name_key": "orb_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22056,
+      "name_key": "gauntlet_aa_S1_arch_000",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_arch_000",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22067,
+      "name_key": "material_archboss_piece_005",
+      "craft_type": "Crafting",
+      "result_item": "material_archboss_piece_005",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22068,
+      "name_key": "material_archboss_piece_006",
+      "craft_type": "Crafting",
+      "result_item": "material_archboss_piece_006",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22079,
+      "name_key": "head_aa_S1_plate_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_plate_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22080,
+      "name_key": "chest_aa_S1_leather_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_leather_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22081,
+      "name_key": "hands_aa_S1_fabric_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_fabric_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22082,
+      "name_key": "chest_aa_S1_plate_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_plate_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22083,
+      "name_key": "hands_aa_S1_plate_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_plate_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22084,
+      "name_key": "hands_aa_S1_leather_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "hands_aa_S1_leather_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22085,
+      "name_key": "feet_aa_S1_leather_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_leather_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22086,
+      "name_key": "legs_aa_S1_fabric_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_fabric_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22087,
+      "name_key": "feet_aa_S1_fabric_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_fabric_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22088,
+      "name_key": "legs_aa_S1_plate_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_plate_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22089,
+      "name_key": "feet_aa_S1_plate_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "feet_aa_S1_plate_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22090,
+      "name_key": "head_aa_S1_leather_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_leather_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22091,
+      "name_key": "legs_aa_S1_leather_003_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "legs_aa_S1_leather_003",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22092,
+      "name_key": "head_aa_S1_fabric_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "head_aa_S1_fabric_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22093,
+      "name_key": "chest_aa_S1_fabric_004_nix_token",
+      "craft_type": "Crafting",
+      "result_item": "chest_aa_S1_fabric_004",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22094,
+      "name_key": "sword2h_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "sword2h_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22095,
+      "name_key": "sword_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "sword_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22096,
+      "name_key": "dagger_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "dagger_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22097,
+      "name_key": "crossbow_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "crossbow_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22098,
+      "name_key": "bow_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "bow_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22099,
+      "name_key": "staff_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "staff_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22100,
+      "name_key": "wand_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "wand_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22101,
+      "name_key": "spear_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "spear_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22102,
+      "name_key": "orb_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "orb_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22103,
+      "name_key": "gauntlet_aa_S1_tera_001",
+      "craft_type": "Crafting",
+      "result_item": "gauntlet_aa_S1_tera_001",
+      "max_count": 1,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22104,
+      "name_key": "package_TraitExp_Stone_kAAA_Unique_SelectBox",
+      "craft_type": "Crafting",
+      "result_item": "package_TraitExp_Stone_kAAA_Unique_SelectBox",
+      "max_count": 1000,
+      "critical_rate": 2000.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 22105,
+      "name_key": "Trait_Resonance_Stone_kAA_2nd",
+      "craft_type": "Crafting",
+      "result_item": "Trait_Resonance_Stone_kAA",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 90001,
+      "name_key": "Event_2025_05_GoldenBait",
+      "craft_type": "Crafting",
+      "result_item": "Event_2025_05_GoldenBait",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    },
+    {
+      "craft_id": 90002,
+      "name_key": "Event_2025_11_2ndNovaDay",
+      "craft_type": "Crafting",
+      "result_item": "2025_Event_2ndNovaDay_CompletedStarlightRune_001",
+      "max_count": 1000,
+      "critical_rate": 0.0,
+      "failure_rate": 0.0
+    }
+  ]
+}

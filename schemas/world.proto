@@ -1024,3 +1024,44 @@ message ZoneMorphTransformNotify {
   int32 flag_6 = 6;                   // TODO: Unverified wire field — observed 1
   ZoneMorphPhysicsBlock physics = 8;  // Verified: present on morph activate (1.35f, 1.0f)
 }
+
+// [S2C] Wire opcode 0x12347A6C (port 11000) — ESC -> Escape safe-point warp destination
+// (verified captures/tcp_10000-11000-11003_live_20261213_121929.pcapng [288]).
+message ZoneEscapeWarpNotify {
+  WorldVector3 destination = 1; // Verified: destination world coordinates (X, Y, Z)
+  uint64 zone_guid = 2;         // TODO: Unverified wire field — observed 242411974899286249
+  uint64 sub_zone_guid = 3;     // TODO: Unverified wire field — observed 242411974899286249
+  uint32 reason = 5;            // TODO: Unverified wire field — observed 13 (Escape)
+  uint32 flag_7 = 7;            // TODO: Unverified wire field — observed 1
+}
+
+// Nested wrapper inside ZoneEscapePositionConfirm (0x12347A79 #1).
+message ZoneEscapePositionWrapper {
+  WorldVector3 position = 1;
+}
+
+// [S2C] Wire opcode 0x12347A79 (port 11000) — Position confirmation after C2S 0x12347A6D Escape warp ack
+// (verified captures/tcp_10000-11000-11003_live_20261213_121929.pcapng [292]).
+message ZoneEscapePositionConfirm {
+  ZoneEscapePositionWrapper position_wrapper = 1;
+}
+
+// [S2C] Wire opcode 0x1234686E (port 11000) — Skills Menu ('K') sync response to C2S 0x1234686D
+// (verified captures/tcp_10000-11000-11003_live_20261213_121929.pcapng [323]).
+message ZoneSkillMenuSyncResponse {
+  bytes sync_state = 2; // TODO: Unverified wire field — observed A6 01 (open world) / A2 01 (tutorial)
+}
+
+// [S2C] Wire opcode 0x12344453 (port 11000) — Start UE4 LevelSequence / Niagara VFX / ground shimmer guidance trail
+// (verified 231357.pcapng [104]/[285]/[685]/[686] & 110200.pcapng [103]/[263]/[614]/[615]).
+message ZoneLevelSequenceStartNotify {
+  string sequence_name = 1;     // Verified: "CS_FI_FD_NightmareGuide", "CS_FI_FD_NightmareBaseLight_Wall", "CS_FI_FD_NightmareThunder", "CS_FI_FD_NightmareThunder_Low"
+  int32 elapsed_ms = 2;         // Optional: elapsed offset when joining mid-sequence (observed 1764 / 1850 on Wall light)
+  GateTimestamp start_time = 3; // Verified: server UTC timestamp { seconds, nanos }
+}
+
+// [S2C] Wire opcode 0x12347F64 (port 11000) — Return to Character Selection handoff ticket
+// (verified captures/tcp_10000-11000-11003_live_20261213_121929.pcapng [348]).
+message ZoneReturnToCharSelectNotify {
+  GateWorldTransferTicket ticket = 1; // Verified: UUID ticket + channel/world numeric field (observed 10936)
+}

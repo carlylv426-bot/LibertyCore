@@ -5,7 +5,11 @@ import argparse
 import json
 from pathlib import Path
 
+from abnormals import build as build_abnormals
+from achievements import build as build_achievements
+from crafts import build as build_crafts
 from items import build_items
+from levels import build as build_levels
 from loot import build_loot
 from map_events import build_map_events
 from morphs import build_morphs
@@ -15,7 +19,9 @@ from quests import build_quests
 from shops import build_shops
 from skill_combos import build_skill_combos
 from skills import build_skills
+from social import build as build_social
 from table_utils import load_json, resolve_repo_root
+from teleports import build as build_teleports
 from world_npcs import build_world_npcs
 from world_objects import build_world_objects
 from zones import build_zones
@@ -60,10 +66,16 @@ def main() -> None:
     loot_n = build_loot(root)
     morphs_n = build_morphs(root)
     zones_n = build_zones(root)
+    abnormals_n = build_abnormals(root)
+    crafts_n = build_crafts(root)
+    achievements_n = build_achievements(root)
+    teleports_n = build_teleports(root)
+    levels_n = build_levels(root)
+    social_n = build_social(root)
     nav_n = build_nav(root)
     loc_n = export_disk_localization(root)
 
-    print("LibertyCore normalized tools/data/*.json build complete (15 tables):")
+    print("LibertyCore normalized tools/data/*.json build complete (21 tables):")
     print(f"  skills.json          : {skills_n}")
     print(f"  skill_effects.json   : {effects_n}")
     print(f"  skill_sets.json      : {sets_n}")
@@ -78,6 +90,12 @@ def main() -> None:
     print(f"  loot.json            : {loot_n}")
     print(f"  morphs.json          : {morphs_n}")
     print(f"  zones.json           : {zones_n}")
+    print(f"  abnormals.json       : {abnormals_n}")
+    print(f"  crafts.json          : {crafts_n}")
+    print(f"  achievements.json    : {achievements_n}")
+    print(f"  teleports.json       : {teleports_n}")
+    print(f"  levels.json          : {levels_n}")
+    print(f"  social.json          : {social_n}")
     print(f"  nav_zone_20212.json  : {nav_n} floor cells")
     print(f"  localization.json    : {loc_n} (disk-only at data/probe_out/localization.json for editor/LibertyCore.GmTool)")
 

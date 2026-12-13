@@ -12,6 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\server\LibertyCore.Shared\LibertyCore.Shared.csproj" />
+    <ProjectReference Include="..\..\server\LibertyCore.Core\LibertyCore.Core.csproj" />
   </ItemGroup>
 </Project>

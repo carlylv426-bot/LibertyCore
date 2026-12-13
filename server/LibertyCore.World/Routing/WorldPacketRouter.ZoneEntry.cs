@@ -1,0 +1,1432 @@
+using System.Buffers.Binary;
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
+using System.Security.Cryptography;
+using System.Threading.Channels;
+using Google.Protobuf;
+using LibertyCore.Shared.Ipc;
+using LibertyCore.Shared.Packets;
+using LibertyCore.Shared.Persistence;
+using LibertyCore.Shared.Protocol;
+using LibertyCore.Shared.World;
+using LibertyCore.World.Handlers;
+using LibertyCore.World.Simulation;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace LibertyCore.World.Networking;
+
+
+public sealed partial class WorldPacketRouter
+{
+    public async ValueTask TriggerMapTransitionAsync(
+        WorldSessionState session,
+        uint targetZoneId,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        uint previousZone = session.ZoneId;
+        ZoneTemplateRecord? zoneRecord = gameDataRepository is not null &&
+            gameDataRepository.Zones.TryGetValue((int)targetZoneId, out ZoneTemplateRecord? zr) &&
+            (zr.PosX != 0f || zr.PosY != 0f || zr.PosZ != 0f)
+            ? zr
+            : null;
+        ZoneSafePointEntity? safePoint = gameDataRepository is not null
+            ? await gameDataRepository.GetDefaultSafePointAsync((int)targetZoneId, cancellationToken).ConfigureAwait(false)
+            : null;
+        (float destX, float destY, float destZ) = zoneRecord is not null
+            ? (zoneRecord.PosX, zoneRecord.PosY, zoneRecord.PosZ)
+            : safePoint is not null
+                ? (safePoint.PosX, safePoint.PosY, safePoint.PosZ)
+                : (targetZoneId == TutorialZoneId ? TutorialSpawn : OpenWorldSpawn);
+
+        var preload = new ZoneMapPreloadNotify
+        {
+            ZoneId = targetZoneId,
+            UnknownField4 = 17.0f,
+            UnknownField5 = 1,
+            UnknownField6 = 7650000
+        };
+
+        uint destHeading = zoneRecord is { Yaw: > 0 }
+            ? (uint)zoneRecord.Yaw
+            : safePoint is { Yaw: > 0 }
+                ? (uint)safePoint.Yaw
+                : (targetZoneId == OpenWorldZoneId ? 109590u : session.Heading);
+
+        var mapEnter = new ZoneMapEnterNotify
+        {
+            ZoneId = targetZoneId,
+            Position = new WorldVector3 { X = destX, Y = destY, Z = destZ },
+            InstanceGuid = 0x2826000000000000UL | session.ZoneId,
+            PreviousZoneId = previousZone,
+            ExitPosition = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+            UnknownField8 = 1,
+            UnknownField9 = 7650000,
+            Heading = destHeading
+        };
+
+        session.ZoneId = targetZoneId;
+        session.X = destX;
+        session.Y = destY;
+        session.Z = destZ;
+        session.Heading = destHeading;
+        session.AnchorX = destX;
+        session.AnchorY = destY;
+        session.AnchorZ = destZ;
+        session.HasPlaintextPosition = true;
+        session.MapEnterAcked = false;
+        session.SetupEmitted = false;
+        session.PendingMapLoadedAck = false;
+        session.PostSpawnUnlocked = false;
+        session.CutsceneCompleted = false;
+        session.CurrentTargetEntityId = 0;
+        session.PrimaryCombatNpcEntityId = 0;
+        session.SpawnedNpcs.Clear();
+
+        await characterRepository
+            .UpdateCharacterPositionAsync(session.CharacterId, (int)targetZoneId, destX, destY, destZ, cancellationToken)
+            .ConfigureAwait(false);
+
+        RawPacketFrame[] batch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZoneMapPreloadNotifyS2C, preload.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneMapEnterNotifyS2C, mapEnter.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerAppearanceNotifyS2C, BuildAppearanceNotify(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneCurrentZoneNotifyS2C, new ZoneCurrentZoneNotify { ZoneId = targetZoneId }.ToByteArray())
+        ];
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames(batch)));
+
+        logger.LogInformation(
+            "World emitted map transition {PrevZone} -> {TargetZone} at ({X}, {Y}, {Z}) on session {SessionId}.",
+            previousZone,
+            targetZoneId,
+            destX,
+            destY,
+            destZ,
+            session.SessionId);
+    }
+
+    private async ValueTask<bool> HandleZoneEnterAsync(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        ZoneEnterRequest request;
+        try
+        {
+            request = ZoneEnterRequest.Parser.ParseFrom(payload.Span);
+        }
+        catch (InvalidProtocolBufferException ex)
+        {
+            logger.LogWarning(
+                "Malformed ZoneEnterRequest (0x{Opcode:X8}) on session {SessionId}: {Error}",
+                WorldOpcodes.ZoneEnterRequestC2S,
+                session.SessionId,
+                ex.Message);
+            return false;
+        }
+
+        string transferTicket = request.Ticket?.TransferTicket ?? string.Empty;
+        CharacterEntity? character = null;
+        string resolvedVia = "DefaultSession";
+        if (!string.IsNullOrWhiteSpace(transferTicket))
+        {
+            character = await characterRepository.GetByTransferTicketAsync(transferTicket, cancellationToken).ConfigureAwait(false);
+            if (character is not null)
+            {
+                resolvedVia = "TransferTicket";
+            }
+        }
+
+        if (character is null)
+        {
+            character = await characterRepository.GetMostRecentAsync(null, cancellationToken).ConfigureAwait(false);
+            if (character is not null)
+            {
+                resolvedVia = "MostRecentFallback";
+            }
+        }
+
+        logger.LogDebug(
+            "World [C2S] ZoneEnterRequest resolved Character={Name} (CharId={CharId}, Zone={ZoneId}, Source={Source}, Ticket={Ticket}) on session {SessionId}.",
+            character?.Name ?? session.CharacterName,
+            character?.CharacterId ?? (long)session.CharacterId,
+            character?.ZoneId ?? (int)session.ZoneId,
+            resolvedVia,
+            string.IsNullOrWhiteSpace(transferTicket) ? "<none>" : transferTicket,
+            session.SessionId);
+        if (character is not null)
+        {
+            session.CharacterId = (ulong)character.CharacterId;
+            session.CharacterName = character.Name;
+            session.WorldId = character.WorldId;
+            session.WorldCode = character.WorldCode;
+            session.BodyType = character.BodyType;
+            session.AppearanceBlob = character.AppearanceBlob.Length > 0 ? character.AppearanceBlob : new byte[200];
+            session.ZoneId = (uint)(character.ZoneId > 0 ? character.ZoneId : (int)TutorialZoneId);
+            session.X = character.PosX;
+            session.Y = character.PosY;
+            session.Z = character.PosZ;
+            session.Heading = character.Yaw > 0 ? (uint)character.Yaw : 37864u;
+            session.MaxHp = character.MaxHp > 0 ? character.MaxHp : 5562;
+            session.CurrentHp = character.CurrentHp > 0 ? Math.Min(character.CurrentHp, session.MaxHp) : session.MaxHp;
+            session.MaxMp = character.Level <= 1 ? 450 : (character.MaxMp > 0 ? character.MaxMp : 3000);
+            session.CurrentMp = character.CurrentMp > 0 ? Math.Min(character.CurrentMp, session.MaxMp) : session.MaxMp;
+            session.Equipment = character.EquipmentItems.ToArray();
+            session.Inventory = character.InventoryItems.ToArray();
+            session.Skills = character.Skills.ToArray();
+        }
+
+        session.MoveSpeed = gameDataRepository is not null
+            ? await gameDataRepository.GetDefaultMoveSpeedAsync(cancellationToken).ConfigureAwait(false)
+            : 600.0f;
+        await EnsureSessionStarterCollectionsAsync(session, cancellationToken).ConfigureAwait(false);
+
+        // Send [S2C] 0x12347F6F plaintext server key exchange (0x80000000 + 128B key blob, Base64-encoded to 176B).
+        byte[] keyEnvelope = new byte[132];
+        BinaryPrimitives.WriteUInt32LittleEndian(keyEnvelope, 128u);
+        RandomNumberGenerator.Fill(keyEnvelope.AsSpan(4));
+        keyEnvelope[4] &= 0x7F; // Ensure big-endian 1024-bit integer stays strictly below standard MSB-set primes.
+        byte[] base64Blob = System.Text.Encoding.ASCII.GetBytes(Convert.ToBase64String(keyEnvelope));
+
+        var keyExchange = new ZoneEnterKeyExchange
+        {
+            ServerKeyBlob = ByteString.CopyFrom(base64Blob)
+        };
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneEnterKeyExchangeS2C, keyExchange.ToByteArray()));
+        session.KeyExchangeCompleted = true;
+
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        var entityIndex = new ZoneEntityIndexNotify
+        {
+            EntityId = session.EntityId,
+            EntityIndex = 182
+        };
+
+        var actorState = new ZoneActorStateNotify
+        {
+            StateHash = 1803970572u,
+            EntityId = session.EntityId,
+            SlotType = 2u,
+            TargetEntityId = session.EntityId,
+            StateFlagA = 1,
+            StateFlagB = 1,
+            LifeMode = 2,
+            Transform = new WorldTransform
+            {
+                Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+                Heading = session.Heading
+            },
+            Sequence = 2,
+            ActorFlags = 2
+        };
+
+        uint[] skillIds = session.Skills.Select(s => unchecked((uint)s.SkillId)).ToArray();
+        var playerLoad = new ZonePlayerLoadResponse
+        {
+            EntityId = session.EntityId,
+            CharacterName = session.CharacterName,
+            CharacterId = session.CharacterId,
+            SpawnPos = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+            WorldId = session.WorldId,
+            WorldCode = session.WorldCode,
+            BodyType = session.BodyType,
+            AccountGuid = (ulong)(character?.CharacterGuid ?? 2892950275074428375L),
+            UnknownField11 = 2,
+            UnknownField18 = 1,
+            UnknownField20 = 2,
+            UnknownField31 = 1,
+            UnknownField36 = 260,
+            UnknownField40 = 40,
+            PackedSkillIds = ByteString.CopyFrom(EncodePackedVarints(skillIds)),
+            Stats = BuildPlayerStats(session),
+            ActorState = new ZoneActorStateInline
+            {
+                StateHash = 1803970572u,
+                EntityId = session.EntityId,
+                SlotType = 2u,
+                LifeMode = 2
+            },
+            EntityIndex = 182,
+            UnknownField69 = 6,
+            CurrentZoneId = session.ZoneId == TutorialZoneId ? 1000402 : (int)session.ZoneId,
+            ServerLabel = "992",
+            ServerTime = timestamp,
+            UnknownField120 = 1080,
+            UnknownField127 = 1,
+            UnknownField128 = 100010,
+            UnknownField130 = 1,
+            UnknownField134 = 18,
+            TutorialFlags137 = new ZoneBytePayloadWrapper { Data = ByteString.CopyFrom(BuildBitfield(128, (11, 0x08))) },
+            TutorialFlags138 = new ZoneBytePayloadWrapper { Data = ByteString.CopyFrom(BuildBitfield(256, (1, 0x02))) },
+            UnknownField149 = 120,
+            UnknownField155 = 1,
+            TutorialFlags156 = new ZoneBytePayloadWrapper { Data = ByteString.CopyFrom(new byte[64]) },
+            TutorialFlags167 = ByteString.CopyFrom(BuildBitfield(128, (0, 0x06), (3, 0x40))),
+            TutorialFlags168 = ByteString.CopyFrom(BuildBitfield(128, (0, 0x06), (3, 0x04))),
+            SkillVariants = BuildSkillVariantTable(),
+            UnlockedPresets181 = BuildUnlockedPresetsInfo()
+        };
+
+        foreach (uint sid in skillIds)
+        {
+            playerLoad.SkillRefs.Add(new ZoneSkillIdEntry { SkillId = sid });
+        }
+
+        foreach (CharacterEquipmentEntity eq in session.Equipment)
+        {
+            int itemSlot = StarterLoadoutSeed.StarterEquipment
+                .FirstOrDefault(x => x.EquipSlot == eq.EquipSlot).ItemSlotIndex;
+            playerLoad.GearItems.Add(new ZoneInventoryItem
+            {
+                ItemTemplateId = eq.ItemTemplateId,
+                ItemGuid = (ulong)eq.ItemGuid,
+                ContainerType = 2,
+                SlotIndex = itemSlot,
+                Quantity = 1,
+                UnknownField26 = 2
+            });
+        }
+
+        foreach (CharacterInventoryEntity inv in session.Inventory)
+        {
+            playerLoad.BagItems.Add(new ZoneInventoryItem
+            {
+                ItemTemplateId = inv.ItemTemplateId,
+                ItemGuid = (ulong)inv.ItemGuid,
+                ContainerType = 1,
+                SlotIndex = inv.BagSlot,
+                Quantity = inv.Quantity
+            });
+        }
+
+        for (int tab = 1; tab <= 5; tab++)
+        {
+            playerLoad.SlotTabs144.Add(new ZoneSlotTabEntry { TabId = tab });
+        }
+
+        playerLoad.Limits147.Add(new ZoneLimitEntry { Value = 260 });
+        playerLoad.Limits147.Add(new ZoneLimitEntry { Id = 1, Value = 600 });
+        playerLoad.Limits147.Add(new ZoneLimitEntry { Id = 2, Value = 2000 });
+        playerLoad.Limits147.Add(new ZoneLimitEntry { Id = 3, Value = 300 });
+        playerLoad.Limits147.Add(new ZoneLimitEntry { Id = 4, Value = 240 });
+
+        playerLoad.RegionFlags154.Add(new ZoneRegionFlagEntry { RegionId = 1000402u, Flag = 1 });
+        playerLoad.RegionFlags154.Add(new ZoneRegionFlagEntry { Flag = 4 });
+        playerLoad.RegionFlags154.Add(new ZoneRegionFlagEntry { Flag = 5 });
+
+        var morphUnlocks = new ZoneMorphUnlockListNotify
+        {
+            Entries =
+            {
+                new ZoneMorphUnlockEntry { MorphOrAreaId = 1000202u },
+                new ZoneMorphUnlockEntry { MorphOrAreaId = 2u },
+                new ZoneMorphUnlockEntry { MorphOrAreaId = 1000402u },
+                new ZoneMorphUnlockEntry { MorphOrAreaId = 1000002u }
+            }
+        };
+
+        var timeString = new ZoneServerTimeStringNotify
+        {
+            ServerTimeText = now.ToString("yyyy-MM-dd HH:mm:ss")
+        };
+
+        var mapEnter = new ZoneMapEnterNotify
+        {
+            ZoneId = session.ZoneId,
+            Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+            InstanceGuid = 0x2826000000000000UL | session.ZoneId,
+            PreviousZoneId = session.ZoneId,
+            UnknownField8 = 1,
+            UnknownField9 = 7650000,
+            Heading = session.Heading
+        };
+
+        RawPacketFrame[] spawnBatch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZoneQuickslotBarPresetsNotifyS2C, BuildQuickslotBarPresets().ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActiveQuickslotPresetNotifyS2C, new ZoneActiveQuickslotPresetNotify { PresetId = 1 }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneEntityIndexNotifyS2C, entityIndex.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, actorState.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerLoadResponseS2C, playerLoad.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneMorphUnlockListNotifyS2C, morphUnlocks.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneServerTimeStringNotifyS2C, timeString.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneTickMarkerNotifyS2C, new ZoneTickMarkerNotify { TickId = 261, ServerTime = timestamp }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneGameplaySettingsNotifyS2C, BuildGameplaySettings().ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneEquipmentLoadoutNotifyS2C, BuildEquipmentLoadout(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActiveSkillGroupNotifyS2C, new ZoneActiveSkillGroupNotify { PackedSkillGroupIds = ByteString.CopyFrom(EncodePackedVarints(StarterLoadoutSeed.ActiveSkillGroupIds)) }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneSkillListNotifyS2C, BuildSkillList(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneSkillSummaryListNotifyS2C, BuildSkillSummaryList(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneMovementParamsNotifyS2C, BuildMovementParams().ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck1S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck2S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck3S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck4S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck5S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck6S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck7S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck8S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck9S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck10S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck11S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck12S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck13S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneWorldTimeScheduleNotifyS2C, BuildWorldTimeSchedule(now.ToUnixTimeSeconds()).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneMapEnterNotifyS2C, mapEnter.ToByteArray())
+        ];
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames(spawnBatch)));
+
+        // Defer setupBatch (0x12346F78 Appearance, 0x12346E77 Vitals, 0x12346F66 Unlock) until [C2S] 0x12347A7E
+        // arrives after UE4 finishes loading the zone map, matching live 231357.pcapng.
+        session.MapEnterAcked = false;
+        session.SetupEmitted = false;
+        session.PendingMapLoadedAck = false;
+        session.PostSpawnUnlocked = false;
+        session.CutsceneCompleted = false;
+        session.CurrentTargetEntityId = 0;
+        session.PrimaryCombatNpcEntityId = 0;
+        session.SpawnedNpcs.Clear();
+
+        logger.LogInformation(
+            "World [C2S] ZoneEnterRequest (0x{ReqOp:X8}, Ticket={Ticket}, Label={Label}) -> [S2C] KeyExchange + LZ4 Spawn (CharId={CharId}, Name={Name}, HP={Hp}/{MaxHp}, MP={Mp}/{MaxMp}, Gear={GearCount}, Skills={SkillCount}, Zone={Zone}, Pos=({X}, {Y}, {Z})) on session {SessionId}.",
+            WorldOpcodes.ZoneEnterRequestC2S,
+            transferTicket,
+            request.SessionLabel,
+            session.CharacterId,
+            session.CharacterName,
+            session.CurrentHp,
+            session.MaxHp,
+            session.CurrentMp,
+            session.MaxMp,
+            session.Equipment.Count,
+            session.Skills.Count,
+            session.ZoneId,
+            session.X,
+            session.Y,
+            session.Z,
+            session.SessionId);
+        return true;
+    }
+
+
+    private async ValueTask<bool> HandleMapEnterAckAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        session.MapEnterAcked = true;
+        if (!session.SetupEmitted)
+        {
+            await EmitPostMapLoadSetupAsync(session, outboundWriter, cancellationToken).ConfigureAwait(false);
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneReadyAckS2C, ReadOnlyMemory<byte>.Empty));
+
+        if (session.PendingMapLoadedAck && !session.PostSpawnUnlocked)
+        {
+            await EmitPostSpawnUnlockAsync(session, outboundWriter, cancellationToken).ConfigureAwait(false);
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneReadyAckS2C, ReadOnlyMemory<byte>.Empty));
+        }
+
+        logger.LogInformation(
+            "World [C2S] MapEnterAck (0x{Opcode:X8}) -> [S2C] AppearanceSetup + ZoneReadyAck at Zone={Zone} ({X}, {Y}, {Z}) on session {SessionId}.",
+            WorldOpcodes.ZoneMapEnterAckC2S,
+            session.ZoneId,
+            session.X,
+            session.Y,
+            session.Z,
+            session.SessionId);
+        return true;
+    }
+
+    private async ValueTask<bool> HandleMapLoadedAckAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        if (!session.MapEnterAcked)
+        {
+            // Defer final unlock until 0x12347A7E confirms UE4 finished loading the level.
+            session.PendingMapLoadedAck = true;
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneReadyAckS2C, ReadOnlyMemory<byte>.Empty));
+            logger.LogInformation(
+                "World [C2S] Early MapReady (0x{Opcode:X8}) before MapEnterAck -> [S2C] ZoneReadyAck (unlock deferred) on session {SessionId}.",
+                WorldOpcodes.ZoneMapLoadedAckC2S,
+                session.SessionId);
+            return true;
+        }
+
+        if (!session.SetupEmitted)
+        {
+            await EmitPostMapLoadSetupAsync(session, outboundWriter, cancellationToken).ConfigureAwait(false);
+        }
+
+        await EmitPostSpawnUnlockAsync(session, outboundWriter, cancellationToken).ConfigureAwait(false);
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneReadyAckS2C, ReadOnlyMemory<byte>.Empty));
+
+        logger.LogInformation(
+            "World [C2S] MapReady (0x{Opcode:X8}) -> [S2C] PostSpawnUnlock + ZoneReadyAck at Zone={Zone} ({X}, {Y}, {Z}) on session {SessionId}.",
+            WorldOpcodes.ZoneMapLoadedAckC2S,
+            session.ZoneId,
+            session.X,
+            session.Y,
+            session.Z,
+            session.SessionId);
+        return true;
+    }
+
+    private async Task EmitPostMapLoadSetupAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        session.SetupEmitted = true;
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        ulong visualGuid = (ulong)(session.Equipment.Count > 0 ? session.Equipment[^1].ItemGuid + 6L : 2892951727577603710L);
+        byte[] packedVisual = EncodePackedVarints([visualGuid]);
+
+        List<RawPacketFrame> setupBatch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, BuildStatsDeltaVitalsA(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1883608798u, slotType: 4u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 4, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1883534806u, slotType: 4u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 6, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1881173758u, slotType: 6u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 8, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1883633464u, slotType: 10u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 12, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorAttrTimerNotifyS2C, BuildActorAttrTimer(session, 1890502648u, 10, 2400, 2400, 2, 16).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerAppearanceNotifyS2C, BuildAppearanceNotify(session, timestamp).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerEntityReadyNotifyS2C, new ZonePlayerEntityReadyNotify { EntityId = session.EntityId }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneWeaponVisualSync1S2C, new ZoneWeaponVisualSyncNotify { PackedVisualGuids = ByteString.CopyFrom(packedVisual) }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneWeaponVisualSync2S2C, new ZoneWeaponVisualSyncNotify { PackedVisualGuids = ByteString.CopyFrom(packedVisual) }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, BuildStatsDeltaVitalsB(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActiveSkillBarNotifyS2C, BuildActiveSkillBar(session, unlockAll: true).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([148, 152, 142, 140, 120, 124, 122, 128]).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck14S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck15S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck16S2C, ReadOnlyMemory<byte>.Empty),
+            new RawPacketFrame(WorldOpcodes.ZoneReadySubAck17S2C, ReadOnlyMemory<byte>.Empty)
+        ];
+
+        if (session.ZoneId == TutorialZoneId)
+        {
+            var cutsceneStart = new ZoneCutsceneStartNotify
+            {
+                Body = new ZoneCutsceneStartBody
+                {
+                    CutsceneName = "SNR_FI_CS_01_Nightmare",
+                    Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+                    Heading = session.Heading,
+                    ExtraTag = "None",
+                    ServerTime = timestamp,
+                    Flag6 = 1
+                }
+            };
+            setupBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneCutsceneStartNotifyS2C, cutsceneStart.ToByteArray()));
+        }
+
+        setupBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneCurrentZoneNotifyS2C, new ZoneCurrentZoneNotify { ZoneId = session.ZoneId }.ToByteArray()));
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames([.. setupBatch])));
+    }
+
+    private async Task EmitPostSpawnUnlockAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        if (session.PostSpawnUnlocked)
+        {
+            return;
+        }
+
+        session.PostSpawnUnlocked = true;
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        List<RawPacketFrame> unlockBatch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1890514916u, slotType: 14u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 20, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneEntityCombatStateNotifyS2C, BuildCombatState(session, timestamp).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorAttrTimerNotifyS2C, BuildActorAttrTimer(session, 1890502648u, 34, 2400, 2400, 2, 22).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorAttrTimerNotifyS2C, BuildActorAttrTimer(session, 4239782034u, 32, 20000, 20000, 16, 22).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateLinkNotifyS2C, new ZoneActorStateLinkNotify { StateHash = 1890816116u, EntityId = session.EntityId, SlotType = 34, TargetEntityId = session.EntityId, ParentHash = 1891038500u }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateLinkNotifyS2C, new ZoneActorStateLinkNotify { StateHash = 1883457472u, EntityId = session.EntityId, SlotType = 40, TargetEntityId = session.EntityId }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1901294888u, slotType: 38u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 34, includeTransform: true).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1891494238u, slotType: 40u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 36, includeTransform: true, stateFlagA: 162156, stateFlagB: 162156).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneTickMarkerNotifyS2C, new ZoneTickMarkerNotify { TickId = 279, ServerTime = timestamp }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneHudFlagsNotifyS2C, new ZoneHudFlagsNotify { TickId = 279, Body = new ZoneHudFlagsBody { F1 = 5, F2 = 18, F4 = 128, F5 = 128 } }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneCurrentZoneNotifyS2C, new ZoneCurrentZoneNotify { ZoneId = session.ZoneId }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneEquipmentPresetTimersS2C, BuildEquipmentPresetTimers(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActiveSkillBarNotifyS2C, BuildActiveSkillBar(session, unlockAll: true).ToByteArray())
+        ];
+
+        if (session.ZoneId == TutorialZoneId)
+        {
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([118]).ToByteArray()));
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, ReadOnlyMemory<byte>.Empty));
+            unlockBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneQuestAcceptNotifyS2C,
+                new ZoneQuestLifecycleNotify { QuestId = 7015825462339568901UL }.ToByteArray()));
+        }
+        else
+        {
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([148, 152, 142, 140, 120, 124, 128, 118]).ToByteArray()));
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZonePlayerUnlockPosNotifyS2C, new ZonePlayerUnlockPosNotify
+            {
+                EntityId = session.EntityId,
+                Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+                Heading = session.Heading
+            }.ToByteArray()));
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
+            unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([122]).ToByteArray()));
+            unlockBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneQuestAcceptNotifyS2C,
+                new ZoneQuestLifecycleNotify { QuestId = 7015827489580451970UL }.ToByteArray()));
+        }
+
+        if (gameDataRepository is not null)
+        {
+            IReadOnlyList<StaticNpcSpawnEntity> npcSpawns = await gameDataRepository
+                .GetStaticNpcSpawnsByZoneAsync((int)session.ZoneId, cancellationToken)
+                .ConfigureAwait(false);
+            foreach (StaticNpcSpawnEntity spawn in npcSpawns.Take(50))
+            {
+                NpcTemplateEntity? tmpl = await gameDataRepository
+                    .GetNpcTemplateAsync(spawn.NpcId, cancellationToken)
+                    .ConfigureAwait(false);
+                NpcSpawnDefinition? def = null;
+                gameDataRepository.CachedCatalog?.NpcSpawnsByEntity?.TryGetValue((ulong)spawn.Id, out def);
+                ulong npcEntityId = def is not null
+                    ? def.EntityId
+                    : 26420000UL + (ulong)(Math.Abs(spawn.Id) % 100_000L);
+                int npcMaxHp = def is { MaxHp: > 0 } ? def.MaxHp : (tmpl?.MaxHp > 0 ? tmpl.MaxHp : 2600);
+                uint npcHeading = def is not null ? def.Yaw : unchecked((uint)Math.Max(0, spawn.Yaw));
+                bool isHostile = ResolveNpcHostility(def, tmpl, spawn.NpcId);
+                float runSpeed = def is { RunSpeed: > 0f } ? def.RunSpeed : (tmpl?.MoveSpeed > 0 ? tmpl.MoveSpeed : 400.0f);
+                float walkSpeed = def is { WalkSpeed: > 0f } ? def.WalkSpeed : 220.0f;
+
+                var npcState = new NpcRuntimeState
+                {
+                    EntityId = npcEntityId,
+                    NpcTemplateId = spawn.NpcId,
+                    MaxHp = npcMaxHp,
+                    Level = def is { Level: > 0 } ? def.Level : (tmpl?.Level > 0 ? tmpl.Level : 18),
+                    MoveSpeed = runSpeed,
+                    WalkSpeed = walkSpeed,
+                    RunSpeed = runSpeed,
+                    PatrolWaypoints = def?.PatrolWaypoints ?? [],
+                    PatrolWaypointIndex = def is { PatrolWaypoints.Count: >= 2 } ? 1 : 0,
+                    AggroRangeCm = ResolveNpcAggroRangeCm(tmpl),
+                    IsHostile = isHostile,
+                    HomeX = spawn.PosX,
+                    HomeY = spawn.PosY,
+                    HomeZ = spawn.PosZ,
+                    HomeHeading = npcHeading,
+                    CurrentHp = npcMaxHp,
+                    X = spawn.PosX,
+                    Y = spawn.PosY,
+                    Z = spawn.PosZ,
+                    Heading = npcHeading
+                };
+
+                bool deferTutorialBoss = session.ZoneId == TutorialZoneId &&
+                                         isHostile &&
+                                         spawn.NpcId != 2020018;
+
+                lock (session.SyncRoot)
+                {
+                    if (deferTutorialBoss)
+                    {
+                        session.DeferredTutorialNpcs[npcEntityId] = npcState;
+                    }
+                    else
+                    {
+                        session.SpawnedNpcs[npcEntityId] = npcState;
+                        if (spawn.NpcId == 2020018 || (session.PrimaryCombatNpcEntityId == 0 && isHostile))
+                        {
+                            session.PrimaryCombatNpcEntityId = npcEntityId;
+                        }
+                    }
+                }
+
+                if (!deferTutorialBoss)
+                {
+                    unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneNpcSpawnNotifyS2C, BuildNpcSpawnNotify(npcState).ToByteArray()));
+                }
+            }
+        }
+
+        unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneReadySubAck18S2C, ReadOnlyMemory<byte>.Empty));
+        unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneReadySubAck19S2C, ReadOnlyMemory<byte>.Empty));
+        unlockBatch.Add(new RawPacketFrame(WorldOpcodes.ZoneReadyAck20S2C, ReadOnlyMemory<byte>.Empty));
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames([.. unlockBatch])));
+    }
+
+    public async Task<int> RespawnZoneNpcsAsync(
+        WorldSessionState session,
+        List<RawPacketFrame> batch,
+        CancellationToken cancellationToken)
+    {
+        lock (session.SyncRoot)
+        {
+            foreach (NpcRuntimeState existing in session.SpawnedNpcs.Values)
+            {
+                batch.Add(new RawPacketFrame(
+                    WorldOpcodes.ZoneEntityDespawnNotifyS2C,
+                    new ZoneEntityDespawnNotify { EntityId = existing.EntityId, Reason2 = 1 }.ToByteArray()));
+            }
+
+            session.SpawnedNpcs.Clear();
+            session.RespawningNpcs.Clear();
+            session.PendingPlayerHits.Clear();
+            session.DefeatedTutorialNpcTemplates.Clear();
+            session.PrimaryCombatNpcEntityId = 0;
+            session.CurrentTargetEntityId = 0;
+        }
+
+        if (gameDataRepository is null)
+        {
+            return 0;
+        }
+
+        IReadOnlyList<StaticNpcSpawnEntity> npcSpawns = await gameDataRepository
+            .GetStaticNpcSpawnsByZoneAsync((int)session.ZoneId, cancellationToken)
+            .ConfigureAwait(false);
+        int spawnedCount = 0;
+        foreach (StaticNpcSpawnEntity spawn in npcSpawns.Take(50))
+        {
+            NpcTemplateEntity? tmpl = await gameDataRepository
+                .GetNpcTemplateAsync(spawn.NpcId, cancellationToken)
+                .ConfigureAwait(false);
+            ulong npcEntityId = 26420000UL + (ulong)(Math.Abs(spawn.Id) % 100_000L);
+            int npcMaxHp = tmpl?.MaxHp > 0 ? tmpl.MaxHp : 2600;
+            uint npcHeading = unchecked((uint)Math.Max(0, spawn.Yaw));
+            bool isHostile = ResolveNpcHostility(null, tmpl, spawn.NpcId);
+
+            var npcState = new NpcRuntimeState
+            {
+                EntityId = npcEntityId,
+                NpcTemplateId = spawn.NpcId,
+                MaxHp = npcMaxHp,
+                Level = tmpl?.Level > 0 ? tmpl.Level : 18,
+                MoveSpeed = tmpl?.MoveSpeed > 0 ? tmpl.MoveSpeed : 400.0f,
+                AggroRangeCm = ResolveNpcAggroRangeCm(tmpl),
+                IsHostile = isHostile,
+                HomeX = spawn.PosX,
+                HomeY = spawn.PosY,
+                HomeZ = spawn.PosZ,
+                HomeHeading = npcHeading,
+                CurrentHp = npcMaxHp,
+                X = spawn.PosX,
+                Y = spawn.PosY,
+                Z = spawn.PosZ,
+                Heading = npcHeading
+            };
+
+            lock (session.SyncRoot)
+            {
+                session.SpawnedNpcs[npcEntityId] = npcState;
+                if (spawn.NpcId == 2020018 || (session.PrimaryCombatNpcEntityId == 0 && isHostile))
+                {
+                    session.PrimaryCombatNpcEntityId = npcEntityId;
+                }
+            }
+
+            batch.Add(new RawPacketFrame(WorldOpcodes.ZoneNpcSpawnNotifyS2C, BuildNpcSpawnNotify(npcState).ToByteArray()));
+            spawnedCount++;
+        }
+
+        return spawnedCount;
+    }
+
+    private async ValueTask<bool> HandleCutsceneFinishAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        // Handle mid-tutorial ("SNR_FI_CS_20_MeetYan") and final tutorial ("SNR_FI_CS_05_Barrack_B") cutscenes verified from 231357.pcapng.
+        if (session.CutsceneCompleted)
+        {
+            if (string.Equals(session.ActiveCutsceneName, "SNR_FI_CS_20_MeetYan", StringComparison.Ordinal) &&
+                session.ZoneId == TutorialZoneId)
+            {
+                session.ActiveCutsceneName = string.Empty;
+                session.TutorialStage = 6;
+                const ulong CutscenePropId = 26683464UL;
+                WorldObjectRecord? cutsceneProp = _tutorialDirector.ResolveWorldObject(CutscenePropId);
+                List<RawPacketFrame> bossEndBatch =
+                [
+                    new RawPacketFrame(WorldOpcodes.ZoneCutsceneStopNotifyS2C, new ZoneCutsceneStopNotify { CutsceneName = "SNR_FI_CS_20_MeetYan" }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()),
+                    new RawPacketFrame(
+                        WorldOpcodes.ZoneQuestCompleteNotifyS2C,
+                        new ZoneQuestLifecycleNotify { QuestId = 7015825462339568901UL }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = CutscenePropId, Reason = 1 }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = 26492560UL, Reason = 1 }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = 26489224UL, Reason = 1 }.ToByteArray())
+                ];
+                lock (session.SyncRoot)
+                {
+                    foreach (NpcRuntimeState boss in session.SpawnedNpcs.Values.Where(n => n.NpcTemplateId is 2020016 or 20060016))
+                    {
+                        bossEndBatch.Add(new RawPacketFrame(
+                            WorldOpcodes.ZoneEntityDespawnNotifyS2C,
+                            new ZoneEntityDespawnNotify { EntityId = boss.EntityId, Reason2 = 1 }.ToByteArray()));
+                    }
+                }
+
+                outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames([.. bossEndBatch])));
+                await TriggerMapTransitionAsync(session, OpenWorldZoneId, outboundWriter, cancellationToken).ConfigureAwait(false);
+                logger.LogInformation(
+                    "World [C2S] CutsceneFinish (SNR_FI_CS_20_MeetYan, Prop={PropId} [{Category}]) -> persisted & teleported to Open World zone {ZoneId} on session {SessionId}.",
+                    CutscenePropId,
+                    cutsceneProp?.Category ?? "fallback",
+                    OpenWorldZoneId,
+                    session.SessionId);
+                return true;
+            }
+
+            if ((string.Equals(session.ActiveCutsceneName, "SNR_FI_CS_05_Barrack_B", StringComparison.Ordinal) ||
+                 session.TutorialStage >= 5) &&
+                session.ZoneId == TutorialZoneId)
+            {
+                session.ActiveCutsceneName = string.Empty;
+                session.TutorialStage = 6;
+                RawPacketFrame[] barrackFinishBatch =
+                [
+                    new RawPacketFrame(WorldOpcodes.ZoneCutsceneStopNotifyS2C, new ZoneCutsceneStopNotify { CutsceneName = "SNR_FI_CS_05_Barrack_B" }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()),
+                    new RawPacketFrame(
+                        WorldOpcodes.ZoneQuestCompleteNotifyS2C,
+                        new ZoneQuestLifecycleNotify { QuestId = 7015825462339568901UL }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = 26683464UL, Reason = 1 }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = 26492560UL, Reason = 1 }.ToByteArray()),
+                    new RawPacketFrame(WorldOpcodes.ZonePropDespawnNotifyS2C, new ZonePropDespawnNotify { PropEntityId = 26489224UL, Reason = 1 }.ToByteArray())
+                ];
+                outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames(barrackFinishBatch)));
+                await TriggerMapTransitionAsync(session, OpenWorldZoneId, outboundWriter, cancellationToken).ConfigureAwait(false);
+                return true;
+            }
+
+            // Always emit input-control unlock on any cutscene skip/finish so player controls never freeze.
+            outboundWriter.TryWrite(new RawPacketFrame(
+                WorldOpcodes.ZoneInputControlNotifyS2C,
+                new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()));
+            return true;
+        }
+
+        session.CutsceneCompleted = true;
+        session.ActiveCutsceneName = string.Empty;
+
+        List<RawPacketFrame> finishBatch =
+        [
+            new RawPacketFrame(
+                WorldOpcodes.ZonePlayerUnlockPosNotifyS2C,
+                new ZonePlayerUnlockPosNotify
+                {
+                    EntityId = session.EntityId,
+                    Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z },
+                    Heading = session.Heading
+                }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneCutsceneStopNotifyS2C, new ZoneCutsceneStopNotify { CutsceneName = "SNR_FI_CS_01_Nightmare" }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActiveSkillBarNotifyS2C, BuildActiveSkillBar(session, unlockAll: true).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([148, 152, 142, 140, 120, 124, 128, 118]).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneTutorialStepNotifyS2C, _tutorialDirector.BuildTutorialStepNotify("1_Tutorial_FI_Combat_00").ToByteArray()),
+            // Retail 231357.pcapng [104] & 110200.pcapng [103]: illuminate Nightmare FogWall on Zone 20202 start.
+            TutorialDirector.BuildLevelSequenceStartFrame(TutorialDirector.NightmareWallLightSequence, DateTimeOffset.UtcNow),
+            // Unlock WASD locomotion immediately on tutorial start (1_Tutorial_FI_Combat_00 alone restricts WASD client-side until 2_Tutorial_FI_Move_00).
+            new RawPacketFrame(WorldOpcodes.ZoneTutorialStepNotifyS2C, _tutorialDirector.BuildTutorialStepNotify("2_Tutorial_FI_Move_00").ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneFeatureUnlockNotifyS2C, BuildFeatureUnlocks([122]).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, BuildStatsDeltaVitalsC(session).ToByteArray()),
+            new RawPacketFrame(
+                WorldOpcodes.ZoneActorStateRemoveNotifyS2C,
+                new ZoneActorStateRemoveNotify
+                {
+                    StateHash = 1891494238u,
+                    EntityId = session.EntityId,
+                    SlotType = 40u,
+                    TargetEntityId = session.EntityId,
+                    Sequence = 36,
+                    Flag6 = 1
+                }.ToByteArray()),
+            new RawPacketFrame(
+                WorldOpcodes.ZoneActorStateRemoveNotifyS2C,
+                new ZoneActorStateRemoveNotify
+                {
+                    StateHash = 1901294888u,
+                    EntityId = session.EntityId,
+                    SlotType = 38u,
+                    TargetEntityId = session.EntityId,
+                    Sequence = 34,
+                    Flag6 = 1
+                }.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, BuildActorControllerState(session, 1895180990u, slotType: 44u, targetEntityId: session.EntityId, lifeMode: 2, sequence: 44, includeTransform: false).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneTargetRelationNotifyS2C, new ZoneTargetRelationNotify { EntityId = session.EntityId, Flag2 = 2 }.ToByteArray())
+        ];
+
+        if (session.SpawnedNpcs.TryGetValue(session.PrimaryCombatNpcEntityId, out NpcRuntimeState? npc))
+        {
+            // Verified 110200.pcapng [36]: immediately step Boss 1 (2020018) forward onto the cave floor
+            // (-856186.81, 630580.62, -51090.0) facing the player so UE4 activates its movement/LOS capsule
+            // and never reports "Target is out of line of sight" on frame 0.
+            if (npc.NpcTemplateId == 2020018)
+            {
+                lock (session.SyncRoot)
+                {
+                    npc.X = -856186.81f;
+                    npc.Y = 630580.62f;
+                    npc.Z = -51090.0f;
+                    npc.Heading = ComputeWireHeading(session.X - npc.X, session.Y - npc.Y);
+                    npc.IsAggroed = true;
+                }
+            }
+
+            finishBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneTargetSelectNotifyS2C,
+                new ZoneTargetSelectNotify
+                {
+                    SourceEntityId = npc.EntityId,
+                    TargetEntityId = session.EntityId,
+                    Mode3 = 2,
+                    OwnerEntityId = 1,
+                    Mode5 = 2
+                }.ToByteArray()));
+            finishBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneTargetRelationNotifyS2C,
+                new ZoneTargetRelationNotify
+                {
+                    EntityId = npc.EntityId,
+                    Flag2 = 2
+                }.ToByteArray()));
+            finishBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneNpcMoveToNotifyS2C,
+                new ZoneNpcMoveToNotify
+                {
+                    EntityId = npc.EntityId,
+                    Transform = new WorldTransform
+                    {
+                        Position = new WorldVector3 { X = npc.X, Y = npc.Y, Z = npc.Z },
+                        Heading = npc.Heading
+                    }
+                }.ToByteArray()));
+            finishBatch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneEntityCombatStateNotifyS2C,
+                new ZoneEntityCombatStateNotify
+                {
+                    EntityId = npc.EntityId,
+                    Sequence = 8,
+                    StateHash = 1895214766u,
+                    TimerA = 5140,
+                    TimerB = 4000,
+                    Transform = new WorldTransform
+                    {
+                        Position = new WorldVector3 { X = npc.X, Y = npc.Y, Z = npc.Z },
+                        Heading = npc.Heading
+                    },
+                    PositionOnly = new WorldTransform
+                    {
+                        Position = new WorldVector3 { X = session.X, Y = session.Y, Z = session.Z }
+                    },
+                    OwnerOrFlag = session.EntityId,
+                    ServerTime = timestamp
+                }.ToByteArray()));
+
+            lock (session.SyncRoot)
+            {
+                npc.IsAggroed = true;
+                npc.NpcCastSequence = 8;
+                npc.PendingSkillHash = 1895214766u;
+                npc.PendingEffectId = 1894885580u;
+                npc.PendingDamage = 64;
+                npc.PendingHitTimeMs = 1800;
+                npc.PendingHitAtUtc = now.AddMilliseconds(900);
+                npc.NextMoveUtc = now.AddMilliseconds(400);
+                npc.NextAttackUtc = now.AddMilliseconds(2800);
+            }
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames([.. finishBatch])));
+        logger.LogInformation(
+            "World [C2S] CutsceneFinish (0x{Opcode:X8}) -> [S2C] PostCutsceneUnlock + CombatActivation (TargetNpc={TargetNpc}) on session {SessionId}.",
+            WorldOpcodes.ZoneCutsceneFinishC2S,
+            session.PrimaryCombatNpcEntityId,
+            session.SessionId);
+        return true;
+    }
+
+    private bool HandleTutorialPromptClose(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter)
+    {
+        string[] prompts =
+        [
+            "CD_Tutorial_DefenceAction_001",
+            "CD_Tutorial_DashPolymorph_001",
+            "CD_Tutorial_PCName_001",
+            "CD_Tutorial_Map_001"
+        ];
+
+        int idx = Math.Clamp(session.TutorialPromptIndex, 0, prompts.Length - 1);
+        string codexId = prompts[idx];
+        session.TutorialPromptIndex++;
+        session.Room2CodexUnlockFallbackUtc = null;
+
+        DateTimeOffset promptNow = DateTimeOffset.UtcNow;
+        List<RawPacketFrame> batch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZoneInputControlNotifyS2C, new ZoneInputControlNotify { UnknownField2 = 1 }.ToByteArray()),
+            // Retail 110200.pcapng [521..525] / S2C [414]: re-emit 10-entry 0x12346878 + 0x12346F72
+            // so Basic 'E' (1897506892 -> 1895908316, #3=1) + RMB Valiant Brawl (1897769536 -> 1912351328)
+            // + Q Defense Block (1926432504 -> 1936926228) unlock cleanly on Boss 2.
+            new RawPacketFrame(
+                WorldOpcodes.ZoneActiveSkillBarNotifyS2C,
+                BuildActiveSkillBar(session, unlockAll: true, hotbarOnly: true).ToByteArray()),
+            new RawPacketFrame(
+                WorldOpcodes.ZoneFeatureUnlockNotifyS2C,
+                EquipmentAndWeaponHandler.BuildFeatureCooldownSnapshot(session, EquipmentAndWeaponHandler.HotbarCooldownFeatureIds, promptNow).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneCodexDialogNotifyS2C, new ZoneCodexDialogNotify { CodexId = codexId }.ToByteArray())
+        ];
+
+        if (idx == 1)
+        {
+            // Unlock Dash & Glide morphs on CD_Tutorial_DashPolymorph_001 completion (231357.pcapng [1441..1512]).
+            batch.Add(new RawPacketFrame(WorldOpcodes.ZoneGlideMorphEquipAckS2C, new ZoneMorphAckNotify { MorphId = 1000402u }.ToByteArray()));
+            batch.Add(new RawPacketFrame(WorldOpcodes.ZoneDashMorphEquipAckS2C, new ZoneMorphAckNotify { MorphId = 1000202u }.ToByteArray()));
+        }
+        else if (idx == 3 && session.ZoneId == TutorialZoneId)
+        {
+            // After CD_Tutorial_Map_001, trigger final tutorial cutscene SNR_FI_CS_05_Barrack_B -> 20212 transition (231357.pcapng [3001]).
+            session.ActiveCutsceneName = "SNR_FI_CS_05_Barrack_B";
+            DateTimeOffset now = DateTimeOffset.UtcNow;
+            batch.Add(new RawPacketFrame(
+                WorldOpcodes.ZoneCutsceneStartNotifyS2C,
+                new ZoneCutsceneStartNotify
+                {
+                    Body = new ZoneCutsceneStartBody
+                    {
+                        CutsceneName = "SNR_FI_CS_05_Barrack_B",
+                        Position = ToWorldVector3(ResolveSafeSpawn(OpenWorldZoneId)),
+                        Heading = 109700u,
+                        ExtraTag = "None",
+                        ServerTime = new GateTimestamp
+                        {
+                            Seconds = now.ToUnixTimeSeconds(),
+                            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+                        },
+                        Flag6 = 1
+                    }
+                }.ToByteArray()));
+        }
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames([.. batch])));
+        logger.LogInformation(
+            "World [C2S] TutorialPromptClose (0x{Opcode:X8}) -> [S2C] Codex={CodexId} (Idx={Idx}) on session {SessionId}.",
+            WorldOpcodes.ZoneTutorialPromptCloseC2S,
+            codexId,
+            idx,
+            session.SessionId);
+        return true;
+    }
+
+
+    private async ValueTask<bool> HandleZoneNameCheckAsync(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        // TODO: Unverified wire field — post-0x12347F6F C2S payloads are stream-encrypted; parse plaintext if unencrypted.
+        if (TryParseProto(payload.Span, ZoneNameCheckRequest.Parser, out ZoneNameCheckRequest? req) &&
+            !string.IsNullOrWhiteSpace(req.CharacterName))
+        {
+            bool available = await characterRepository
+                .IsNameAvailableAsync(session.WorldCode, req.CharacterName, cancellationToken)
+                .ConfigureAwait(false);
+            var response = new ZoneNameCheckResponse
+            {
+                CharacterName = req.CharacterName,
+                ErrorCode = available ? 0 : 7
+            };
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneNameCheckResponseS2C, response.ToByteArray()));
+            logger.LogInformation(
+                "World [C2S] ZoneNameCheck (0x{Req:X8}, Name={Name}, Available={Available}) -> [S2C] 0x{Res:X8} on session {SessionId}.",
+                WorldOpcodes.ZoneNameCheckRequestC2S,
+                req.CharacterName,
+                available,
+                WorldOpcodes.ZoneNameCheckResponseS2C,
+                session.SessionId);
+        }
+        else
+        {
+            // Stream-encrypted C2S payload: acknowledge availability using the session's current name so the tutorial naming dialog never hangs.
+            var fallback = new ZoneNameCheckResponse
+            {
+                CharacterName = session.CharacterName,
+                ErrorCode = 0
+            };
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneNameCheckResponseS2C, fallback.ToByteArray()));
+            logger.LogDebug(
+                "World [C2S] ZoneNameCheck (0x{Req:X8}, encrypted {Len}B) -> [S2C] 0x{Res:X8} (Available=True, Name={Name}) on session {SessionId}.",
+                WorldOpcodes.ZoneNameCheckRequestC2S,
+                payload.Length,
+                WorldOpcodes.ZoneNameCheckResponseS2C,
+                session.CharacterName,
+                session.SessionId);
+        }
+
+        return true;
+    }
+
+    private async ValueTask<bool> HandleZoneNameConfirmAsync(
+        WorldSessionState session,
+        ReadOnlyMemory<byte> payload,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        // TODO: Unverified wire field — post-0x12347F6F C2S payloads are stream-encrypted; parse plaintext if unencrypted.
+        if (TryParseProto(payload.Span, ZoneCharacterNameConfirmRequest.Parser, out ZoneCharacterNameConfirmRequest? req) &&
+            !string.IsNullOrWhiteSpace(req.CharacterName))
+        {
+            session.CharacterName = req.CharacterName.Trim();
+            await characterRepository
+                .UpdateCharacterNameAsync(session.CharacterId, session.CharacterName, cancellationToken)
+                .ConfigureAwait(false);
+
+            var response = new ZoneCharacterNameConfirmResponse
+            {
+                CharacterName = session.CharacterName,
+                UnknownField4 = 1
+            };
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneNameConfirmResponseS2C, response.ToByteArray()));
+            logger.LogInformation(
+                "World [C2S] ZoneNameConfirm (0x{Req:X8}, Name={Name}) -> [S2C] 0x{Res:X8} on session {SessionId}.",
+                WorldOpcodes.ZoneNameConfirmRequestC2S,
+                session.CharacterName,
+                WorldOpcodes.ZoneNameConfirmResponseS2C,
+                session.SessionId);
+        }
+        else
+        {
+            // Stream-encrypted C2S payload: confirm with the session's current name so tutorial progression continues cleanly.
+            var fallback = new ZoneCharacterNameConfirmResponse
+            {
+                CharacterName = session.CharacterName,
+                UnknownField4 = 1
+            };
+            outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.ZoneNameConfirmResponseS2C, fallback.ToByteArray()));
+            logger.LogDebug(
+                "World [C2S] ZoneNameConfirm (0x{Req:X8}, encrypted {Len}B) -> [S2C] 0x{Res:X8} (Name={Name}) on session {SessionId}.",
+                WorldOpcodes.ZoneNameConfirmRequestC2S,
+                payload.Length,
+                WorldOpcodes.ZoneNameConfirmResponseS2C,
+                session.CharacterName,
+                session.SessionId);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Restores full HP/MP and teleports the character to the verified safe respawn point for the current zone.
+    /// // TODO: Unverified wire field — wire [C2S] resurrection request opcode awaits capture; any unknown C2S opcode logs hex cleanly.
+    /// </summary>
+    public async ValueTask RespawnAtSafePlaceAsync(
+        WorldSessionState session,
+        ChannelWriter<RawPacketFrame> outboundWriter,
+        CancellationToken cancellationToken)
+    {
+        uint safeZoneId = session.ZoneId == OpenWorldZoneId ? OpenWorldZoneId : TutorialZoneId;
+        ZoneTemplateRecord? zoneRecord = gameDataRepository is not null &&
+            gameDataRepository.Zones.TryGetValue((int)safeZoneId, out ZoneTemplateRecord? zr) &&
+            (zr.PosX != 0f || zr.PosY != 0f || zr.PosZ != 0f)
+            ? zr
+            : null;
+        ZoneSafePointEntity? safePoint = gameDataRepository is not null
+            ? await gameDataRepository.GetDefaultSafePointAsync((int)safeZoneId, cancellationToken).ConfigureAwait(false)
+            : null;
+        float safeX = zoneRecord?.PosX ?? safePoint?.PosX ?? (safeZoneId == TutorialZoneId ? TutorialSpawn.X : OpenWorldSpawn.X);
+        float safeY = zoneRecord?.PosY ?? safePoint?.PosY ?? (safeZoneId == TutorialZoneId ? TutorialSpawn.Y : OpenWorldSpawn.Y);
+        float safeZ = zoneRecord?.PosZ ?? safePoint?.PosZ ?? (safeZoneId == TutorialZoneId ? TutorialSpawn.Z : OpenWorldSpawn.Z);
+        uint safeHeading = zoneRecord is { Yaw: > 0 }
+            ? (uint)zoneRecord.Yaw
+            : safePoint is { Yaw: > 0 } ? (uint)safePoint.Yaw : 37864u;
+
+        session.ZoneId = safeZoneId;
+        session.X = safeX;
+        session.Y = safeY;
+        session.Z = safeZ;
+        session.Heading = safeHeading;
+        session.CurrentHp = session.MaxHp > 0 ? session.MaxHp : 5562;
+        session.MaxHp = session.MaxHp > 0 ? session.MaxHp : 5562;
+        session.CurrentMp = session.MaxMp > 0 ? session.MaxMp : 3000;
+        session.MaxMp = session.MaxMp > 0 ? session.MaxMp : 3000;
+        session.CurrentStamina = session.MaxStamina > 0 ? session.MaxStamina : 200;
+
+        await characterRepository
+            .UpdateCharacterPositionAsync(session.CharacterId, (int)safeZoneId, safeX, safeY, safeZ, cancellationToken)
+            .ConfigureAwait(false);
+        await characterRepository
+            .UpdateCharacterVitalsAsync(session.CharacterId, session.CurrentHp, session.MaxHp, session.CurrentMp, session.MaxMp, cancellationToken)
+            .ConfigureAwait(false);
+
+        DateTimeOffset now = DateTimeOffset.UtcNow;
+        var timestamp = new GateTimestamp
+        {
+            Seconds = now.ToUnixTimeSeconds(),
+            Nanos = (int)((now.Ticks % TimeSpan.TicksPerSecond) * 100)
+        };
+
+        var actorState = new ZoneActorStateNotify
+        {
+            StateHash = 1803970572u,
+            EntityId = session.EntityId,
+            SlotType = 2u,
+            TargetEntityId = session.EntityId,
+            StateFlagA = 1,
+            StateFlagB = 1,
+            LifeMode = 2,
+            Transform = new WorldTransform
+            {
+                Position = new WorldVector3 { X = safeX, Y = safeY, Z = safeZ },
+                Heading = safeHeading
+            },
+            Sequence = (int)++session.MoveSequence,
+            ActorFlags = 2
+        };
+
+        var mapEnter = new ZoneMapEnterNotify
+        {
+            ZoneId = safeZoneId,
+            Position = new WorldVector3 { X = safeX, Y = safeY, Z = safeZ },
+            InstanceGuid = 0x2826000000000000UL | session.ZoneId,
+            PreviousZoneId = session.ZoneId,
+            UnknownField8 = 1,
+            UnknownField9 = 7650000,
+            Heading = safeHeading
+        };
+
+        RawPacketFrame[] reviveBatch =
+        [
+            new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, BuildStatsDeltaVitalsA(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerStatsUpdateS2C, BuildStatsDeltaVitalsB(session).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneActorStateNotifyS2C, actorState.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneMapEnterNotifyS2C, mapEnter.ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZonePlayerAppearanceNotifyS2C, BuildAppearanceNotify(session, timestamp).ToByteArray()),
+            new RawPacketFrame(WorldOpcodes.ZoneCurrentZoneNotifyS2C, new ZoneCurrentZoneNotify { ZoneId = safeZoneId }.ToByteArray())
+        ];
+
+        outboundWriter.TryWrite(new RawPacketFrame(WorldOpcodes.Lz4BatchS2C, Lz4BlockCodec.EncodeBatchedFrames(reviveBatch)));
+        logger.LogInformation(
+            "World revived CharacterId={CharacterId} at safe place Zone={Zone} ({X}, {Y}, {Z}) HP={Hp}/{MaxHp}.",
+            session.CharacterId,
+            safeZoneId,
+            safeX,
+            safeY,
+            safeZ,
+            session.CurrentHp,
+            session.MaxHp);
+    }
+
+
+    private async Task EnsureSessionStarterCollectionsAsync(WorldSessionState session, CancellationToken cancellationToken)
+    {
+        long signedId = unchecked((long)session.CharacterId);
+        long baseGuid = 2892951727577600000L + (Math.Abs(signedId) % 1_000_000L);
+
+        if (session.Equipment.Count == 0)
+        {
+            IReadOnlyList<StarterLoadoutSeed.EquipmentSeed> starterEquipment = gameDataRepository is not null
+                ? await gameDataRepository.GetStarterEquipmentAsync(cancellationToken).ConfigureAwait(false)
+                : StarterLoadoutSeed.StarterEquipment;
+
+            session.Equipment = starterEquipment
+                .Select(eq => new CharacterEquipmentEntity
+                {
+                    CharacterId = signedId,
+                    EquipSlot = eq.EquipSlot,
+                    ItemTemplateId = eq.ItemTemplateId,
+                    ItemGuid = baseGuid + eq.EquipSlot
+                })
+                .ToArray();
+        }
+
+        if (session.Inventory.Count == 0)
+        {
+            session.Inventory =
+            [
+                new CharacterInventoryEntity
+                {
+                    CharacterId = signedId,
+                    BagSlot = StarterLoadoutSeed.StarterPotionBagSlot,
+                    ItemTemplateId = StarterLoadoutSeed.StarterPotionTemplateId,
+                    Quantity = StarterLoadoutSeed.StarterPotionQuantity,
+                    ItemGuid = baseGuid + 100L,
+                    AcquiredAt = DateTimeOffset.UtcNow
+                }
+            ];
+        }
+
+        if (session.Skills.Count == 0)
+        {
+            IReadOnlyList<StarterLoadoutSeed.SkillSeed> starterSkills = gameDataRepository is not null
+                ? await gameDataRepository.GetStarterSkillsAsync(cancellationToken).ConfigureAwait(false)
+                : StarterLoadoutSeed.StarterSkills;
+
+            session.Skills = starterSkills
+                .Select(sk => new CharacterSkillEntity
+                {
+                    CharacterId = signedId,
+                    SkillId = sk.SkillId,
+                    SkillLevel = sk.SkillLevel,
+                    EquippedVariantId = sk.EquippedVariantId,
+                    SlotIndex = sk.SlotIndex,
+                    Flags = sk.Flags
+                })
+                .ToArray();
+        }
+
+        if (gameDataRepository is not null && session.SkillTemplates.Count == 0)
+        {
+            if (gameDataRepository.CachedCatalog is { Skills.Count: > 0 } catalog)
+            {
+                session.SkillTemplates = catalog.Skills;
+            }
+            else
+            {
+                IEnumerable<int> templateIds = session.Skills.Select(x => x.SkillId)
+                    .Concat(GreatswordLmbProfiles.Select(p => unchecked((int)p.SkillHash)))
+                    .Concat(DaggerLmbProfiles.Select(p => unchecked((int)p.SkillHash)))
+                    .Concat(StarterHotbarProfiles.Select(p => unchecked((int)p.SkillHash)))
+                    .Append(unchecked((int)BlockSkillProfile.SkillHash));
+
+                session.SkillTemplates = await gameDataRepository
+                    .GetSkillTemplatesByIdsAsync(templateIds, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+        }
+    }
+
+
+    private bool ResolveNpcHostility(NpcSpawnDefinition? spawnDef, NpcTemplateEntity? template, int npcTemplateId)
+    {
+        if (spawnDef is not null)
+        {
+            return spawnDef.IsHostile;
+        }
+
+        if (template is not null)
+        {
+            return template.IsHostile;
+        }
+
+        if (gameDataRepository?.CachedCatalog?.NpcSpawnsByEntity is { Count: > 0 } spawns)
+        {
+            foreach (NpcSpawnDefinition entry in spawns.Values)
+            {
+                if (entry.NpcTemplateId == npcTemplateId)
+                {
+                    return entry.IsHostile;
+                }
+            }
+        }
+
+        // Defensive fallback used only when npcs.json / world_npcs.json are not loaded (e.g. unit tests with empty catalog).
+        return npcTemplateId is 2020018 or 2020020 or 20060008 or 20060004 or 2020016 or 20060016
+            or 2020046 or 2020048 or 2020050 or 4020496 or 4020490 or 4020492;
+    }
+
+    private static float ResolveNpcAggroRangeCm(NpcTemplateEntity? tmpl)
+    {
+        const float DefaultAggroRangeCm = 1200.0f;
+        if (tmpl is null || string.IsNullOrWhiteSpace(tmpl.RawPropertiesJson))
+        {
+            return DefaultAggroRangeCm;
+        }
+
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(tmpl.RawPropertiesJson);
+            System.Text.Json.JsonElement root = doc.RootElement;
+            if (root.ValueKind == System.Text.Json.JsonValueKind.Object)
+            {
+                foreach (string propName in new[] { "AggroRangeCm", "AggroRange", "SightRange", "DetectRange", "RecognitionRange" })
+                {
+                    if (root.TryGetProperty(propName, out System.Text.Json.JsonElement el) &&
+                        el.ValueKind == System.Text.Json.JsonValueKind.Number &&
+                        el.TryGetSingle(out float val) &&
+                        val > 0.0f)
+                    {
+                        return val <= 50.0f ? val * 100.0f : Math.Clamp(val, 400.0f, 2000.0f);
+                    }
+                }
+            }
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            // Fall back to default aggro radius on non-JSON fragments.
+        }
+
+        return DefaultAggroRangeCm;
+    }
+
+    private (float X, float Y, float Z) ResolveSafeSpawn(uint zoneId)
+    {
+        // 1. Primary source: tools/data/zones.json via IGameDataRepository.Zones
+        if (gameDataRepository is not null &&
+            gameDataRepository.Zones.TryGetValue((int)zoneId, out ZoneTemplateRecord? zoneRec) &&
+            (zoneRec.PosX != 0f || zoneRec.PosY != 0f || zoneRec.PosZ != 0f))
+        {
+            return (zoneRec.PosX, zoneRec.PosY, zoneRec.PosZ);
+        }
+
+        // 2. Secondary source: catalog SafePoints
+        if (gameDataRepository?.CachedCatalog is { SafePoints.Count: > 0 } catalog)
+        {
+            ZoneSafePointEntity? match = catalog.SafePoints
+                .Where(sp => sp.ZoneId == (int)zoneId)
+                .OrderByDescending(sp => sp.IsDefaultSpawn)
+                .ThenBy(sp => sp.Id)
+                .FirstOrDefault();
+            if (match is not null && (match.PosX != 0f || match.PosY != 0f || match.PosZ != 0f))
+            {
+                return (match.PosX, match.PosY, match.PosZ);
+            }
+        }
+
+        // 3. Defensive fallback when catalog is unpopulated
+        return zoneId == OpenWorldZoneId ? OpenWorldSpawn : TutorialSpawn;
+    }
+
+    private static WorldVector3 ToWorldVector3((float X, float Y, float Z) pos) =>
+        new() { X = pos.X, Y = pos.Y, Z = pos.Z };
+}

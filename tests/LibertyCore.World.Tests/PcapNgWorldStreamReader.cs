@@ -88,7 +88,11 @@ public static class PcapNgWorldStreamReader
                 while (cursor + GateFrameCodec.HeaderSize <= unpacked.Length)
                 {
                     uint maskedLen = BinaryPrimitives.ReadUInt32LittleEndian(unpacked.AsSpan(cursor));
-                    int totalLen = (int)(maskedLen ^ 0xB06C4A01u);
+                    int totalLen = (int)(maskedLen ^ GateOpcodes.FrameLengthXorMask);
+                    if (totalLen < GateFrameCodec.HeaderSize || cursor + totalLen > unpacked.Length)
+                    {
+                        totalLen = (int)(maskedLen ^ GateOpcodes.LegacyFrameLengthXorMask);
+                    }
                     if (totalLen < GateFrameCodec.HeaderSize || cursor + totalLen > unpacked.Length)
                     {
                         break;
@@ -125,7 +129,7 @@ public static class PcapNgWorldStreamReader
                 while (cursor + GateFrameCodec.HeaderSize <= unpacked.Length)
                 {
                     uint maskedLen = BinaryPrimitives.ReadUInt32LittleEndian(unpacked.AsSpan(cursor));
-                    int totalLen = (int)(maskedLen ^ 0xB06C4A01u);
+                    int totalLen = (int)(maskedLen ^ GateOpcodes.LegacyFrameLengthXorMask);
                     if (totalLen < GateFrameCodec.HeaderSize || cursor + totalLen > unpacked.Length)
                     {
                         break;

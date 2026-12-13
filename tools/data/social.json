@@ -1,0 +1,2255 @@
+{
+  "table": "social",
+  "schema_version": 1,
+  "count": 281,
+  "records": [
+    {
+      "social_id": 1,
+      "name_key": "soc_greeting",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 5200,
+      "max_members": 1
+    },
+    {
+      "social_id": 2,
+      "name_key": "soc_laugh",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9600,
+      "max_members": 1
+    },
+    {
+      "social_id": 3,
+      "name_key": "soc_angry",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9600,
+      "max_members": 1
+    },
+    {
+      "social_id": 4,
+      "name_key": "soc_taunt",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7200,
+      "max_members": 1
+    },
+    {
+      "social_id": 5,
+      "name_key": "soc_yes",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7000,
+      "max_members": 1
+    },
+    {
+      "social_id": 6,
+      "name_key": "soc_no",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6200,
+      "max_members": 1
+    },
+    {
+      "social_id": 7,
+      "name_key": "soc_cheer",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9600,
+      "max_members": 1
+    },
+    {
+      "social_id": 8,
+      "name_key": "soc_sad",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 10800,
+      "max_members": 1
+    },
+    {
+      "social_id": 9,
+      "name_key": "soc_thank",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7100,
+      "max_members": 1
+    },
+    {
+      "social_id": 10,
+      "name_key": "soc_bored",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 10100,
+      "max_members": 1
+    },
+    {
+      "social_id": 11,
+      "name_key": "soc_squat",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 12,
+      "name_key": "soc_salt",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 8000,
+      "max_members": 1
+    },
+    {
+      "social_id": 13,
+      "name_key": "soc_heart",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 14,
+      "name_key": "soc_resolve",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 15,
+      "name_key": "soc_sit",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 16,
+      "name_key": "soc_surprised",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 17,
+      "name_key": "soc_greatsurprised",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 18,
+      "name_key": "soc_swear",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 19,
+      "name_key": "soc_armfold",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 20,
+      "name_key": "soc_widesquat",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 21,
+      "name_key": "soc_dignity",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 22,
+      "name_key": "soc_hurray",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 23,
+      "name_key": "soc_thumbup",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 24,
+      "name_key": "soc_point",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 25,
+      "name_key": "soc_sitchair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 26,
+      "name_key": "soc_sitstool",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 27,
+      "name_key": "soc_fingerheart",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 28,
+      "name_key": "soc_comeon",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 29,
+      "name_key": "soc_musicaldance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 30,
+      "name_key": "soc_victory01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 3200,
+      "max_members": 1
+    },
+    {
+      "social_id": 31,
+      "name_key": "soc_photo01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 32,
+      "name_key": "soc_photo02",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 33,
+      "name_key": "soc_photo03",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 34,
+      "name_key": "soc_photo04",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 35,
+      "name_key": "soc_photo05",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 36,
+      "name_key": "soc_photo06",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 37,
+      "name_key": "soc_tease01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 38,
+      "name_key": "soc_call01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 8200,
+      "max_members": 1
+    },
+    {
+      "social_id": 39,
+      "name_key": "soc_iloveyou01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6200,
+      "max_members": 1
+    },
+    {
+      "social_id": 40,
+      "name_key": "soc_victory02",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 5800,
+      "max_members": 1
+    },
+    {
+      "social_id": 41,
+      "name_key": "soc_cameracelebration",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 5700,
+      "max_members": 1
+    },
+    {
+      "social_id": 42,
+      "name_key": "soc_playdead",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 43,
+      "name_key": "soc_tedius",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 44,
+      "name_key": "soc_crying",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9400,
+      "max_members": 1
+    },
+    {
+      "social_id": 45,
+      "name_key": "soc_verythank",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9900,
+      "max_members": 1
+    },
+    {
+      "social_id": 46,
+      "name_key": "soc_scissors",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 47,
+      "name_key": "soc_rock",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 48,
+      "name_key": "soc_paper",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 49,
+      "name_key": "soc_layside",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 50,
+      "name_key": "soc_worry",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 51,
+      "name_key": "soc_sleepy",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 11900,
+      "max_members": 1
+    },
+    {
+      "social_id": 52,
+      "name_key": "soc_warmup",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 13000,
+      "max_members": 1
+    },
+    {
+      "social_id": 53,
+      "name_key": "soc_pray",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 54,
+      "name_key": "soc_deepbow",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6800,
+      "max_members": 1
+    },
+    {
+      "social_id": 55,
+      "name_key": "soc_awesome",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 8000,
+      "max_members": 1
+    },
+    {
+      "social_id": 56,
+      "name_key": "soc_goaway",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7500,
+      "max_members": 1
+    },
+    {
+      "social_id": 57,
+      "name_key": "soc_handgreeting",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 8200,
+      "max_members": 1
+    },
+    {
+      "social_id": 58,
+      "name_key": "soc_spreadout",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 59,
+      "name_key": "soc_o",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 60,
+      "name_key": "soc_onecheekheart",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 61,
+      "name_key": "soc_yawn",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6400,
+      "max_members": 1
+    },
+    {
+      "social_id": 62,
+      "name_key": "soc_pester",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 10800,
+      "max_members": 1
+    },
+    {
+      "social_id": 63,
+      "name_key": "soc_manyheart",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 9000,
+      "max_members": 1
+    },
+    {
+      "social_id": 64,
+      "name_key": "soc_scare",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 10600,
+      "max_members": 1
+    },
+    {
+      "social_id": 65,
+      "name_key": "soc_x",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 66,
+      "name_key": "soc_politebow",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6200,
+      "max_members": 1
+    },
+    {
+      "social_id": 67,
+      "name_key": "soc_bothcheekheart",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 68,
+      "name_key": "soc_shakehead",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7200,
+      "max_members": 1
+    },
+    {
+      "social_id": 69,
+      "name_key": "soc_irritation",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6700,
+      "max_members": 1
+    },
+    {
+      "social_id": 70,
+      "name_key": "soc_clap",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 5100,
+      "max_members": 1
+    },
+    {
+      "social_id": 71,
+      "name_key": "soc_youdie",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 4300,
+      "max_members": 1
+    },
+    {
+      "social_id": 72,
+      "name_key": "soc_spreadoutcircle",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 73,
+      "name_key": "soc_heartarrow",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 7800,
+      "max_members": 1
+    },
+    {
+      "social_id": 74,
+      "name_key": "soc_drum",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 75,
+      "name_key": "soc_maskdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 76,
+      "name_key": "soc_heartgift",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 4800,
+      "max_members": 1
+    },
+    {
+      "social_id": 77,
+      "name_key": "soc_politegreeting",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 6100,
+      "max_members": 1
+    },
+    {
+      "social_id": 78,
+      "name_key": "soc_dance01",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 12700,
+      "max_members": 1
+    },
+    {
+      "social_id": 79,
+      "name_key": "soc_dance_ballet",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 21300,
+      "max_members": 1
+    },
+    {
+      "social_id": 80,
+      "name_key": "soc_trickortreat",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 81,
+      "name_key": "soc_bonedance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 82,
+      "name_key": "soc_cheerleading",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 83,
+      "name_key": "soc_galpeace",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 84,
+      "name_key": "soc_catears",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 85,
+      "name_key": "soc_thumbdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 86,
+      "name_key": "soc_full",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 87,
+      "name_key": "soc_salute",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 88,
+      "name_key": "soc_clap_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 11000,
+      "max_members": 1
+    },
+    {
+      "social_id": 89,
+      "name_key": "soc_clapdance_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 15000,
+      "max_members": 1
+    },
+    {
+      "social_id": 90,
+      "name_key": "soc_cheers_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 91,
+      "name_key": "soc_cheerslong_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 92,
+      "name_key": "soc_lookatside_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 93,
+      "name_key": "soc_anniversary1",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 94,
+      "name_key": "soc_ombrinho",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 95,
+      "name_key": "soc_bunnygame",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 96,
+      "name_key": "soc_shout",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 97,
+      "name_key": "soc_rollingdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 98,
+      "name_key": "soc_goodlooking",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 99,
+      "name_key": "soc_hapjang",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 100,
+      "name_key": "soc_avalo",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 101,
+      "name_key": "soc_bubble",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 102,
+      "name_key": "soc_floatingballon",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 103,
+      "name_key": "soc_leftrightbow",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 104,
+      "name_key": "soc_ceremony",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 105,
+      "name_key": "soc_siegechair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 106,
+      "name_key": "soc_cheerleading02",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 107,
+      "name_key": "soc_boxer",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 108,
+      "name_key": "soc_confident",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 109,
+      "name_key": "soc_yoga",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 110,
+      "name_key": "soc_gatherenergy",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 111,
+      "name_key": "soc_skylantern",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 112,
+      "name_key": "soc_metalwing",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 113,
+      "name_key": "soc_beachvolleyball",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 114,
+      "name_key": "soc_teatime",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 115,
+      "name_key": "soc_servetea",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 116,
+      "name_key": "soc_loungechair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 117,
+      "name_key": "soc_flamechair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 118,
+      "name_key": "soc_rockingchair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 119,
+      "name_key": "soc_lightningchair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 120,
+      "name_key": "soc_royalchair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 121,
+      "name_key": "soc_swordchair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 122,
+      "name_key": "soc_earthworm",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 123,
+      "name_key": "soc_chickendance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 13000,
+      "max_members": 1
+    },
+    {
+      "social_id": 124,
+      "name_key": "soc_niceturn",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 125,
+      "name_key": "soc_getready",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 126,
+      "name_key": "soc_clownbow",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 127,
+      "name_key": "soc_gracefulturn",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 128,
+      "name_key": "soc_ghost",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 141,
+      "name_key": "soc_nohitting",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 142,
+      "name_key": "soc_rhythm",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 143,
+      "name_key": "soc_armwave",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 145,
+      "name_key": "soc_catchme",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 151,
+      "name_key": "soc_listen",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 152,
+      "name_key": "soc_buono",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 153,
+      "name_key": "soc_flyingsword",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 154,
+      "name_key": "soc_moonwalk",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 155,
+      "name_key": "soc_vdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 156,
+      "name_key": "soc_usefood_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 157,
+      "name_key": "soc_eatfeast_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 158,
+      "name_key": "soc_eat_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 159,
+      "name_key": "soc_nod_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 160,
+      "name_key": "soc_knock_cinema",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 161,
+      "name_key": "soc_ratdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 162,
+      "name_key": "soc_pokedance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 163,
+      "name_key": "soc_heatwave",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 164,
+      "name_key": "soc_discodance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 165,
+      "name_key": "soc_tapdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 166,
+      "name_key": "soc_mime",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 167,
+      "name_key": "soc_cough",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 168,
+      "name_key": "soc_trapping",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 169,
+      "name_key": "soc_deadlift",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 170,
+      "name_key": "soc_trumpetwave",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 171,
+      "name_key": "soc_hipdance",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 172,
+      "name_key": "soc_macarena",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 173,
+      "name_key": "soc_sobbing",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 174,
+      "name_key": "soc_sunbathing",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 175,
+      "name_key": "soc_barbellsquat",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 176,
+      "name_key": "soc_headache",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 177,
+      "name_key": "soc_icechair",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 178,
+      "name_key": "soc_dustclean",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 179,
+      "name_key": "soc_witchbroom",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 180,
+      "name_key": "soc_vampcoffin",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 181,
+      "name_key": "soc_shameful",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 182,
+      "name_key": "soc_bang",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 998,
+      "name_key": "soc_vagamont_stepback",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 999,
+      "name_key": "soc_ghost_temporary",
+      "kind": "SocialMotion",
+      "sub_type": "ESocialMotionType::Motion",
+      "duration_ms": 0,
+      "max_members": 1
+    },
+    {
+      "social_id": 5898019,
+      "name_key": "GuildContract_kParty_AD_OR_L02L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 24867982,
+      "name_key": "GuildContract_kNormal_FB_OR_L04L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 28171245,
+      "name_key": "GuildContract_Normal_PLA_DAE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 67001529,
+      "name_key": "GuildContract_Normal_ANI_DEV_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 76952572,
+      "name_key": "GuildContract_Event_WA05_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 83921684,
+      "name_key": "GuildContract_kNormal_ZC_L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 113398304,
+      "name_key": "GuildContract_Normal_Gather_ManaSteel",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 127707456,
+      "name_key": "GuildContract_kNormal_FB_ALL",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 214145847,
+      "name_key": "GuildContract_Party_GC01C02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 226264381,
+      "name_key": "GuildContract_kParty_AD_L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 230837764,
+      "name_key": "GuildContract_Event_TA04_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 269842109,
+      "name_key": "GuildContract_Event_TA03_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 276433060,
+      "name_key": "GuildContract_kParty_PD_ALL",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 304690605,
+      "name_key": "GuildContract_Normal_PLANTARIA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 320344222,
+      "name_key": "GuildContract_kParty_AD_L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 323683569,
+      "name_key": "GuildContract_Normal_Gather_Leather",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 371432466,
+      "name_key": "GuildContract_Event_WA06_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 401704494,
+      "name_key": "GuildContract_Normal_GRA_DEV_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 419372397,
+      "name_key": "GuildContract_Normal_ANI_EIN_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 423693125,
+      "name_key": "GuildContract_Event_WA02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 423808610,
+      "name_key": "GuildContract_kParty_AD_OR_L02L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 442763939,
+      "name_key": "GuildContract_Normal_ANI_GRA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 446170485,
+      "name_key": "GuildContract_Normal_GRA_CRE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 447550914,
+      "name_key": "GuildContract_Normal_Gather_Fabric",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 455150473,
+      "name_key": "GuildContract_Normal_SPIRITUS_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 459546295,
+      "name_key": "GuildContract_kNormal_ZC_L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 466872533,
+      "name_key": "GuildContract_kNormal_FB_OR_L03L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 471579221,
+      "name_key": "GuildContract_kNormal_ZC_L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 481053751,
+      "name_key": "GuildContract_kNormal_FB_OR_L03L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 507341440,
+      "name_key": "GuildContract_kParty_AD_OR_L02L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 551409823,
+      "name_key": "GuildContract_Normal_GRA_DAE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 570256416,
+      "name_key": "GuildContract_Event_WA03_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 570337543,
+      "name_key": "GuildContract_kParty_AD_OR_L03L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 594513840,
+      "name_key": "GuildContract_kNormal_FB_OR_L02L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 601680441,
+      "name_key": "GuildContract_Party_NC01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 605039442,
+      "name_key": "GuildContract_kNormal_FB_OR_L02L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 634092660,
+      "name_key": "GuildContract_Normal_INS_PLA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 645991909,
+      "name_key": "GuildContract_kParty_AD_OR_L03L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 667649679,
+      "name_key": "GuildContract_Event_TA06_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 682168792,
+      "name_key": "GuildContract_Event_TA02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 738919151,
+      "name_key": "GuildContract_Normal_Gather_Gold",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 763413640,
+      "name_key": "GuildContract_Normal_PLA_EIN_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 770286218,
+      "name_key": "GuildContract_Normal_Gather_ReinforcedSteel",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 782236535,
+      "name_key": "GuildContract_Event_WA07_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 873473613,
+      "name_key": "GuildContract_Normal_EINARDEN_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 886178312,
+      "name_key": "GuildContract_Normal_ANI_DAE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 892850117,
+      "name_key": "GuildContract_Normal_CRE_ANI_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 892971426,
+      "name_key": "GuildContract_Normal_INSECTUM_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 897460577,
+      "name_key": "GuildContract_Event_TA05_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 914457948,
+      "name_key": "GuildContract_Normal_PLA_DEV_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 924008796,
+      "name_key": "GuildContract_kEvent_L02_FD",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 931879009,
+      "name_key": "GuildContract_Normal_DAEMONIUM_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 974962230,
+      "name_key": "GuildContract_Event_TA01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 997413074,
+      "name_key": "GuildContract_kNormal_FB_L02",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1005061639,
+      "name_key": "GuildContract_Normal_PLA_CRE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1009357246,
+      "name_key": "GuildContract_kParty_AD_OR_L04L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1024137747,
+      "name_key": "GuildContract_kNormal_FB_OR_L02L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1043846594,
+      "name_key": "GuildContract_Party_GC03C04_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1050674174,
+      "name_key": "GuildContract_kParty_PD_T02",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1127193802,
+      "name_key": "GuildContract_Party_WC02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1183201458,
+      "name_key": "GuildContract_Normal_CREATIO_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1229023161,
+      "name_key": "GuildContract_Event_GA07_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1235694440,
+      "name_key": "GuildContract_kParty_PD_T03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1239878451,
+      "name_key": "GuildContract_kNormal_ZC_OR_L04L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1249632562,
+      "name_key": "GuildContract_Party_TC03_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1249799967,
+      "name_key": "GuildContract_Normal_INS_DAE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1282695236,
+      "name_key": "GuildContract_kNormal_FB_L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1284300360,
+      "name_key": "GuildContract_kParty_PD_OR_T03T04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1312853060,
+      "name_key": "GuildContract_Event_WA09_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1323844112,
+      "name_key": "GuildContract_kNormal_ZC_ALL",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1332268020,
+      "name_key": "GuildContract_Normal_GRA_PLA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1332783612,
+      "name_key": "GuildContract_Normal_DEV_CRE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1359536061,
+      "name_key": "GuildContract_kNormal_ZC_ALL_LIFE",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1363808725,
+      "name_key": "GuildContract_Event_GA11_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1369060132,
+      "name_key": "GuildContract_Party_WC01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1376843239,
+      "name_key": "GuildContract_kNormal_FB_L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1379260101,
+      "name_key": "GuildContract_Normal_INS_ANI_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1380814230,
+      "name_key": "GuildContract_Normal_DRACONUS_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1397725032,
+      "name_key": "GuildContract_kNormal_ZC_OR_L03L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1412445066,
+      "name_key": "GuildContract_kNormal_ZC_OR_L03L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1433358597,
+      "name_key": "GuildContract_kNormal_FB_L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1463748275,
+      "name_key": "GuildContract_Normal_Gather_Wood",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1472440011,
+      "name_key": "GuildContract_kParty_PD_T04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1492179354,
+      "name_key": "GuildContract_kParty_AD_ALL",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1533481315,
+      "name_key": "GuildContract_Normal_ANI_PLA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1542768727,
+      "name_key": "GuildContract_Event_GA04_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1567305445,
+      "name_key": "GuildContract_Event_NX01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1618094521,
+      "name_key": "GuildContract_Party_TC01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1621675576,
+      "name_key": "GuildContract_Normal_DAE_CRE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1665707826,
+      "name_key": "GuildContract_Event_GA05_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1679761416,
+      "name_key": "GuildContract_kParty_AD_L02",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1689360403,
+      "name_key": "GuildContract_Normal_EIN_DEV_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1690855348,
+      "name_key": "GuildContract_Normal_INS_GRA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1715782422,
+      "name_key": "GuildContract_Party_WC04_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1716744314,
+      "name_key": "GuildContract_Normal_INS_EIN_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1783901326,
+      "name_key": "GuildContract_kParty_PD_OR_T02T03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1794887270,
+      "name_key": "GuildContract_Normal_ALL_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1811148813,
+      "name_key": "GuildContract_kNormal_ZC_OR_L02L04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1814706277,
+      "name_key": "GuildContract_Event_GA01_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1821136111,
+      "name_key": "GuildContract_kNormal_ZC_OR_L02L13",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1882244145,
+      "name_key": "GuildContract_Normal_GRANKUS_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1898959682,
+      "name_key": "GuildContract_Normal_DEVOTUS_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1913109378,
+      "name_key": "GuildContract_kNormal_ZC_L02",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1915604825,
+      "name_key": "GuildContract_Normal_ANIMALIA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1925678679,
+      "name_key": "GuildContract_Party_TC02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1945143045,
+      "name_key": "GuildContract_Party_GC09_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1949350189,
+      "name_key": "GuildContract_kParty_PD_OR_T02T04",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1966437398,
+      "name_key": "GuildContract_Normal_DEV_DAE_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1972856238,
+      "name_key": "GuildContract_kNormal_ZC_OR_L02L03",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 1992297655,
+      "name_key": "GuildContract_Normal_DAE_EIN_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 2012096627,
+      "name_key": "GuildContract_Party_GC05C06_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 2073295791,
+      "name_key": "GuildContract_Party_WC03_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kParty",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 2100022793,
+      "name_key": "GuildContract_Normal_EIN_GRA_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 2102538670,
+      "name_key": "GuildContract_Normal_INS_DEV_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kNormal",
+      "duration_ms": 0,
+      "max_members": 0
+    },
+    {
+      "social_id": 2124388235,
+      "name_key": "GuildContract_Event_GA02_01",
+      "kind": "GuildContract",
+      "sub_type": "EGuildContractType::kEvent",
+      "duration_ms": 0,
+      "max_members": 0
+    }
+  ]
+}

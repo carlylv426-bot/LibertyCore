@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>LibertyCore.Host</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>174b97e9-3bb6-4cf8-a975-7953bd03be3a</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LibertyCore.Core\LibertyCore.Core.csproj" />
+    <ProjectReference Include="..\LibertyCore.Protocol\LibertyCore.Protocol.csproj" />
+    <ProjectReference Include="..\LibertyCore.Infrastructure\LibertyCore.Infrastructure.csproj" />
+    <ProjectReference Include="..\LibertyCore.World\LibertyCore.World.csproj" />
+  </ItemGroup>
+</Project>

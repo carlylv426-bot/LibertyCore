@@ -1,0 +1,487 @@
+{
+  "table": "levels",
+  "schema_version": 1,
+  "count": 60,
+  "records": [
+    {
+      "level": 1,
+      "exp_threshold": 1028,
+      "stat_points": 0,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 2,
+      "exp_threshold": 2305,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 3,
+      "exp_threshold": 3859,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 4,
+      "exp_threshold": 5616,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 5,
+      "exp_threshold": 7612,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 6,
+      "exp_threshold": 9811,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 7,
+      "exp_threshold": 12465,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 8,
+      "exp_threshold": 15706,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 9,
+      "exp_threshold": 19598,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 10,
+      "exp_threshold": 24122,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 0,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 11,
+      "exp_threshold": 35364,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 12,
+      "exp_threshold": 48272,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 13,
+      "exp_threshold": 63016,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 14,
+      "exp_threshold": 79563,
+      "stat_points": 1,
+      "skill_trait_points": 0,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 15,
+      "exp_threshold": 98099,
+      "stat_points": 1,
+      "skill_trait_points": 10,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 16,
+      "exp_threshold": 118823,
+      "stat_points": 1,
+      "skill_trait_points": 12,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 17,
+      "exp_threshold": 141949,
+      "stat_points": 1,
+      "skill_trait_points": 14,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 18,
+      "exp_threshold": 167708,
+      "stat_points": 1,
+      "skill_trait_points": 16,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 19,
+      "exp_threshold": 218505,
+      "stat_points": 1,
+      "skill_trait_points": 18,
+      "max_contracts": 4,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 20,
+      "exp_threshold": 273107,
+      "stat_points": 1,
+      "skill_trait_points": 20,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 21,
+      "exp_threshold": 333305,
+      "stat_points": 1,
+      "skill_trait_points": 22,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 22,
+      "exp_threshold": 399373,
+      "stat_points": 1,
+      "skill_trait_points": 24,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 23,
+      "exp_threshold": 471584,
+      "stat_points": 1,
+      "skill_trait_points": 26,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 24,
+      "exp_threshold": 557462,
+      "stat_points": 1,
+      "skill_trait_points": 28,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 25,
+      "exp_threshold": 650645,
+      "stat_points": 1,
+      "skill_trait_points": 30,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 26,
+      "exp_threshold": 751432,
+      "stat_points": 1,
+      "skill_trait_points": 32,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 27,
+      "exp_threshold": 860121,
+      "stat_points": 1,
+      "skill_trait_points": 34,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 28,
+      "exp_threshold": 977010,
+      "stat_points": 1,
+      "skill_trait_points": 36,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 29,
+      "exp_threshold": 1136885,
+      "stat_points": 1,
+      "skill_trait_points": 38,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 30,
+      "exp_threshold": 1307976,
+      "stat_points": 1,
+      "skill_trait_points": 40,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 31,
+      "exp_threshold": 1490663,
+      "stat_points": 1,
+      "skill_trait_points": 43,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 32,
+      "exp_threshold": 1685327,
+      "stat_points": 1,
+      "skill_trait_points": 46,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 33,
+      "exp_threshold": 1892347,
+      "stat_points": 1,
+      "skill_trait_points": 49,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 34,
+      "exp_threshold": 2112103,
+      "stat_points": 1,
+      "skill_trait_points": 52,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 35,
+      "exp_threshold": 2384446,
+      "stat_points": 1,
+      "skill_trait_points": 55,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 36,
+      "exp_threshold": 2672573,
+      "stat_points": 1,
+      "skill_trait_points": 58,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 37,
+      "exp_threshold": 2976930,
+      "stat_points": 1,
+      "skill_trait_points": 61,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 38,
+      "exp_threshold": 3297961,
+      "stat_points": 1,
+      "skill_trait_points": 64,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 39,
+      "exp_threshold": 3636110,
+      "stat_points": 1,
+      "skill_trait_points": 67,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 40,
+      "exp_threshold": 4038501,
+      "stat_points": 1,
+      "skill_trait_points": 70,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 41,
+      "exp_threshold": 4461263,
+      "stat_points": 1,
+      "skill_trait_points": 73,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 42,
+      "exp_threshold": 4904898,
+      "stat_points": 1,
+      "skill_trait_points": 76,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 43,
+      "exp_threshold": 5369911,
+      "stat_points": 1,
+      "skill_trait_points": 79,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 44,
+      "exp_threshold": 5856804,
+      "stat_points": 1,
+      "skill_trait_points": 82,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 45,
+      "exp_threshold": 6366079,
+      "stat_points": 1,
+      "skill_trait_points": 85,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 46,
+      "exp_threshold": 6898241,
+      "stat_points": 1,
+      "skill_trait_points": 88,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 47,
+      "exp_threshold": 7526976,
+      "stat_points": 1,
+      "skill_trait_points": 91,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 48,
+      "exp_threshold": 8180861,
+      "stat_points": 1,
+      "skill_trait_points": 94,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 49,
+      "exp_threshold": 8885044,
+      "stat_points": 1,
+      "skill_trait_points": 97,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 50,
+      "exp_threshold": 9678519,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 51,
+      "exp_threshold": 11877287,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 52,
+      "exp_threshold": 14245190,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 53,
+      "exp_threshold": 16795238,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 54,
+      "exp_threshold": 19541443,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 55,
+      "exp_threshold": 22498896,
+      "stat_points": 1,
+      "skill_trait_points": 100,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 56,
+      "exp_threshold": 26128224,
+      "stat_points": 1,
+      "skill_trait_points": 105,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 57,
+      "exp_threshold": 30036730,
+      "stat_points": 1,
+      "skill_trait_points": 105,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 58,
+      "exp_threshold": 34245890,
+      "stat_points": 1,
+      "skill_trait_points": 105,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 59,
+      "exp_threshold": 38778832,
+      "stat_points": 1,
+      "skill_trait_points": 105,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    },
+    {
+      "level": 60,
+      "exp_threshold": 43635582,
+      "stat_points": 1,
+      "skill_trait_points": 110,
+      "max_contracts": 5,
+      "max_item_contracts": 5
+    }
+  ]
+}

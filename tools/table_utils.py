@@ -4,10 +4,23 @@ from __future__ import annotations
 import json
 import math
 import re
+import zlib
 from pathlib import Path
 from typing import Any
 
 RETAIL_ATTACK_SPEED_BASE_MS = 1350.0
+
+
+def stable_int_id(key: str) -> int:
+    return (zlib.crc32(key.encode("utf-8")) & 0x7FFFFFFF) or 1
+
+
+def find_repo_root() -> Path:
+    return resolve_repo_root()
+
+
+def load_json_if_exists(path: Path) -> Any:
+    return load_json(path)
 
 
 def resolve_repo_root() -> Path:
